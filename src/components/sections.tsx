@@ -2,9 +2,11 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ExternalLink, MapPin, Phone, Play, Star } from 'lucide-react'
 import { bookingText } from '../content/bookingText'
+import { galleryHome } from '../content/media'
 import { rooms } from '../content/rooms'
 import { aboutFeatures, beachFeatures, reviews, reviewSummary, site, type Feature } from '../content/site'
 import { asset, useI18n } from '../lib/i18n'
+import { Gallery } from './Gallery'
 import { AccommodationCard } from './RoomCard'
 import { Logo } from './Header'
 import { Heading, Icon, Img, Reveal } from './ui'
@@ -42,7 +44,7 @@ export function AboutSection({ top }: { top?: boolean }) {
 export function AccommodationSection() {
   const { t } = useI18n()
   return (
-    <section id="stay" aria-labelledby="stay-h" className="wrap pt-16 pb-20 md:pt-20">
+    <section id="stay" aria-labelledby="stay-h" className="wrap pb-20">
       <Reveal>
         <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6"><Heading eye={t.accEye} title={t.accTitle} id="stay-h" line /><More to="/stay">{t.viewRooms}</More></div>
         <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">{rooms.map((r) => <li key={r.slug}><AccommodationCard room={r} /></li>)}</ul>
@@ -71,6 +73,18 @@ function Stars({ value }: { value: number }) {
   const { t } = useI18n()
   return <span role="img" aria-label={`${value} ${t.outOf}`} className="flex gap-1 text-amber">{[1, 2, 3, 4, 5].map((n) => (
     <span key={n} className="relative"><Star size={20} className="opacity-35" /><span className="absolute inset-y-0 start-0 overflow-hidden" style={{ width: `${Math.max(0, Math.min(1, value - n + 1)) * 100}%` }}><Star size={20} fill="currentColor" /></span></span>))}</span>
+}
+
+export function GallerySection() {
+  const { t } = useI18n()
+  return (
+    <section aria-labelledby="gal-h" className="wrap py-16 md:py-20">
+      <Reveal>
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6"><Heading eye={t.galEye} title={t.galTitle} id="gal-h" /><More to="/gallery">{t.viewGallery}</More></div>
+        <Gallery images={galleryHome} />
+      </Reveal>
+    </section>
+  )
 }
 
 /** Reviews with their original source. Property-level ones are labelled as such on room pages. */
