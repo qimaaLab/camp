@@ -20,7 +20,7 @@ To replace a photo, export it at the same path and widths, then update its size 
 | `accommodation/khosha/beachfront.webp` | 1400×1125 | Ref 1 beach photo, right hut | Khosha card and page, gallery | card: top 80%; page 3:2 | same | Palm-thatched khosha with loungers on the sand |
 | `accommodation/bungalow-double-triple/exterior.webp` | 1656×918 | Supplied by client, 26 Dec 2026 | Bungalow page, gallery | grid tile, cover | same | Row of raised wooden bungalows with red roofs on the sand, with the sea beside them |
 | `beach/beach-huts.webp` | 2160×832 | Ref 2 beach photo, button removed | Room pages, gallery | 16:9, focus 70% 50% | 4:3, focus 70% 50% | Three palm-thatched huts on the beach, a few steps from the sea |
-| `beach/beach-experience.webp` | 1400×771 | Ref 1 Beach Experience | Beach Experience, room pages, gallery | 16:10 | 16:10 | Wooden loungers in the shade of a thatched roof, facing the sea |
+| `beach/beach-experience.webp` | 1400×771 | Ref 1 Beach Experience | Khosha page, gallery | 16:10 | 16:10 | Wooden loungers in the shade of a thatched roof, facing the sea |
 | `beach/beachfront-sunset.webp` | 1920×1345 | Ref 3 hero, right side | Gallery lead photo, room pages | 2x2 tile | 2x2 tile | Orange sky over the sea from a wooden balcony with a hanging lamp |
 | `experiences/sinai-mountains.webp` | 2000×542 | Ref 1 Experiences, cards removed | Experiences background | cover, focus 20% 50% | same | Mountains beside the sea at dusk |
 | `experiences/sinai-sunset.webp` | 2000×494 | Ref 1 CTA, text removed | Final booking CTA background | cover, focus 60% 30% | same | Layers of mountains under an orange sky |
@@ -46,7 +46,7 @@ To replace a photo, export it at the same path and widths, then update its size 
 | `accommodation/bungalow-double-triple/twin-wood.webp` | 1670×942 | Supplied by client, 26 Dec 2026 | Bungalow page | grid tile, cover | same | Wood-panelled room with two single beds and air conditioning |
 | `accommodation/bungalow-double-triple/twin-light.webp` | 1670×942 | Supplied by client, 26 Dec 2026 | Bungalow page | grid tile, cover | same | Light room with two beds, air conditioning and a private bathroom |
 | `accommodation/bungalow-double-triple/four-beds.webp` | 1671×941 | Supplied by client, 26 Dec 2026 | Bungalow page | grid tile, cover | same | Large wood-panelled room with four beds and air conditioning |
-| `accommodation/bungalow-double-triple/terrace.webp` | 1672×941 | Supplied by client, 26 Dec 2026 | Bungalow page | grid tile, cover | same | Bungalow terrace over the water, with red Bedouin cushions |
+| `accommodation/bungalow-double-triple/terrace.webp` | 1672×941 | Supplied by client, 26 Dec 2026 | Bungalow page, Beach Experience | grid tile, cover | same | Bungalow terrace over the water, with red Bedouin cushions |
 | `accommodation/bungalow-double-triple/terrace-sun.webp` | 1640×930 | Supplied by client, 26 Dec 2026 | Bungalow page | grid tile, cover | same | Wicker chairs on the terrace and a low orange sun over the sea |
 | `accommodation/bungalow-double-triple/bathroom.webp` | 1672×941 | Supplied by client, 26 Dec 2026 | Bungalow page | grid tile, cover | same | Private bathroom with marble-pattern tiles, a shower, toilet and washbasin |
 | `accommodation/bungalow-double-triple/exterior-card.webp` | 1336×608 | Crop of exterior | Bungalow card, booking page | cover, focus 82% top | same | Row of raised wooden bungalows with red roofs on the sand, with the sea beside them |

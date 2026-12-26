@@ -62,7 +62,7 @@ export function BeachExperience() {
           <p className="mt-4 max-w-[44ch] text-[17px] leading-relaxed">{t.beachText}</p>
           <Features items={beachFeatures} className="mt-8 grid grid-cols-4 gap-2" />
         </div>
-        <div className="overflow-hidden rounded-[22px]"><Img k="beach/beach-experience" sizes="(max-width: 767px) 92vw, 620px" className="aspect-[16/10] w-full object-cover" /></div>
+        <div className="overflow-hidden rounded-[22px]"><Img k="accommodation/bungalow-double-triple/terrace" sizes="(max-width: 767px) 92vw, 620px" className="aspect-[16/10] w-full object-cover object-[55%_50%]" /></div>
       </Reveal>
     </section>
   )
