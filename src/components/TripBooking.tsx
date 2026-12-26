@@ -133,7 +133,7 @@ function RequestForm({ trip, s, update, close }: { trip: Trip; s: TripSearch; up
       <span id={`t-${k}`} role="alert" className={err[k] ? `mt-1 block ${bad}` : 'sr-only'}>{err[k] && msg}</span></label>)
   return (
     <form ref={form} onSubmit={submit} noValidate className="grid gap-6 md:grid-cols-[1.1fr_1fr] md:gap-8">
-      <div className="grid content-start gap-4"><h2 id="trip-req-h" className="pe-12 text-[36px] leading-none">{x.formTitle}</h2>
+      <div className="grid content-start gap-4"><h2 id="trip-req-h" className="pe-12 text-[36px] max-md:text-[29px] leading-none">{x.formTitle}</h2>
         {field('name', b.name, t.errName, { autoComplete: 'name', maxLength: 120, required: true })}
         {field('phone', b.phone, t.errPhone, { type: 'tel', dir: 'ltr', autoComplete: 'tel', maxLength: 25, required: true })}
         {field('email', b.email, b.errEmail, { type: 'email', dir: 'ltr', autoComplete: 'email', maxLength: 200 }, true)}
@@ -165,8 +165,8 @@ export function TripBooking({ trip }: { trip: Trip }) {
       <div className="room-bar fixed inset-x-0 bottom-0 z-30 border-t border-ocean/12 bg-paper/97 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-12px_rgb(11_41_46/.35)] lg:hidden">
         <div className="wrap flex items-center justify-between gap-4 py-3"><p className="min-w-0 text-[13px] leading-snug"><strong className="block text-[16px]">{total != null ? egp(total, lang) : low ? `${x.from} ${egp(low.amount, lang)}` : x.priceAsk}</strong><span className="block truncate">{s.date ? fmtDate(s.date, lang) : trip.name[lang]}</span></p>
           <button type="button" aria-haspopup="dialog" onClick={() => sheet.current?.showModal()} className="btn-sea shrink-0 !rounded-xl max-[379px]:px-4"><CalendarDays size={18} aria-hidden className="max-[379px]:hidden" />{x.request}</button></div></div>
-      {modal(sheet, { 'aria-label': x.panel }, 'inset-x-0 top-auto bottom-0 max-h-[92dvh] w-full rounded-t-[24px] pb-8 md:mx-auto md:max-w-[560px] lg:hidden', <Panel trip={trip} s={s} update={update} onRequest={request} />)}
-      {modal(form, { 'aria-labelledby': 'trip-req-h' }, 'inset-0 m-auto h-fit max-h-[94dvh] w-full max-w-[940px] max-md:mb-0 max-md:rounded-t-[24px] md:rounded-[24px] md:p-9', open > 0 && <RequestForm key={open} trip={trip} s={s} update={update} close={() => form.current?.close()} />)}
+      {modal(sheet, { 'aria-label': x.panel }, 'inset-x-0 top-auto bottom-0 max-h-[92dvh] w-full rounded-t-[24px] pb-[calc(2rem+env(safe-area-inset-bottom))] md:mx-auto md:max-w-[560px] lg:hidden', <Panel trip={trip} s={s} update={update} onRequest={request} />)}
+      {modal(form, { 'aria-labelledby': 'trip-req-h' }, 'inset-0 m-auto h-fit max-h-[94dvh] w-full max-w-[940px] max-md:mb-0 max-md:rounded-t-[24px] max-md:pb-[calc(2rem+env(safe-area-inset-bottom))] md:rounded-[24px] md:p-9', open > 0 && <RequestForm key={open} trip={trip} s={s} update={update} close={() => form.current?.close()} />)}
     </>
   )
 }

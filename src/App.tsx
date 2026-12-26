@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { BottomNav } from './components/BottomNav'
 import { Header } from './components/Header'
 import { Footer } from './components/sections'
 import { BookingProvider } from './lib/booking'
@@ -63,6 +64,7 @@ export default function App() {
         <Header />
         <main id="main" tabIndex={-1} className="outline-none"><Routes><Route path="/">{routes}</Route><Route path="/ar">{routes}</Route></Routes></main>
         <Footer />
+        <BottomNav />
       </div>
     </BookingProvider></RoomsProvider>
   )

@@ -75,7 +75,7 @@ export function Calendar({ phase, setPhase, anchor, single }: { phase: Phase; se
   return (
     <dialog ref={dlg} aria-label={title} onCancel={(e) => { e.preventDefault(); setPhase(null) }} onClick={(e) => { if (e.target === dlg.current) setPhase(null) }}
       style={pos ?? undefined} className="fixed m-0 text-ocean backdrop:bg-ocean/35 max-md:inset-x-0 max-md:top-auto max-md:bottom-0 max-md:w-full">
-      <div onKeyDown={key} className="rounded-t-[24px] bg-paper p-5 pb-7 shadow-[0_24px_60px_-18px_rgb(11_41_46/.6)] md:w-[680px] md:rounded-[24px] md:p-6">
+      <div onKeyDown={key} className="rounded-t-[24px] bg-paper p-5 pb-7 max-md:pb-[calc(1.5rem+env(safe-area-inset-bottom))] shadow-[0_24px_60px_-18px_rgb(11_41_46/.6)] md:w-[680px] md:rounded-[24px] md:p-6">
         <div className="mb-4 flex items-center justify-between gap-4"><p role="status" className="text-[18px] font-bold">{title}</p>
           <button type="button" onClick={() => setPhase(null)} aria-label={t.close} className="grid size-11 place-items-center rounded-full bg-ivory hover:bg-sand/50"><X size={20} /></button></div>
         <div className="relative grid gap-8 md:grid-cols-2">

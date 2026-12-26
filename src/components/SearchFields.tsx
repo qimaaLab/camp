@@ -16,8 +16,8 @@ export interface FieldsHandle { check: () => boolean }
 /** Native control stretched invisibly over the styled value: real pickers, real keyboard support. */
 function Cell({ icon, label, value, children, className }: { icon: string; label: string; value: string; children: ReactNode; className: string }) {
   return (
-    <label className={`relative flex min-w-0 items-center gap-3 max-[379px]:gap-2 transition-colors hover:bg-ivory has-focus-visible:outline-3 has-focus-visible:outline-amber ${className}`}>
-      <Icon name={icon} className="size-6 max-[379px]:size-5" />
+    <label className={`relative flex min-w-0 items-center gap-3 max-md:gap-2.5 max-[379px]:gap-2 transition-colors hover:bg-ivory has-focus-visible:outline-3 has-focus-visible:outline-amber ${className}`}>
+      <Icon name={icon} className="size-6 max-md:size-5" />
       <span className="min-w-0"><span className="block text-[14px] font-bold">{label}</span>
         <span aria-hidden className="mt-0.5 flex items-center gap-1 text-[14px] whitespace-nowrap">{value}<ChevronDown size={15} className="max-[379px]:hidden" /></span></span>
       {children}
@@ -45,7 +45,7 @@ export function SearchFields({ variant, action, ref }: { variant: 'bar' | 'panel
   }))
   const change = (p: Partial<Search>) => { setError(null); update(p) }
   const bar = variant === 'bar'
-  const cell = bar ? 'rounded-xl px-2 py-3 md:px-3' : 'rounded-xl border border-ocean/18 px-3 py-2.5'
+  const cell = bar ? 'rounded-xl px-2.5 py-2 md:px-3 md:py-3' : 'rounded-xl border border-ocean/18 px-3 py-2.5'
   const a11y = { 'aria-describedby': `${id}-err` }
   const invalid = (...e: SearchError[]) => !!error && e.includes(error)
   const list = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i)
@@ -59,8 +59,8 @@ export function SearchFields({ variant, action, ref }: { variant: 'bar' | 'panel
       <div className={bar ? `grid grid-cols-2 items-center gap-x-1 ${policy.showChildren ? 'md:grid-cols-5 xl:grid-cols-[1.15fr_1.15fr_1fr_1fr_1fr_auto]' : 'md:grid-cols-4 xl:grid-cols-[1fr_1fr_1fr_1fr_auto]'}` : 'grid grid-cols-2 gap-2.5'}>
         {(['checkIn', 'checkOut'] as const).map((f) => (
           <button key={f} type="button" data-f={f} aria-haspopup="dialog" {...a11y} onClick={(e) => { setError(null); anchor.current = e.currentTarget; setPhase(f === 'checkOut' && !s.checkIn ? 'checkIn' : f) }}
-            className={`flex min-w-0 items-center gap-3 max-[379px]:gap-2 text-start transition-colors hover:bg-ivory ${cell} ${error && error in dateErr && dateErr[error] === f ? 'bg-[#9a2f16]/8' : ''}`}>
-            <Icon name="booking" className="size-6 max-[379px]:size-5" />
+            className={`flex min-w-0 items-center gap-3 max-md:gap-2.5 max-[379px]:gap-2 text-start transition-colors hover:bg-ivory ${cell} ${error && error in dateErr && dateErr[error] === f ? 'bg-[#9a2f16]/8' : ''}`}>
+            <Icon name="booking" className="size-6 max-md:size-5" />
             <span className="min-w-0"><span className="block text-[14px] font-bold">{t[f]}</span><span className="mt-0.5 flex items-center gap-1 text-[14px] whitespace-nowrap">{s[f] ? fmtDate(s[f], lang) : t.selectDate}<ChevronDown size={15} aria-hidden className="max-[379px]:hidden" /></span></span>
           </button>))}
         <Cell className={cell} icon="guests" label={b.adults} value={count(s.adults, b.a1, b.an, lang)}>{sel('adults', s.adults, (n) => change({ adults: n }), list(1, maxAdults(s.rooms)).map((n) => [n, count(n, b.a1, b.an, lang)]), invalid('errAdults', 'errParty'))}</Cell>

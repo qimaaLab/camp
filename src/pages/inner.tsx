@@ -13,13 +13,13 @@ import { useRooms } from '../lib/rooms'
 export function Page({ title, text, children, crumbs = [] }: { title: string; text?: string; children: ReactNode; crumbs?: [string, string][] }) {
   const { t, to } = useI18n()
   return (
-    <div className="wrap pt-[76px] pb-12 md:pt-[124px] md:pb-20">
+    <div className="wrap pt-[62px] pb-9 md:pt-[124px] md:pb-20">
       <nav aria-label="Breadcrumb"><ol className="flex flex-wrap items-center gap-1.5 text-[14px]">
         {([['/', t.home], ...crumbs] as [string, string][]).map(([p, n]) => <li key={p} className="flex items-center gap-1.5"><Link to={to(p)} className="py-1 font-semibold text-rust hover:underline max-xl:-mx-1.5 max-xl:inline-flex max-xl:min-h-11 max-xl:min-w-11 max-xl:items-center max-xl:justify-center max-xl:px-1.5">{n}</Link><ChevronRight size={14} className="flip" aria-hidden /></li>)}
         <li aria-current="page">{title}</li></ol></nav>
-      <h1 className="mt-3 text-[42px] leading-none max-md:mt-1 md:text-[64px]">{title}</h1>
-      {text && <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed">{text}</p>}
-      <div className="mt-9 max-md:mt-6">{children}</div>
+      <h1 className="mt-3 text-[35px] leading-none max-md:mt-0 md:text-[64px] rtl:max-md:text-[28px]">{title}</h1>
+      {text && <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed max-md:mt-2 max-md:text-[16px]">{text}</p>}
+      <div className="mt-9 max-md:mt-4">{children}</div>
     </div>
   )
 }
@@ -36,11 +36,11 @@ export function GalleryPage() {
   return (
     <>
       <Page title={t.galTitle}>
-        <div className="grid gap-11 md:gap-16">
+        <div className="grid gap-8 md:gap-16">
           {rooms.map((r, i) => (
             <section key={r.slug} aria-labelledby={`g-${r.slug}`}>
-              <div className="mb-5 flex flex-wrap items-end justify-between gap-x-6">
-                <h2 id={`g-${r.slug}`} className="text-[34px] leading-none md:text-[42px]">{r.name[lang]}</h2>
+              <div className="mb-5 flex flex-wrap items-end justify-between gap-x-6 max-md:mb-2">
+                <h2 id={`g-${r.slug}`} className="text-[27px] leading-none md:text-[42px] rtl:max-md:text-[22px]">{r.name[lang]}</h2>
                 <Link to={to(`/stay/${r.slug}`)} className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-bold hover:text-rust">{t.details}<ChevronRight size={16} className="flip" aria-hidden /></Link>
               </div>
               <Gallery images={[r.image, ...r.more] as ImageKey[]} priority={i === 0} />

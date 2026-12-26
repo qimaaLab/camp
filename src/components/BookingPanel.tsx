@@ -139,7 +139,7 @@ function RequestForm({ room, stay, close }: { room: Room; stay: Stay; close: () 
       <span id={`e-${k}`} role="alert" className={err[k] ? `mt-1 block ${bad}` : 'sr-only'}>{err[k] && msg}</span></label>)
   return (
     <form ref={box} onSubmit={submit} noValidate className="grid gap-6 md:grid-cols-[1.1fr_1fr] md:gap-8">
-      <div className="grid content-start gap-4"><h2 id="req-h" className="pe-12 text-[36px] leading-none">{b.formTitle}</h2>
+      <div className="grid content-start gap-4"><h2 id="req-h" className="pe-12 text-[36px] max-md:text-[29px] leading-none">{b.formTitle}</h2>
         {field('name', b.name, t.errName, { autoComplete: 'name', maxLength: 120, required: true })}
         {field('phone', b.phone, t.errPhone, { type: 'tel', dir: 'ltr', autoComplete: 'tel', maxLength: 25, required: true })}
         {field('email', b.email, b.errEmail, { type: 'email', dir: 'ltr', autoComplete: 'email', maxLength: 200, required: policy.emailRequired }, !policy.emailRequired)}
@@ -171,8 +171,8 @@ export function RoomBooking({ room }: { room: Room }) {
       <div className="room-bar fixed inset-x-0 bottom-0 z-30 border-t border-ocean/12 bg-paper/97 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-12px_rgb(11_41_46/.35)] lg:hidden">
         <div className="wrap flex items-center justify-between gap-4 py-3"><p className="min-w-0 text-[13px] leading-snug"><strong className="block text-[16px]">{stay.quote ? egp(stay.quote.total, lang) : low != null ? `${b.from} ${egp(low, lang)}` : b.onRequest}</strong><span className="block truncate">{d.nights ? `${d.nightsText} • ${d.party}` : d.party}</span></p>
           <button type="button" aria-haspopup="dialog" onClick={() => sheet.current?.showModal()} className="btn-sea shrink-0 max-[379px]:px-4"><CalendarCheck size={18} aria-hidden className="max-[379px]:hidden" />{b.request}</button></div></div>
-      <dialog ref={sheet} aria-label={b.panel} onClick={outside(sheet)} className="fixed inset-x-0 top-auto bottom-0 max-h-[92dvh] w-full overflow-y-auto rounded-t-[24px] bg-paper p-5 pb-8 text-ocean backdrop:bg-ocean/60 md:mx-auto md:max-w-[560px] lg:hidden">{x(sheet)}<Panel room={room} stay={stay} onRequest={request} title={false} /></dialog>
-      <dialog ref={form} aria-labelledby="req-h" onClick={outside(form)} className="fixed inset-0 m-auto h-fit max-h-[94dvh] w-full max-w-[940px] overflow-y-auto bg-paper p-5 text-ocean backdrop:bg-ocean/60 max-md:mb-0 max-md:rounded-t-[24px] md:rounded-[24px] md:p-9">{x(form)}{open > 0 && <RequestForm key={open} room={room} stay={stay} close={() => form.current?.close()} />}</dialog>
+      <dialog ref={sheet} aria-label={b.panel} onClick={outside(sheet)} className="fixed inset-x-0 top-auto bottom-0 max-h-[92dvh] w-full overflow-y-auto rounded-t-[24px] bg-paper p-5 pb-[calc(2rem+env(safe-area-inset-bottom))] text-ocean backdrop:bg-ocean/60 md:mx-auto md:max-w-[560px] lg:hidden">{x(sheet)}<Panel room={room} stay={stay} onRequest={request} title={false} /></dialog>
+      <dialog ref={form} aria-labelledby="req-h" onClick={outside(form)} className="fixed inset-0 m-auto h-fit max-h-[94dvh] w-full max-w-[940px] overflow-y-auto bg-paper p-5 text-ocean backdrop:bg-ocean/60 max-md:mb-0 max-md:rounded-t-[24px] max-md:pb-[calc(2rem+env(safe-area-inset-bottom))] md:rounded-[24px] md:p-9">{x(form)}{open > 0 && <RequestForm key={open} room={room} stay={stay} close={() => form.current?.close()} />}</dialog>
     </>
   )
 }

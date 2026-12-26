@@ -5,17 +5,21 @@ import { useI18n } from '../lib/i18n'
 import { Img } from './ui'
 
 // Each pattern fills three rows of four columns exactly
-const big = 'col-span-2 row-span-2', wide = 'md:col-span-2'
+const big = 'col-span-2 row-span-2', wide = 'md:col-span-2', lead = 'max-md:col-span-3 max-md:row-span-2 md:col-span-2 md:row-span-2', two = 'max-md:col-span-2'
 const plain = ['']
-const seven = [big, '', '', '', '', wide, wide]
-const six = [big, '', '', wide, wide, 'col-span-2']
+// Phones use three columns: `two` and `lead` only change the phone layout
+const seven = [big, '', '', two, '', wide, 'col-span-2']
+const six = [big, '', '', wide, wide, wide]
 const eight = [big, '', '', '', '', 'col-span-2', '', '']
+const leadSeven = [lead, '', '', '', '', wide, wide]
+const leadSix = [lead, '', '', wide, wide, 'col-span-2']
+const leadEight = [lead, two, '', '', '', 'col-span-2', '', '']
 
-export function Gallery({ images, priority, trip }: { images: ImageKey[]; priority?: boolean; /** One wide photo with thumbnails under it. */ trip?: boolean }) {
+export function Gallery({ images, priority, trip, room }: { images: ImageKey[]; priority?: boolean; /** Phones show the first photo full width. */ room?: boolean; /** One wide photo with thumbnails under it. */ trip?: boolean }) {
   const { t, lang } = useI18n()
   const [open, setOpen] = useState<number | null>(null)
   const dlg = useRef<HTMLDialogElement>(null)
-  const spans = trip ? ['col-span-3 aspect-[16/10] md:aspect-[5/2]', ...images.slice(1).map(() => 'aspect-[4/3] md:aspect-[5/2]')] : images.length === 6 ? six : images.length === 8 ? eight : images.length === 7 ? seven : plain
+  const spans = trip ? ['col-span-3 aspect-[16/10] md:aspect-[5/2]', ...images.slice(1).map(() => 'aspect-[4/3] md:aspect-[5/2]')] : images.length === 6 ? (room ? leadSix : six) : images.length === 8 ? (room ? leadEight : eight) : images.length === 7 ? (room ? leadSeven : seven) : plain
   const isOpen = open !== null
   useEffect(() => { if (isOpen) dlg.current?.showModal() }, [isOpen])
   const step = (d: number) => setOpen((o) => (o === null ? o : (o + d + images.length) % images.length))
@@ -23,11 +27,11 @@ export function Gallery({ images, priority, trip }: { images: ImageKey[]; priori
   const x0 = useRef(0)
   return (
     <>
-      <ul className={trip ? 'grid grid-cols-3 gap-2.5' : `grid auto-rows-[150px] grid-flow-dense grid-cols-2 gap-3 md:gap-4 md:auto-rows-[200px] md:grid-cols-4 xl:auto-rows-[230px]`}>
+      <ul className={trip ? 'grid grid-cols-3 gap-2.5' : `grid auto-rows-[150px] grid-flow-dense grid-cols-2 gap-3 max-md:auto-rows-[96px] max-md:grid-cols-3 max-md:gap-2 md:gap-4 md:auto-rows-[200px] md:grid-cols-4 xl:auto-rows-[230px]`}>
         {images.map((k, i) => (
           <li key={k} className={`${spans[i % spans.length]}`}>
-            <button type="button" onClick={() => setOpen(i)} aria-label={`${t.openPhoto}: ${alt[k][lang]}`} className="group block size-full overflow-hidden rounded-[16px] bg-sand/40">
-              <Img k={k} decorative eager={i === 0 && !!priority} sizes={trip ? (i ? '(max-width: 767px) 31vw, 280px' : '(max-width: 1023px) 92vw, 830px') : spans[i % spans.length] ? '(max-width: 767px) 92vw, 620px' : '(max-width: 767px) 46vw, 420px'} className={`size-full object-cover ${tileFocus[k] ?? ''} transition-transform duration-700 group-hover:scale-105`} />
+            <button type="button" onClick={() => setOpen(i)} aria-label={`${t.openPhoto}: ${alt[k][lang]}`} className="group block size-full overflow-hidden rounded-[16px] max-md:rounded-[12px] bg-sand/40">
+              <Img k={k} decorative eager={i === 0 && !!priority} sizes={trip ? (i ? '(max-width: 767px) 31vw, 280px' : '(max-width: 1023px) 92vw, 830px') : spans[i % spans.length] && spans[i % spans.length] !== two ? '(max-width: 767px) 92vw, 620px' : '(max-width: 767px) 46vw, 420px'} className={`size-full object-cover ${tileFocus[k] ?? ''} transition-transform duration-700 group-hover:scale-105`} />
             </button>
           </li>))}
       </ul>

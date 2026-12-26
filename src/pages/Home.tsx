@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <div className="wrap relative z-10 -mt-[72px] max-w-[1200px]"><BookingWidget /></div>
+      <div className="wrap relative z-10 -mt-[72px] max-md:-mt-11 max-w-[1200px]"><BookingWidget /></div>
       <AboutSection />
       <AccommodationSection />
       <BeachExperience />
