@@ -24,7 +24,7 @@ function LangLink({ className }: { className: string }) {
 }
 
 export function Logo({ className }: { className: string }) {
-  return <img src={asset('assets/brand/sea-view-logo-light-240.webp')} width={240} height={363} alt="Sea View Camp" className={className} />
+  return <img src={asset('assets/brand/sea-view-logo-light.svg')} width={2005} height={567} alt="Sea View Camp Nuweiba" className={className} />
 }
 
 export function Header() {
@@ -43,7 +43,7 @@ export function Header() {
   return (
     <header className={`on-dark fixed inset-x-0 top-0 z-40 text-white transition-colors duration-300 ${bg ? 'bg-sea shadow-[0_1px_0_rgb(255_255_255/.08)]' : 'bg-linear-to-b from-[#140c07]/60 to-transparent'}`}>
       <div className={`wrap flex items-center gap-4 transition-[height] duration-300 ${bg ? 'h-[76px]' : 'h-[92px] xl:h-[112px]'}`}>
-        <Link to={to('/')} aria-label="Sea View Camp" className="shrink-0"><Logo className={`w-auto transition-[height] duration-300 ${bg ? 'h-[60px]' : 'h-[74px] xl:h-[92px]'}`} /></Link>
+        <Link to={to('/')} aria-label="Sea View Camp" className="shrink-0"><Logo className={`w-auto transition-[height] duration-300 ${bg ? 'h-[46px] xl:h-[54px]' : 'h-[50px] md:h-[60px] xl:h-[76px]'}`} /></Link>
         <nav aria-label={t.menu} className="mx-auto hidden gap-8 xl:flex">
           {items.map(([k, href]) => (
             <Link key={k} to={to(href)} aria-current={active === k ? 'page' : undefined}
@@ -55,7 +55,7 @@ export function Header() {
         <button type="button" onClick={() => menu.current?.showModal()} aria-label={t.menu} className="grid size-11 place-items-center xl:hidden"><Menu size={30} strokeWidth={1.75} /></button>
       </div>
       <dialog ref={menu} aria-label={t.menu} onClick={(e) => (e.target as HTMLElement).closest('a') && menu.current?.close()} className="on-dark h-dvh w-screen bg-sea text-white open:flex open:flex-col">
-        <div className="wrap flex h-[92px] shrink-0 items-center justify-between"><Logo className="h-[74px] w-auto" />
+        <div className="wrap flex h-[92px] shrink-0 items-center justify-between"><Logo className="h-[50px] w-auto md:h-[60px]" />
           <button type="button" onClick={() => menu.current?.close()} aria-label={t.close} className="grid size-11 place-items-center"><X size={30} strokeWidth={1.75} /></button></div>
         <nav className="wrap rise flex grow flex-col justify-center gap-1 overflow-y-auto">
           {items.map(([k, href]) => <Link key={k} to={to(href)} className="border-b border-white/12 py-3 font-serif text-[34px] font-semibold">{t[k]}</Link>)}

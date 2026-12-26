@@ -202,7 +202,7 @@ export function Footer() {
   return (
     <footer className="on-dark bg-ocean text-white">
       <div className="wrap grid grid-cols-2 gap-x-6 gap-y-10 py-14 md:grid-cols-4 xl:grid-cols-[1.2fr_1fr_1fr_1.8fr_1fr]">
-        <Link to={to('/')} aria-label="Sea View Camp" className="max-xl:col-span-full"><Logo className="h-[132px] w-auto" /></Link>
+        <Link to={to('/')} aria-label="Sea View Camp" className="max-xl:col-span-full"><Logo className="h-auto w-[230px] xl:w-[220px]" /></Link>
         <nav aria-label={t.quick} className={col}><h3 className="mb-1 !font-sans text-[16px] !font-bold !tracking-normal">{t.quick}</h3>
           {([['home', '/'], ['stay', '/stay'], ['experiences', '/#experiences'], ['gallery', '/gallery']] as const).map(([k, h]) => <Link key={k} to={to(h)} className={a}>{t[k]}</Link>)}</nav>
         <nav aria-label={t.about} className={col}><h3 className="mb-1 !font-sans text-[16px] !font-bold !tracking-normal">{t.about}</h3>

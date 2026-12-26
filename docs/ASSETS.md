@@ -37,17 +37,18 @@ To replace a photo, export it at the same path and widths, then update its size 
 
 Arabic alt text is in `src/content/media.ts`.
 
-## Logo (original uploaded badge)
+## Logo (supplied by client, 26 Dec 2026)
 
-The background was removed and the file enlarged from 443×451. Shapes, colours and proportions are unchanged.
+Traced from the supplied file to SVG. Shapes and proportions are unchanged. The light version recolours the dark parts white and brightens the gold and teal so the logo reads on dark backgrounds.
 
 | File | Use |
 |---|---|
-| `brand/sea-view-logo.png` / `.webp` | Light backgrounds |
-| `brand/sea-view-logo-light.png` / `.webp` | Dark backgrounds: original badge with a thin ivory outline. Used in the header and footer |
-| `brand/sea-view-logo-mono-ivory.png` | One colour, on dark |
-| `brand/sea-view-logo-mono-teal.png` | One colour, on light |
-| `brand/favicon.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Browser and device icons |
+| `brand/sea-view-logo.svg` / `.png` | Original colours, light backgrounds |
+| `brand/sea-view-logo-light.svg` / `.png` | Dark backgrounds. Used in the header and footer |
+| `brand/sea-view-logo-mono-ivory.svg` | One colour, on dark |
+| `brand/sea-view-logo-mono-teal.svg` | One colour, on light |
+| `brand/sea-view-mark.svg`, `sea-view-mark-light.svg` | Symbol without the text |
+| `brand/favicon.svg`, `favicon.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Browser and device icons |
 
 ## Icons (drawn for this project, SVG, 48×48 grid)
 
