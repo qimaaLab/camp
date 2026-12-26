@@ -18,7 +18,7 @@ function More({ to, children }: { to: string; children: string }) {
 function Features({ items, className }: { items: Feature[]; className: string }) {
   const { lang } = useI18n()
   return <ul className={className}>{items.filter((f) => f.confirmed).map((f) => (
-    <li key={f.label.en} className="flex flex-col items-center gap-2 px-1 text-center text-[14px] leading-snug font-bold"><Icon name={f.icon} className="size-11 text-amber" />{f.label[lang]}</li>))}</ul>
+    <li key={f.label.en} className="flex flex-col items-center gap-2 px-1 text-center text-[14px] leading-snug font-bold">{f.art ? <img src={asset(`assets/icons-3d/${f.art}.webp`)} width={360} height={340} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[136px] transition-transform duration-500 hover:-translate-y-1" /> : <Icon name={f.icon} className="size-11 text-amber" />}{f.label[lang]}</li>))}</ul>
 }
 
 export function AboutSection() {
@@ -29,10 +29,10 @@ export function AboutSection() {
         <div>
           <Heading eye={t.aboutEye} title={t.aboutTitle} id="about-h" />
           <p className="mt-4 max-w-[44ch] text-[17px] leading-relaxed">{t.aboutText}</p>
-          <Features items={aboutFeatures} className="mt-8 grid max-w-[460px] grid-cols-3 divide-x divide-ocean/12 rtl:divide-x-reverse" />
+          <Features items={aboutFeatures} className="mt-7 grid max-w-[500px] grid-cols-3 divide-x divide-ocean/12" />
         </div>
         <div className="relative overflow-hidden rounded-[22px]">
-          <Img k="beach/beach-huts" sizes="(max-width: 767px) 150vw, 1000px" className="aspect-[4/3] w-full object-cover object-[70%_50%] md:aspect-square xl:aspect-[16/9]" />
+          <Img k="about/room-sea-view" sizes="(max-width: 767px) 150vw, 1000px" className="aspect-[4/3] w-full object-cover object-[44%_50%] md:aspect-square xl:aspect-[16/9]" />
           {site.video.tour && <a href={asset(site.video.tour)} className="btn-line on-dark absolute end-5 bottom-5"><Play size={17} fill="currentColor" aria-hidden />{t.tour}</a>}
         </div>
       </Reveal>

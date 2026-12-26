@@ -115,7 +115,7 @@
   "height": 832,
   "source": "approved design reference, restored",
   "origin": "Ref 2 beach photo, button removed",
-  "section": "About, room pages, gallery",
+  "section": "Room pages, gallery",
   "desktopCrop": "16:9, focus 70% 50%",
   "mobileCrop": "4:3, focus 70% 50%",
   "alt": "Three palm-thatched huts on the beach, a few steps from the sea"
@@ -240,5 +240,16 @@
   "desktopCrop": "grid tile, cover",
   "mobileCrop": "grid tile, cover",
   "alt": "Sun on the horizon over a dark sea"
+ },
+ {
+  "file": "about/room-sea-view.webp",
+  "width": 1774,
+  "height": 887,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "About",
+  "desktopCrop": "16:9, focus 44% 50%",
+  "mobileCrop": "4:3, focus 44% 50%",
+  "alt": "Low orange sun over the sea, seen from the bed through the wooden windows of a room"
  }
 ]

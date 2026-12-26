@@ -25,12 +25,13 @@ export const site = {
   video: { hero: '', tour: '' },
 }
 
-export interface Feature { icon: string; label: L; confirmed: boolean }
+/** `art` is an optional 3D picture in /public/assets/icons-3d that replaces the line icon. */
+export interface Feature { icon: string; art?: string; label: L; confirmed: boolean }
 
 export const aboutFeatures: Feature[] = [
-  { icon: 'beachfront', label: { en: 'Beachfront', ar: 'على الشاطئ' }, confirmed: true },
-  { icon: 'mountains', label: { en: 'Sea & Mountain Views', ar: 'إطلالة على البحر والجبال' }, confirmed: true },
-  { icon: 'palm', label: { en: 'All Facilities', ar: 'كل الخدمات' }, confirmed: true },
+  { icon: 'beachfront', art: 'beachfront', label: { en: 'Beachfront', ar: 'على الشاطئ' }, confirmed: true },
+  { icon: 'mountains', art: 'sea-mountain-views', label: { en: 'Sea & Mountain Views', ar: 'إطلالة على البحر والجبال' }, confirmed: true },
+  { icon: 'palm', art: 'all-facilities', label: { en: 'All Facilities', ar: 'كل الخدمات' }, confirmed: true },
 ]
 
 /** Set confirmed: true once the owner confirms an item. Unconfirmed items are never rendered. */

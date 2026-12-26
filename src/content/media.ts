@@ -13,6 +13,7 @@ export const alt: Record<ImageKey, L> = {
   'accommodation/building-sea-view/exterior': { en: 'Two-storey white building with wooden balconies', ar: 'مبنى أبيض من طابقين بشرفات خشبية' },
   'accommodation/khosha/beachfront': { en: 'Palm-thatched khosha with loungers on the sand', ar: 'خوشة من سعف النخيل بها كراسي استرخاء على الرمال' },
   'accommodation/bungalow-double-triple/exterior': { en: 'Raised wooden bungalow with a covered porch and steps', ar: 'بنجالو خشبي مرتفع بشرفة مغطاة وسلم' },
+  'about/room-sea-view': { en: 'Low orange sun over the sea, seen from the bed through the wooden windows of a room', ar: 'الشمس فوق البحر من السرير عبر الشبابيك الخشبية للغرفة' },
   'beach/beach-huts': { en: 'Three palm-thatched huts on the beach, a few steps from the sea', ar: 'ثلاث خوش من سعف النخيل على الشاطئ على بعد خطوات من البحر' },
   'beach/beach-experience': { en: 'Wooden loungers in the shade of a thatched roof, facing the sea', ar: 'كراسي خشبية تحت سقف من السعف في مواجهة البحر' },
   'beach/beachfront-sunset': { en: 'Orange sky over the sea from a wooden balcony with a hanging lamp', ar: 'سماء برتقالية فوق البحر من شرفة خشبية بها مصباح معلق' },

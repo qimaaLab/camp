@@ -2,7 +2,7 @@
 
 All files are in `public/assets/`. Each photo has a full-size `.webp` master plus responsive `-<width>.avif` and `-<width>.webp` copies.
 
-**Photo source:** the hero photos were supplied by the client (1672×941, enlarged to 2880px). The rest are interim: each was extracted on its own from the approved design references, cleaned of interface text, and enlarged with Real-ESRGAN. Fine detail is reconstructed, so replace them with the camp's own photos before launch, room photos first.
+**Photo source:** the hero photos (1672×941, enlarged to 2880px) and the About photo were supplied by the client. The rest are interim: each was extracted on its own from the approved design references, cleaned of interface text, and enlarged with Real-ESRGAN. Fine detail is reconstructed, so replace them with the camp's own photos before launch, room photos first.
 
 To replace a photo, export it at the same path and widths, then update its size in `src/content/images.json` and its alt text in `src/content/media.ts`.
 
@@ -20,7 +20,7 @@ To replace a photo, export it at the same path and widths, then update its size 
 | `accommodation/building-sea-view/exterior.webp` | 1400×686 | Ref 4 photo strip | Building Rooms card and page, gallery | card: top 80%; page 3:2 | same | Two-storey white building with wooden balconies |
 | `accommodation/khosha/beachfront.webp` | 1400×1125 | Ref 1 beach photo, right hut | Khosha card and page, gallery | card: top 80%; page 3:2 | same | Palm-thatched khosha with loungers on the sand |
 | `accommodation/bungalow-double-triple/exterior.webp` | 1400×798 | Ref 4 photo strip | Bungalow card and page, gallery | card: top 80%; page 3:2 | same | Raised wooden bungalow with a covered porch and steps |
-| `beach/beach-huts.webp` | 2160×832 | Ref 2 beach photo, button removed | About, room pages, gallery | 16:9, focus 70% 50% | 4:3, focus 70% 50% | Three palm-thatched huts on the beach, a few steps from the sea |
+| `beach/beach-huts.webp` | 2160×832 | Ref 2 beach photo, button removed | Room pages, gallery | 16:9, focus 70% 50% | 4:3, focus 70% 50% | Three palm-thatched huts on the beach, a few steps from the sea |
 | `beach/beach-experience.webp` | 1400×771 | Ref 1 Beach Experience | Beach Experience, room pages, gallery | 16:10 | 16:10 | Wooden loungers in the shade of a thatched roof, facing the sea |
 | `beach/beachfront-sunset.webp` | 1920×1345 | Ref 3 hero, right side | Gallery lead photo, room pages | 2x2 tile | 2x2 tile | Orange sky over the sea from a wooden balcony with a hanging lamp |
 | `experiences/sinai-mountains.webp` | 2000×542 | Ref 1 Experiences, cards removed | Experiences background | cover, focus 20% 50% | same | Mountains beside the sea at dusk |
@@ -32,6 +32,7 @@ To replace a photo, export it at the same path and widths, then update its size 
 | `gallery/bathroom.webp` | 1200×450 | Ref 4 photo strip | Gallery | grid tile, cover | grid tile, cover | Bathroom with a shower, toilet and washbasin |
 | `gallery/shoreline.webp` | 1200×748 | Ref 8 image assets | Gallery | grid tile, cover | grid tile, cover | Turquoise water meeting a sandy shore |
 | `gallery/sunset-sea.webp` | 1200×786 | Ref 8 image assets | Gallery | grid tile, cover | grid tile, cover | Sun on the horizon over a dark sea |
+| `about/room-sea-view.webp` | 1774×887 | Supplied by client, 26 Dec 2026 | About | 16:9, focus 44% 50% | 4:3, focus 44% 50% | Low orange sun over the sea, seen from the bed through the wooden windows of a room |
 | `hero/hero-poster.webp` | 1600×901 | From hero-sunset | Poster for a future hero video | cover | cover | – |
 | `hero/og-image.jpg` | 1200×630 | From hero-sunset | Social sharing | full | full | – |
 
@@ -49,6 +50,10 @@ Traced from the supplied file to SVG. Shapes and proportions are unchanged. The 
 | `brand/sea-view-logo-mono-teal.svg` | One colour, on light |
 | `brand/sea-view-mark.svg`, `sea-view-mark-light.svg` | Symbol without the text |
 | `brand/favicon.svg`, `favicon.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Browser and device icons |
+
+## 3D icons (supplied by client, 26 Dec 2026)
+
+Transparent background, 710×670 PNG master and 360×340 WebP for the site: `icons-3d/beachfront`, `icons-3d/sea-mountain-views`, `icons-3d/all-facilities`. Used in the About section.
 
 ## Icons (drawn for this project, SVG, 48×48 grid)
 
