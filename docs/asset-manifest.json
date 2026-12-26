@@ -330,6 +330,17 @@
   "alt": "Row of raised wooden bungalows with red roofs on the sand, with the sea beside them"
  },
  {
+  "file": "experiences/experiences-hero.webp",
+  "width": 2172,
+  "height": 724,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "Experiences page hero",
+  "desktopCrop": "cover, focus 100% 30%",
+  "mobileCrop": "same photo, focus 70% 30%",
+  "alt": "Two hikers above a turquoise bay, with red-brown mountains and a white sailboat at golden hour"
+ },
+ {
   "file": "experiences/nuweiba-panorama.webp",
   "width": 2880,
   "height": 1280,

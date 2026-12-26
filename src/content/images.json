@@ -303,6 +303,16 @@
    1336
   ]
  },
+ "experiences/experiences-hero": {
+  "w": 2172,
+  "h": 724,
+  "widths": [
+   800,
+   1200,
+   1600,
+   2172
+  ]
+ },
  "experiences/nuweiba-panorama": {
   "w": 2880,
   "h": 1280,

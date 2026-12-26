@@ -30,8 +30,9 @@ function TripHero() {
   }, [])
   return (
     <section ref={ref} className="trip-hero on-dark relative isolate mt-[76px] flex h-[340px] items-center overflow-hidden bg-ocean text-white md:h-[400px] xl:h-[440px]">
-      <div aria-hidden className="trip-hero-photo -z-10"><Img k="hero/hero-beachfront" mobile="hero/hero-beachfront-mobile" eager decorative sizes="100vw" className="size-full object-cover object-[50%_66%]" /><div className="trip-hero-second absolute inset-0"><Img k="hero/hero-camp" mobile="hero/hero-camp-mobile" decorative sizes="100vw" className="size-full object-cover object-[50%_42%]" /></div></div>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-ocean/75 via-ocean/35 to-transparent rtl:bg-linear-to-l" />
+      {/* `sizes` follows the photo's 3:1 shape: on narrow screens it is far wider than the hero that crops it. */}
+      <div aria-hidden className="trip-hero-photo -z-10"><Img k="experiences/experiences-hero" eager decorative sizes="(max-width: 767px) max(100vw, 1260px), (max-width: 1279px) 1440px, max(100vw, 1560px)" className="size-full object-cover object-[70%_30%] md:object-[64%_30%] lg:object-[100%_30%]" /></div>
+      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-ocean/65 via-ocean/20 via-45% to-transparent to-75% rtl:bg-linear-to-l" />
       <div className="wrap rise [text-shadow:0_1px_20px_rgb(6_26_30/.55)]"><h1 className="text-[52px] leading-none md:text-[76px]">{x.title}</h1><p className="mt-3 text-[18px] md:text-[23px]">{x.sub}</p></div>
     </section>
   )

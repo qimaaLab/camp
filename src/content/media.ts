@@ -63,6 +63,7 @@ export const alt: Record<ImageKey, L> = {
   'accommodation/bungalow-double-triple/bathroom': { en: 'Private bathroom with marble-pattern tiles, a shower, toilet and washbasin', ar: 'حمام خاص ببلاط شكل الرخام به دش وحوض' },
   'accommodation/bungalow-double-triple/exterior-card': { en: 'Row of raised wooden bungalows with red roofs on the sand, with the sea beside them', ar: 'صف من البنجالو الخشبي المرتفع بأسقف حمراء على الرمال بجانب البحر' },
   'about/room-sea-view': { en: 'Low orange sun over the sea, seen from the bed through the wooden windows of a room', ar: 'الشمس فوق البحر من السرير عبر الشبابيك الخشبية للغرفة' },
+  'experiences/experiences-hero': { en: 'Two hikers above a turquoise bay, with red-brown mountains and a white sailboat at golden hour', ar: 'شخصان يتمشيان فوق خليج فيروزي، مع جبال بنية محمرة ومركب شراعي أبيض وقت الغروب' },
   'experiences/nuweiba-panorama': { en: 'The Gulf of Aqaba, its mountains and the camp beach at dawn, seen from a wooden balcony', ar: 'خليج العقبة والجبال وشاطئ الكامب وقت الشروق من شرفة خشبية' },
   'experiences/nuweiba-panorama-mobile': { en: 'The Gulf of Aqaba, its mountains and the camp beach at dawn', ar: 'خليج العقبة والجبال وشاطئ الكامب وقت الشروق' },
   'experiences/3d/beach-days': { en: '3D scene of two wooden loungers under a straw umbrella beside turquoise water', ar: 'مشهد ثلاثي الأبعاد لكرسيين خشبيين تحت شمسية من القش بجانب مياه فيروزية' },
