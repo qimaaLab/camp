@@ -1,16 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
-import { alt, type ImageKey } from '../content/media'
+import { alt, tileFocus, type ImageKey } from '../content/media'
 import { useI18n } from '../lib/i18n'
 import { Img } from './ui'
 
-// Seven photos fill three rows of four columns exactly
-const spans = ['md:col-span-2 md:row-span-2', '', '', '', '', 'md:col-span-2', 'md:col-span-2']
+// Each pattern fills three rows of four columns exactly
+const big = 'col-span-2 row-span-2', wide = 'md:col-span-2'
+const seven = [big, '', '', '', '', wide, wide]
+const six = [big, '', '', wide, wide, 'col-span-2']
 
 export function Gallery({ images, full, priority }: { images: ImageKey[]; full?: boolean; priority?: boolean }) {
   const { t, lang } = useI18n()
   const [open, setOpen] = useState<number | null>(null)
   const dlg = useRef<HTMLDialogElement>(null)
+  const spans = images.length === 6 ? six : seven
   const isOpen = open !== null
   useEffect(() => { if (isOpen) dlg.current?.showModal() }, [isOpen])
   const step = (d: number) => setOpen((o) => (o === null ? o : (o + d + images.length) % images.length))
@@ -20,9 +23,9 @@ export function Gallery({ images, full, priority }: { images: ImageKey[]; full?:
     <>
       <ul className={`grid auto-rows-[150px] grid-flow-dense grid-cols-2 gap-3 md:gap-4 ${full ? 'md:auto-rows-[210px] md:grid-cols-4' : 'md:auto-rows-[200px] md:grid-cols-4 xl:auto-rows-[230px]'}`}>
         {images.map((k, i) => (
-          <li key={k} className={`${spans[i % 7]} ${i % 7 === 0 ? 'max-md:col-span-2 max-md:row-span-2' : ''}`}>
+          <li key={k} className={`${spans[i % spans.length]}`}>
             <button type="button" onClick={() => setOpen(i)} aria-label={`${t.openPhoto}: ${alt[k][lang]}`} className="group block size-full overflow-hidden rounded-[16px] bg-sand/40">
-              <Img k={k} decorative eager={i === 0 && !!priority} sizes={spans[i % 7] ? '(max-width: 767px) 92vw, 620px' : '(max-width: 767px) 46vw, 420px'} className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <Img k={k} decorative eager={i === 0 && !!priority} sizes={spans[i % spans.length] ? '(max-width: 767px) 92vw, 620px' : '(max-width: 767px) 46vw, 420px'} className={`size-full object-cover ${tileFocus[k] ?? ''} transition-transform duration-700 group-hover:scale-105`} />
             </button>
           </li>))}
       </ul>

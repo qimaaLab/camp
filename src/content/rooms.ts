@@ -13,7 +13,7 @@ export interface Room {
   image: string
   /** Part of the main photo to keep when a card crops it. */
   focus?: string
-  /** Two photos show beside the main one. Six fill the photo grid with a lightbox. */
+  /** Two photos show beside the main one. Five or six fill the photo grid with a lightbox. */
   more: string[]
   /** Set true only where the inventory really has one. */
   miniBar: boolean
@@ -47,7 +47,7 @@ export const rooms: Room[] = [
       en: 'Sea view rooms in the camp building for up to three guests, each with a king bed and a single bed.',
       ar: 'غرف بإطلالة على البحر داخل مبنى الكامب تتسع لثلاثة أفراد، بكل غرفة سرير كينج وسرير مفرد.',
     },
-    image: 'accommodation/building-sea-view/exterior', more: ['beach/beach-huts', 'beach/beachfront-sunset'],
+    image: 'accommodation/building-sea-view/exterior', focus: 'object-[42%_50%]', more: ['accommodation/building-sea-view/king-bed', 'accommodation/building-sea-view/bathroom', 'accommodation/building-sea-view/beds', 'accommodation/building-sea-view/balcony', 'accommodation/building-sea-view/beach-view'],
   },
   {
     slug: 'khosha', capacity: null, miniBar: false,

@@ -67,14 +67,14 @@
  },
  {
   "file": "accommodation/building-sea-view/exterior.webp",
-  "width": 1400,
-  "height": 686,
-  "source": "approved design reference, restored",
-  "origin": "Ref 4 photo strip",
-  "section": "Building Rooms card and page, gallery",
-  "desktopCrop": "card: top 80%; page 3:2",
-  "mobileCrop": "same",
-  "alt": "Two-storey white building with wooden balconies"
+  "width": 1671,
+  "height": 941,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "Building Rooms page, card, gallery",
+  "desktopCrop": "grid tile, cover; card focus 42% 50%",
+  "mobileCrop": "grid tile, cover",
+  "alt": "Two-storey white building with wooden balconies, a thatched roof and wicker seating outside each room"
  },
  {
   "file": "accommodation/khosha/beachfront.webp",
@@ -176,17 +176,6 @@
   "alt": "Covered terrace with two wicker chairs at dusk"
  },
  {
-  "file": "gallery/room-white.webp",
-  "width": 1400,
-  "height": 728,
-  "source": "approved design reference, restored",
-  "origin": "Ref 4 photo strip",
-  "section": "Gallery",
-  "desktopCrop": "grid tile, cover",
-  "mobileCrop": "grid tile, cover",
-  "alt": "White room with a double bed, a mirror and air conditioning"
- },
- {
   "file": "gallery/room-yellow.webp",
   "width": 1200,
   "height": 934,
@@ -196,17 +185,6 @@
   "desktopCrop": "grid tile, cover",
   "mobileCrop": "grid tile, cover",
   "alt": "Wood-panelled room with a yellow bedspread"
- },
- {
-  "file": "gallery/bathroom.webp",
-  "width": 1200,
-  "height": 450,
-  "source": "approved design reference, restored",
-  "origin": "Ref 4 photo strip",
-  "section": "Gallery",
-  "desktopCrop": "grid tile, cover",
-  "mobileCrop": "grid tile, cover",
-  "alt": "Bathroom with a shower, toilet and washbasin"
  },
  {
   "file": "gallery/shoreline.webp",
@@ -317,5 +295,60 @@
   "desktopCrop": "grid tile, cover",
   "mobileCrop": "grid tile, cover",
   "alt": "Low orange sun over the sea, seen from the bed"
+ },
+ {
+  "file": "accommodation/building-sea-view/king-bed.webp",
+  "width": 1671,
+  "height": 941,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "Building Rooms page",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "grid tile, cover",
+  "alt": "White room with a king bed, air conditioning and a tall mirror"
+ },
+ {
+  "file": "accommodation/building-sea-view/bathroom.webp",
+  "width": 1670,
+  "height": 941,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "Building Rooms page",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "grid tile, cover",
+  "alt": "Private bathroom with grey tiles, a toilet, washbasin and mirror"
+ },
+ {
+  "file": "accommodation/building-sea-view/beds.webp",
+  "width": 1670,
+  "height": 941,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "Building Rooms page, gallery",
+  "desktopCrop": "grid tile, cover, focus 50% 80%",
+  "mobileCrop": "grid tile, cover",
+  "alt": "Room with a single bed and a king bed side by side, and air conditioning"
+ },
+ {
+  "file": "accommodation/building-sea-view/balcony.webp",
+  "width": 1672,
+  "height": 941,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "Building Rooms page",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "grid tile, cover",
+  "alt": "Wooden balcony with wicker chairs and a low orange sun over the sea"
+ },
+ {
+  "file": "accommodation/building-sea-view/beach-view.webp",
+  "width": 1672,
+  "height": 941,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "Building Rooms page, gallery",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "grid tile, cover",
+  "alt": "View from the balcony over the beach, the thatched huts and the sea"
  }
 ]

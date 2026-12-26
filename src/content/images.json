@@ -63,13 +63,13 @@
   ]
  },
  "accommodation/building-sea-view/exterior": {
-  "w": 1400,
-  "h": 686,
+  "w": 1671,
+  "h": 941,
   "widths": [
    480,
    800,
    1200,
-   1400
+   1671
   ]
  },
  "accommodation/khosha/beachfront": {
@@ -166,28 +166,9 @@
    1400
   ]
  },
- "gallery/room-white": {
-  "w": 1400,
-  "h": 728,
-  "widths": [
-   480,
-   800,
-   1200,
-   1400
-  ]
- },
  "gallery/room-yellow": {
   "w": 1200,
   "h": 934,
-  "widths": [
-   480,
-   800,
-   1200
-  ]
- },
- "gallery/bathroom": {
-  "w": 1200,
-  "h": 450,
   "widths": [
    480,
    800,
@@ -290,6 +271,56 @@
    800,
    1200,
    1774
+  ]
+ },
+ "accommodation/building-sea-view/king-bed": {
+  "w": 1671,
+  "h": 941,
+  "widths": [
+   480,
+   800,
+   1200,
+   1671
+  ]
+ },
+ "accommodation/building-sea-view/bathroom": {
+  "w": 1670,
+  "h": 941,
+  "widths": [
+   480,
+   800,
+   1200,
+   1670
+  ]
+ },
+ "accommodation/building-sea-view/beds": {
+  "w": 1670,
+  "h": 941,
+  "widths": [
+   480,
+   800,
+   1200,
+   1670
+  ]
+ },
+ "accommodation/building-sea-view/balcony": {
+  "w": 1672,
+  "h": 941,
+  "widths": [
+   480,
+   800,
+   1200,
+   1672
+  ]
+ },
+ "accommodation/building-sea-view/beach-view": {
+  "w": 1672,
+  "h": 941,
+  "widths": [
+   480,
+   800,
+   1200,
+   1672
   ]
  }
 }
