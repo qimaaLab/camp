@@ -1,0 +1,222 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowRight, ExternalLink, MapPin, Phone, Play, Star } from 'lucide-react'
+import { rooms } from '../content/rooms'
+import { aboutFeatures, beachFeatures, experiences, reviews, reviewSummary, site, type Feature } from '../content/site'
+import { galleryHome } from '../content/media'
+import { asset, useI18n } from '../lib/i18n'
+import { AccommodationCard } from './RoomCard'
+import { Gallery } from './Gallery'
+import { Logo } from './Header'
+import { Heading, Icon, Img, Reveal } from './ui'
+
+function More({ to, children }: { to: string; children: string }) {
+  const { to: path } = useI18n()
+  return <Link to={path(to)} className="group mb-1 inline-flex min-h-11 shrink-0 items-center gap-2 text-[15px] font-bold hover:text-rust">{children}<span className="transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1"><ArrowRight size={18} className="flip" /></span></Link>
+}
+
+function Features({ items, className }: { items: Feature[]; className: string }) {
+  const { lang } = useI18n()
+  return <ul className={className}>{items.filter((f) => f.confirmed).map((f) => (
+    <li key={f.label.en} className="flex flex-col items-center gap-2 px-1 text-center text-[14px] leading-snug font-bold"><Icon name={f.icon} className="size-11 text-amber" />{f.label[lang]}</li>))}</ul>
+}
+
+export function AboutSection() {
+  const { t } = useI18n()
+  return (
+    <section id="about" aria-labelledby="about-h" className="wrap py-16 md:py-20">
+      <Reveal className="grid items-center gap-10 md:grid-cols-[5fr_6fr] xl:grid-cols-[5fr_7fr] xl:gap-16">
+        <div>
+          <Heading eye={t.aboutEye} title={t.aboutTitle} id="about-h" />
+          <p className="mt-4 max-w-[44ch] text-[17px] leading-relaxed">{t.aboutText}</p>
+          <Features items={aboutFeatures} className="mt-8 grid max-w-[460px] grid-cols-3 divide-x divide-ocean/12 rtl:divide-x-reverse" />
+        </div>
+        <div className="relative overflow-hidden rounded-[22px]">
+          <Img k="beach/beach-huts" sizes="(max-width: 767px) 150vw, 1000px" className="aspect-[4/3] w-full object-cover object-[70%_50%] md:aspect-square xl:aspect-[16/9]" />
+          {site.video.tour && <a href={asset(site.video.tour)} className="btn-line on-dark absolute end-5 bottom-5"><Play size={17} fill="currentColor" aria-hidden />{t.tour}</a>}
+        </div>
+      </Reveal>
+    </section>
+  )
+}
+
+export function AccommodationSection() {
+  const { t } = useI18n()
+  return (
+    <section id="stay" aria-labelledby="stay-h" className="wrap pb-20">
+      <Reveal>
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6"><Heading eye={t.accEye} title={t.accTitle} id="stay-h" line /><More to="/stay">{t.viewRooms}</More></div>
+        <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">{rooms.map((r) => <li key={r.slug}><AccommodationCard room={r} /></li>)}</ul>
+      </Reveal>
+    </section>
+  )
+}
+
+export function BeachExperience() {
+  const { t } = useI18n()
+  return (
+    <section aria-labelledby="beach-h" className="bg-paper py-16 md:py-20">
+      <Reveal className="wrap grid items-center gap-10 md:grid-cols-2 xl:gap-16">
+        <div>
+          <Heading eye={t.beachEye} title={t.beachTitle} id="beach-h" />
+          <p className="mt-4 max-w-[44ch] text-[17px] leading-relaxed">{t.beachText}</p>
+          <Features items={beachFeatures} className="mt-8 grid grid-cols-4 gap-2" />
+        </div>
+        <div className="overflow-hidden rounded-[22px]"><Img k="beach/beach-experience" sizes="(max-width: 767px) 92vw, 620px" className="aspect-[16/10] w-full object-cover" /></div>
+      </Reveal>
+    </section>
+  )
+}
+
+export function ExperiencesSection() {
+  const { t, lang } = useI18n()
+  return (
+    <section id="experiences" aria-labelledby="exp-h" className="on-dark relative overflow-hidden bg-ocean py-20 text-white md:py-24">
+      <Img k="experiences/sinai-mountains" decorative sizes="(max-width: 767px) 260vw, 110vw" className="absolute inset-0 size-full object-cover object-[20%_50%]" />
+      <div aria-hidden className="absolute inset-0 bg-linear-to-b from-ocean/20 to-ocean/60" />
+      <Reveal className="wrap relative text-center">
+        <p className="eyebrow !text-sun">{t.expEye}</p>
+        <h2 id="exp-h" className="h2 mt-2">{t.expTitle}</h2>
+        <ul className="mx-auto mt-9 grid max-w-[1000px] grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+          {experiences.filter((e) => e.confirmed).map((e) => (
+            <li key={e.label.en} className="flex min-h-[150px] flex-col items-center justify-center gap-3 rounded-[18px] border border-white/70 bg-ocean/55 p-4 text-[16px] leading-snug font-bold"><Icon name={e.icon} className="size-12 text-sun" />{e.label[lang]}</li>))}
+        </ul>
+      </Reveal>
+    </section>
+  )
+}
+
+export function GallerySection() {
+  const { t } = useI18n()
+  return (
+    <section id="gallery" aria-labelledby="gal-h" className="wrap py-16 md:py-20">
+      <Reveal>
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6"><Heading eye={t.galEye} title={t.galTitle} id="gal-h" /><More to="/gallery">{t.viewGallery}</More></div>
+        <Gallery images={galleryHome} />
+      </Reveal>
+    </section>
+  )
+}
+
+function Stars({ value }: { value: number }) {
+  const { t } = useI18n()
+  return <span role="img" aria-label={`${value} ${t.outOf}`} className="flex gap-1 text-amber">{[1, 2, 3, 4, 5].map((n) => (
+    <span key={n} className="relative"><Star size={20} className="opacity-35" /><span className="absolute inset-y-0 start-0 overflow-hidden" style={{ width: `${Math.max(0, Math.min(1, value - n + 1)) * 100}%` }}><Star size={20} fill="currentColor" /></span></span>))}</span>
+}
+
+export function Reviews() {
+  const { t, lang } = useI18n()
+  if (!reviews.length) return null
+  const card = 'flex flex-col rounded-[18px] bg-paper p-6 shadow-[0_6px_22px_-10px_rgb(11_41_46/.25)]'
+  const link = 'inline-flex min-h-11 items-center gap-1.5 text-[14px] font-bold underline decoration-amber decoration-2 underline-offset-4 hover:text-rust'
+  return (
+    <section aria-labelledby="rev-h" className="wrap pb-16 md:pb-20">
+      <Reveal>
+        <Heading eye={t.revEye} title={t.revTitle} id="rev-h" />
+        <div className="mt-7 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className={`${card} md:max-xl:col-span-2`}>
+            <Stars value={reviewSummary.rating} />
+            <p className="mt-3 font-serif text-[64px] leading-none font-bold">{reviewSummary.rating}</p>
+            <p className="mt-2 grow text-[16px]">{reviewSummary.count} {t.revOn} {reviewSummary.source}</p>
+            <a href={reviewSummary.url} target="_blank" rel="noopener" className={link}>{t.readOn} {reviewSummary.source}<ExternalLink size={14} aria-hidden /></a>
+          </div>
+          {reviews.map((r) => (
+            <figure key={r.url} className={card}>
+              {r.rating && <Stars value={r.rating} />}
+              <blockquote className="grow text-[17px] leading-relaxed">“{r.quote[lang]}”</blockquote>
+              <figcaption className="mt-5 text-[14px]"><span className="block text-[15px] font-bold">{r.name[lang]}</span>{r.date}{r.translated === lang && ` • ${t.translated}`}<br />
+                <a href={r.url} target="_blank" rel="noopener" className={link}>{t.readOn} {r.source}<ExternalLink size={14} aria-hidden /></a></figcaption>
+            </figure>))}
+        </div>
+      </Reveal>
+    </section>
+  )
+}
+
+export function LocationSection() {
+  const { t, lang } = useI18n()
+  const [map, setMap] = useState(false)
+  const { lat, lng } = site.coords
+  return (
+    <section id="contact" aria-labelledby="loc-h" className="bg-paper py-16 md:py-20">
+      <Reveal className="wrap grid items-center gap-10 md:grid-cols-2 xl:gap-16">
+        <div>
+          <Heading eye={t.locEye} title={t.locTitle} id="loc-h" />
+          <p className="mt-4 max-w-[44ch] text-[17px] leading-relaxed">{t.locText}</p>
+          <ul className="mt-5 grid gap-2 text-[16px]">
+            <li className="flex gap-3"><MapPin size={20} className="mt-0.5 shrink-0 text-amber" aria-hidden />{site.address[lang]}</li>
+            <li className="flex gap-3"><Phone size={20} className="mt-0.5 shrink-0 text-amber" aria-hidden /><a href={`tel:${site.phone.tel}`} dir="ltr" className="font-semibold hover:text-rust">{site.phone.display}</a></li>
+          </ul>
+          <a href={site.directionsUrl} target="_blank" rel="noopener" className="btn-sea mt-7"><MapPin size={18} aria-hidden />{t.directions}</a>
+        </div>
+        <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] bg-[#cfe0dd]">
+          {/* The map (and Google's cookies) loads only when the visitor asks for it */}
+          {map ? <iframe title={t.mapTitle} className="size-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://maps.google.com/maps?q=${lat},${lng}&t=k&z=15&hl=${lang}&output=embed`} />
+            : <button type="button" onClick={() => setMap(true)} className="group relative block size-full">
+              <CoastMap />
+              <span className="absolute start-1/2 top-[58%] md:top-[50%] flex -translate-x-1/2 -translate-y-full flex-col items-center rtl:translate-x-1/2">
+                <span className="rounded-xl bg-paper px-5 py-2.5 text-[16px] leading-tight font-bold shadow-lg">{lang === 'ar' ? 'سي ڤيو كامب' : 'Sea View Camp'}<span className="block text-[13px] font-semibold text-rust" dir="ltr">{lat.toFixed(4)}, {lng.toFixed(4)}</span></span>
+                <Icon name="location" className="mt-2 size-11 text-rust" />
+              </span>
+              <span className="btn absolute bottom-3 start-1/2 md:bottom-5 -translate-x-1/2 bg-sea text-white group-hover:bg-ocean rtl:translate-x-1/2">{lang === 'ar' ? 'اعرض الخريطة' : 'Show satellite map'}</span>
+            </button>}
+        </div>
+      </Reveal>
+    </section>
+  )
+}
+
+/** Simple coastline drawing behind the map button. Not to scale: sea to the east, mountains to the west. */
+function CoastMap() {
+  return (
+    <svg aria-hidden viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">
+      <rect width="640" height="400" fill="#2f7f86" />
+      <path d="M0 0h410c-8 40-40 70-44 120s-34 60-38 100 22 60 12 100-40 40-36 80H0Z" fill="#8cc5c0" opacity=".55" transform="translate(26 0)" />
+      <path d="M0 0h410c-8 40-40 70-44 120s-34 60-38 100 22 60 12 100-40 40-36 80H0Z" fill="#ead5b0" />
+      <path d="M250 0c20 60-10 110-4 170s-20 90-6 140 0 60 4 90" fill="none" stroke="#fbf8f2" strokeWidth="5" />
+      <g fill="none" stroke="#b98d5a" strokeWidth="1.6" opacity=".7">{[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M${10 + i * 32} -10c${30 - i * 6} 70 ${-40 + i * 6} 110 ${8 + i * 2} 190s${-30 + i * 4} 130 ${6} 240`} />)}</g>
+    </svg>
+  )
+}
+
+export function BookingCTA() {
+  const { t, to } = useI18n()
+  return (
+    <section aria-labelledby="cta-h" className="on-dark relative overflow-hidden bg-ocean py-24 text-center text-white md:py-32">
+      <Img k="experiences/sinai-sunset" decorative sizes="(max-width: 767px) 300vw, 120vw" className="absolute inset-0 size-full object-cover object-[60%_30%]" />
+      <div aria-hidden className="absolute inset-0 bg-linear-to-b from-ocean/25 via-ocean/45 to-ocean/75" />
+      <Reveal className="wrap relative">
+        <h2 id="cta-h" className="h2 xl:!text-[60px]">{t.ctaTitle}</h2>
+        <p className="mx-auto mt-3 max-w-[62ch] text-balance text-[17px] leading-relaxed">{t.ctaText}</p>
+        <Link to={to('/book')} className="btn-sun mt-7 !min-h-14 px-8"><Icon name="booking" className="size-5" />{t.bookStay}</Link>
+      </Reveal>
+    </section>
+  )
+}
+
+export function Footer() {
+  const { t, to, lang } = useI18n()
+  const col = 'grid content-start gap-1 text-[15px]'
+  const a = 'inline-flex min-h-9 items-center text-white/85 hover:text-sun'
+  const socials = Object.entries(site.social).filter(([, u]) => u)
+  return (
+    <footer className="on-dark bg-ocean text-white">
+      <div className="wrap grid grid-cols-2 gap-x-6 gap-y-10 py-14 md:grid-cols-4 xl:grid-cols-[1.2fr_1fr_1fr_1.8fr_1fr]">
+        <Link to={to('/')} aria-label="Sea View Camp" className="max-xl:col-span-full"><Logo className="h-[132px] w-auto" /></Link>
+        <nav aria-label={t.quick} className={col}><h3 className="mb-1 !font-sans text-[16px] !font-bold !tracking-normal">{t.quick}</h3>
+          {([['home', '/'], ['stay', '/stay'], ['experiences', '/#experiences'], ['gallery', '/gallery']] as const).map(([k, h]) => <Link key={k} to={to(h)} className={a}>{t[k]}</Link>)}</nav>
+        <nav aria-label={t.about} className={col}><h3 className="mb-1 !font-sans text-[16px] !font-bold !tracking-normal">{t.about}</h3>
+          <Link to={to('/#about')} className={a}>{t.aboutUs}</Link><Link to={to('/#contact')} className={a}>{t.location}</Link><Link to={to('/book')} className={a}>{t.bookStay}</Link></nav>
+        <div className={`${col} max-md:col-span-2`}><h3 className="mb-1 !font-sans text-[16px] !font-bold !tracking-normal">{t.contactUs}</h3>
+          <a href={`tel:${site.phone.tel}`} className={`${a} gap-3`}><Phone size={17} aria-hidden /><span dir="ltr">{site.phone.display}</span></a>
+          {site.email && <a href={`mailto:${site.email}`} className={a}>{site.email}</a>}
+          <a href={site.mapsUrl} target="_blank" rel="noopener" className={`${a} gap-3`}><MapPin size={17} className="shrink-0" aria-hidden />{site.address[lang]}</a></div>
+        <div className={col}><h3 className="mb-1 !font-sans text-[16px] !font-bold !tracking-normal">{t.follow}</h3>
+          <div className="flex flex-wrap gap-4">{socials.map(([k, u]) => <a key={k} href={u} target="_blank" rel="noopener" className={`${a} gap-2 capitalize`}>{k === 'facebook' && <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="currentColor"><path d="M14 8h3V4h-3c-3 0-5 2-5 5v2H6v4h3v9h4v-9h3l1-4h-4V9c0-.600.400-1 1-1Z" /></svg>}{k}</a>)}</div></div>
+      </div>
+      <div className="border-t border-white/12"><div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-4 text-[14px] text-white/80">
+        <p>© 2026 Sea View Camp Nuweiba. {t.rights}</p>
+        <p className="flex gap-6"><Link to={to('/privacy')} className={a}>{t.privacy}</Link><Link to={to('/terms')} className={a}>{t.terms}</Link></p></div></div>
+    </footer>
+  )
+}

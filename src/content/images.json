@@ -1,0 +1,206 @@
+{
+ "hero/hero-sunset": {
+  "w": 2880,
+  "h": 1376,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2160,
+   2880
+  ]
+ },
+ "hero/hero-sunset-mobile": {
+  "w": 1202,
+  "h": 1948,
+  "widths": [
+   480,
+   800,
+   1200,
+   1202
+  ]
+ },
+ "hero/hero-deck": {
+  "w": 2160,
+  "h": 1009,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2160
+  ]
+ },
+ "hero/hero-beach": {
+  "w": 2160,
+  "h": 832,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2160
+  ]
+ },
+ "accommodation/bungalow-room-c/interior": {
+  "w": 1400,
+  "h": 793,
+  "widths": [
+   480,
+   800,
+   1200,
+   1400
+  ]
+ },
+ "accommodation/building-sea-view/exterior": {
+  "w": 1400,
+  "h": 686,
+  "widths": [
+   480,
+   800,
+   1200,
+   1400
+  ]
+ },
+ "accommodation/khosha/beachfront": {
+  "w": 1400,
+  "h": 1125,
+  "widths": [
+   480,
+   800,
+   1200,
+   1400
+  ]
+ },
+ "accommodation/bungalow-double-triple/exterior": {
+  "w": 1400,
+  "h": 798,
+  "widths": [
+   480,
+   800,
+   1200,
+   1400
+  ]
+ },
+ "beach/beach-huts": {
+  "w": 2160,
+  "h": 832,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2160
+  ]
+ },
+ "beach/beach-experience": {
+  "w": 1400,
+  "h": 771,
+  "widths": [
+   480,
+   800,
+   1200,
+   1400
+  ]
+ },
+ "beach/beachfront-sunset": {
+  "w": 1920,
+  "h": 1345,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1920
+  ]
+ },
+ "experiences/sinai-mountains": {
+  "w": 2000,
+  "h": 542,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ]
+ },
+ "experiences/sinai-sunset": {
+  "w": 2000,
+  "h": 494,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ]
+ },
+ "gallery/sunset-terrace": {
+  "w": 1600,
+  "h": 1231,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "gallery/terrace-dusk": {
+  "w": 1400,
+  "h": 636,
+  "widths": [
+   480,
+   800,
+   1200,
+   1400
+  ]
+ },
+ "gallery/room-white": {
+  "w": 1400,
+  "h": 728,
+  "widths": [
+   480,
+   800,
+   1200,
+   1400
+  ]
+ },
+ "gallery/room-yellow": {
+  "w": 1200,
+  "h": 934,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "gallery/bathroom": {
+  "w": 1200,
+  "h": 450,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "gallery/shoreline": {
+  "w": 1200,
+  "h": 748,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "gallery/sunset-sea": {
+  "w": 1200,
+  "h": 786,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ }
+}

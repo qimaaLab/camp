@@ -1,0 +1,24 @@
+import { site } from '../content/site'
+
+const headers = { apikey: site.supabaseKey, 'Content-Type': 'application/json' }
+
+/** Remaining rooms per type. null = the owner has not entered an inventory count yet. */
+export async function checkAvailability(checkIn: string, checkOut: string, signal?: AbortSignal): Promise<Record<string, number | null>> {
+  const r = await fetch(`${site.supabaseUrl}/rest/v1/rpc/check_availability`, {
+    method: 'POST', headers, signal, body: JSON.stringify({ p_check_in: checkIn, p_check_out: checkOut }),
+  })
+  if (!r.ok) throw new Error(`availability ${r.status}`)
+  const rows: { slug: string; remaining: number | null }[] = await r.json()
+  return Object.fromEntries(rows.map((x) => [x.slug, x.remaining]))
+}
+
+export interface BookingRequest {
+  room_slug: string; check_in: string; check_out: string; guests: number; rooms: number
+  guest_name: string; phone: string; note: string | null; language: string
+}
+export async function sendBookingRequest(b: BookingRequest) {
+  const r = await fetch(`${site.supabaseUrl}/rest/v1/booking_requests`, {
+    method: 'POST', headers: { ...headers, Prefer: 'return=minimal' }, body: JSON.stringify(b),
+  })
+  if (!r.ok) throw new Error(`booking ${r.status}`)
+}

@@ -1,0 +1,65 @@
+import { rooms } from '../content/rooms'
+import { site, type Lang } from '../content/site'
+import { langOf, stripLang, withLang } from './i18n'
+
+const pages: Record<string, Record<Lang, [string, string]>> = {
+  '/': {
+    en: ['Sea View Camp Nuweiba | Beachfront Camp in South Sinai', 'Beachfront camp in Nuweiba, South Sinai, with bungalows, sea view rooms and khosha on the sand. See the rooms and request your dates.'],
+    ar: ['سي ڤيو كامب نويبع | كامب على البحر في جنوب سيناء', 'كامب على شاطئ نويبع في جنوب سيناء: بنجالو وغرف بإطلالة على البحر وخوشة على الرمال. شاهد الغرف وأرسل طلب الحجز.'],
+  },
+  '/stay': {
+    en: ['Bungalows & Sea View Rooms in Nuweiba | Sea View Camp', 'Compare accommodation at Sea View Camp Nuweiba: Bungalow Room C, Building Rooms, Khosha and Double / Triple Bungalows.'],
+    ar: ['بنجالو وغرف بإطلالة بحرية في نويبع | سي ڤيو كامب', 'قارن أماكن الإقامة في سي ڤيو كامب نويبع: بنجالو غرفة C، غرف المبنى، الخوشة، والبنجالو المزدوج والثلاثي.'],
+  },
+  '/gallery': {
+    en: ['Photos of the Beach, Rooms and Views | Sea View Camp Nuweiba', 'Photos of the beach, bungalows, rooms and terrace views at Sea View Camp in Nuweiba.'],
+    ar: ['صور الشاطئ والغرف | سي ڤيو كامب نويبع', 'صور الشاطئ والبنجالو والغرف وإطلالات الشرفة في سي ڤيو كامب نويبع.'],
+  },
+  '/book': {
+    en: ['Book Your Stay | Sea View Camp Nuweiba', 'Choose your dates, guests and room, then send a booking request to Sea View Camp Nuweiba.'],
+    ar: ['احجز إقامتك | سي ڤيو كامب نويبع', 'اختر التواريخ وعدد الضيوف والغرفة وأرسل طلب الحجز إلى سي ڤيو كامب نويبع.'],
+  },
+  '/privacy': { en: ['Privacy Policy | Sea View Camp Nuweiba', 'What this website collects when you send a booking request, and why.'], ar: ['سياسة الخصوصية | سي ڤيو كامب نويبع', 'البيانات التي يجمعها الموقع عند إرسال طلب حجز وسبب جمعها.'] },
+  '/terms': { en: ['Terms & Conditions | Sea View Camp Nuweiba', 'How booking requests to Sea View Camp Nuweiba work.'], ar: ['الشروط والأحكام | سي ڤيو كامب نويبع', 'كيف تعمل طلبات الحجز في سي ڤيو كامب نويبع.'] },
+}
+export const paths = [...Object.keys(pages), ...rooms.map((r) => `/stay/${r.slug}`)]
+
+export function getMeta(pathname: string) {
+  const lang = langOf(pathname)
+  const path = stripLang(pathname)
+  const room = rooms.find((r) => path === `/stay/${r.slug}`)
+  const known = !!room || !!pages[path]
+  const [title, description] = room
+    ? [`${room.name[lang]} – ${room.subtitle[lang]} | ${lang === 'ar' ? 'سي ڤيو كامب نويبع' : 'Sea View Camp Nuweiba'}`, room.intro[lang]]
+    : pages[path]?.[lang] ?? (lang === 'ar' ? ['الصفحة غير موجودة', ''] : ['Page not found | Sea View Camp Nuweiba', ''])
+  const abs = (p: string) => site.url + p
+  const graph: object[] = [{
+    '@type': 'LodgingBusiness', '@id': `${site.url}/#camp`, name: 'Sea View Camp Nuweiba', alternateName: 'سي ڤيو كامب نويبع',
+    telephone: site.phone.tel, hasMap: site.mapsUrl, sameAs: Object.values(site.social).filter(Boolean),
+    address: { '@type': 'PostalAddress', streetAddress: 'Nuweibaa - Taba Rd', addressLocality: 'Nuweiba', addressRegion: 'South Sinai', postalCode: site.postalCode, addressCountry: 'EG' },
+    geo: { '@type': 'GeoCoordinates', latitude: site.coords.lat, longitude: site.coords.lng },
+    ...(site.url && { url: site.url, logo: abs('/assets/brand/sea-view-logo.png'), image: abs('/assets/hero/og-image.jpg') }),
+  }]
+  if (room && site.url) graph.push({
+    '@type': 'BreadcrumbList', itemListElement: [['/', lang === 'ar' ? 'الرئيسية' : 'Home'], ['/stay', lang === 'ar' ? 'الإقامة' : 'Stay'], [path, room.name[lang]]]
+      .map(([p, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(withLang(p, lang)) })),
+  })
+  return { lang, title, description, index: known && !!site.url, canonical: site.url && known ? abs(withLang(path, lang)) : '',
+    alternates: site.url && known ? { en: abs(path), ar: abs(withLang(path, 'ar')) } : null,
+    image: site.url ? abs('/assets/hero/og-image.jpg') : '/assets/hero/og-image.jpg', jsonLd: { '@context': 'https://schema.org', '@graph': graph } }
+}
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+export function renderMeta(pathname: string) {
+  const m = getMeta(pathname)
+  const tag = (k: string, n: string, v: string) => `<meta ${k}="${n}" content="${esc(v)}" />`
+  return [
+    `<title>${esc(m.title)}</title>`, tag('name', 'description', m.description), m.index ? '' : tag('name', 'robots', 'noindex'),
+    m.canonical && `<link rel="canonical" href="${m.canonical}" />`,
+    ...(m.alternates ? [`<link rel="alternate" hreflang="en" href="${m.alternates.en}" />`, `<link rel="alternate" hreflang="ar" href="${m.alternates.ar}" />`, `<link rel="alternate" hreflang="x-default" href="${m.alternates.en}" />`] : []),
+    tag('property', 'og:type', 'website'), tag('property', 'og:site_name', 'Sea View Camp Nuweiba'), tag('property', 'og:title', m.title), tag('property', 'og:description', m.description),
+    tag('property', 'og:image', m.image), tag('property', 'og:locale', m.lang === 'ar' ? 'ar_EG' : 'en_US'), m.canonical && tag('property', 'og:url', m.canonical),
+    tag('name', 'twitter:card', 'summary_large_image'), tag('name', 'twitter:title', m.title), tag('name', 'twitter:description', m.description), tag('name', 'twitter:image', m.image),
+    `<script type="application/ld+json">${JSON.stringify(m.jsonLd).replace(/</g, '\\u003c')}</script>`,
+  ].filter(Boolean).join('\n    ')
+}

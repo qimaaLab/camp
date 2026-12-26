@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/cormorant-garamond/latin-700.css';
+@import '@fontsource-variable/manrope';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+
+@theme {
+  --breakpoint-md: 768px;
+  --breakpoint-xl: 1280px;
+  --color-sea: #10343a;
+  --color-ocean: #0b292e;
+  --color-sand: #d6b88c;
+  --color-sun: #ecc48a; /* Warm Sand lit for buttons on dark photography, as in the references */
+  --color-ivory: #f5f0e7;
+  --color-paper: #fbf8f2;
+  --color-amber: #b87545;
+  --color-rust: #8f5427; /* Sunset Amber darkened to pass AA for small text on ivory */
+  --color-palm: #34483d;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope Variable', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Metric-matched fallback keeps headings from shifting while the serif loads */
+@font-face { font-family: 'Cormorant Fallback'; src: local('Georgia'); size-adjust: 84%; }
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-ivory font-sans text-ocean antialiased; overflow-x: clip; }
+  h1, h2, h3 { font-family: 'Cormorant Garamond', 'Cormorant Fallback', serif; font-weight: 700; letter-spacing: -0.012em; text-wrap: balance; }
+  :lang(ar) { --font-sans: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; letter-spacing: 0 !important; }
+  :lang(ar) :is(h1, h2, h3) { font-family: var(--font-sans); font-weight: 600; line-height: 1.35 !important; }
+  :focus-visible { outline: 3px solid var(--color-amber); outline-offset: 3px; }
+  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-sun); }
+  source { display: none; }
+  button, select, summary { cursor: pointer; }
+  dialog { max-width: none; max-height: none; margin: 0; border: 0; padding: 0; background: none; color: inherit; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1280px] px-5 md:px-10; }
+  .eyebrow { @apply text-[12px] font-bold uppercase tracking-[0.22em] text-rust; }
+  .h2 { @apply text-[40px] leading-[1.02] xl:text-[52px]; }
+  .btn, .btn-sun, .btn-sea, .btn-line { @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 text-[15px] font-bold whitespace-nowrap transition duration-200; }
+  .btn-sun { @apply bg-sun text-ocean hover:bg-[#f4d29f]; }
+  .btn-sea { @apply bg-sea text-white hover:bg-[#1a4a52]; }
+  .btn-line { @apply border-[1.5px] border-white/90 bg-ocean/25 text-white hover:bg-white hover:text-ocean; }
+  .icon { display: inline-block; flex: none; background: currentColor; mask: var(--i) center / contain no-repeat; }
+  .field { @apply w-full rounded-xl border border-sea/30 bg-white px-4 py-3 text-base; }
+}
+
+.kenburns { animation: kb 16s ease-in-out infinite alternate; }
+.paused .kenburns { animation-play-state: paused; }
+@keyframes kb { from { transform: scale(1); } to { transform: scale(1.06) translate(-0.8%, 0.6%); } }
+.rise { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+.reveal { transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.reveal.off { opacity: 0; transform: translateY(24px); }
+[dir='rtl'] .flip { transform: scaleX(-1); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+}

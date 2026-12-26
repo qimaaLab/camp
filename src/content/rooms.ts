@@ -1,0 +1,76 @@
+import type { L } from './site'
+
+export interface Room {
+  slug: string
+  name: L
+  subtitle: L
+  /** Guests per room. null = owner has not confirmed it. */
+  capacity: number | null
+  line1: { icon: string; text: L }
+  line2: { icon: string; text: L }
+  amenities: { icon: string; text: L }[]
+  intro: L
+  image: string
+  more: string[]
+  /** Set true only where the inventory really has one. */
+  miniBar: boolean
+}
+
+const bath = { icon: 'bathroom', text: { en: 'Private Bathroom', ar: 'حمام خاص' } }
+const ac = { icon: 'air-conditioning', text: { en: 'Air Conditioning', ar: 'تكييف' } }
+const heater = { icon: 'water-heater', text: { en: 'Water Heater', ar: 'سخان مياه' } }
+const sea = { en: 'Sea View', ar: 'إطلالة على البحر' }
+
+export const rooms: Room[] = [
+  {
+    slug: 'bungalow-room-c', capacity: 4, miniBar: false,
+    name: { en: 'Bungalow Room C', ar: 'بنجالو غرفة C' }, subtitle: sea,
+    line1: { icon: 'guests', text: { en: 'Up to 4 Guests', ar: 'حتى 4 أفراد' } },
+    line2: { icon: 'stay', text: { en: 'King Bed + Sofa Bed', ar: 'سرير كينج + كنبة سرير' } },
+    amenities: [bath, ac, heater],
+    intro: {
+      en: 'A sea view bungalow room for up to four guests, with a king bed and a sofa bed. Suited to families and small groups who want to stay together.',
+      ar: 'غرفة بنجالو بإطلالة على البحر تتسع لأربعة أفراد، بها سرير كينج وكنبة سرير. مناسبة للعائلات والمجموعات الصغيرة.',
+    },
+    image: 'accommodation/bungalow-room-c/interior', more: ['beach/beachfront-sunset', 'beach/beach-huts'],
+  },
+  {
+    slug: 'building-sea-view', capacity: 3, miniBar: false,
+    name: { en: 'Building Rooms', ar: 'غرف المبنى' }, subtitle: sea,
+    line1: { icon: 'guests', text: { en: 'Up to 3 Guests', ar: 'حتى 3 أفراد' } },
+    line2: { icon: 'stay', text: { en: 'King Bed + Single Bed', ar: 'سرير كينج + سرير مفرد' } },
+    amenities: [bath, ac, heater],
+    intro: {
+      en: 'Sea view rooms in the camp building for up to three guests, each with a king bed and a single bed.',
+      ar: 'غرف بإطلالة على البحر داخل مبنى الكامب تتسع لثلاثة أفراد، بكل غرفة سرير كينج وسرير مفرد.',
+    },
+    image: 'accommodation/building-sea-view/exterior', more: ['beach/beach-huts', 'beach/beachfront-sunset'],
+  },
+  {
+    slug: 'khosha', capacity: null, miniBar: false,
+    name: { en: 'Khosha', ar: 'خوشة' }, subtitle: sea,
+    line1: { icon: 'location', text: { en: 'First Row on the Beach', ar: 'الصف الأول على الشاطئ' } },
+    line2: { icon: 'stay', text: { en: 'King Bed • External Bathroom', ar: 'سرير كينج • حمام خارجي' } },
+    amenities: [
+      { icon: 'beachfront', text: { en: 'First Row on the Beach', ar: 'الصف الأول على الشاطئ' } },
+      { icon: 'bathroom', text: { en: 'External Bathroom', ar: 'حمام خارجي' } },
+    ],
+    intro: {
+      en: 'The closest stay to the water: a khosha in the first row on the beach, with a king bed. The bathroom is outside the khosha.',
+      ar: 'أقرب إقامة للمياه: خوشة في الصف الأول على الشاطئ بسرير كينج. الحمام خارج الخوشة.',
+    },
+    image: 'accommodation/khosha/beachfront', more: ['beach/beach-experience', 'beach/beach-huts'],
+  },
+  {
+    slug: 'bungalow-double-triple', capacity: 3, miniBar: false,
+    name: { en: 'Bungalow', ar: 'بنجالو' }, subtitle: { en: 'Double / Triple', ar: 'مزدوج / ثلاثي' },
+    line1: { icon: 'guests', text: { en: 'Double & Triple', ar: 'مزدوج وثلاثي' } },
+    line2: { icon: 'stay', text: { en: 'Private Bathroom • AC', ar: 'حمام خاص • تكييف' } },
+    amenities: [bath, ac],
+    intro: {
+      en: 'A wooden bungalow available as a double or a triple, with its own bathroom and air conditioning.',
+      ar: 'بنجالو خشبي متاح كغرفة مزدوجة أو ثلاثية، بحمام خاص وتكييف.',
+    },
+    image: 'accommodation/bungalow-double-triple/exterior', more: ['beach/beach-experience', 'beach/beachfront-sunset'],
+  },
+]

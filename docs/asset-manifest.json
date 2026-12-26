@@ -1,0 +1,222 @@
+[
+ {
+  "file": "hero/hero-sunset.webp",
+  "width": 2880,
+  "height": 1376,
+  "source": "approved design reference, restored",
+  "origin": "Ref 1 hero, interface text removed",
+  "section": "Hero slide 1",
+  "desktopCrop": "cover, focus 70% 40%",
+  "mobileCrop": "replaced by hero-sunset-mobile",
+  "alt": "Low sun over the sea and mountains, seen from a wooden terrace with wicker chairs"
+ },
+ {
+  "file": "hero/hero-sunset-mobile.webp",
+  "width": 1202,
+  "height": 1948,
+  "source": "approved design reference, restored",
+  "origin": "Portrait crop of hero-sunset",
+  "section": "Hero slide 1, mobile",
+  "desktopCrop": "not used",
+  "mobileCrop": "full frame, cover",
+  "alt": "Low sun over the sea and mountains, seen from a wooden terrace"
+ },
+ {
+  "file": "hero/hero-deck.webp",
+  "width": 2160,
+  "height": 1009,
+  "source": "approved design reference, restored",
+  "origin": "Ref 7 hero, right side",
+  "section": "Hero slide 2",
+  "desktopCrop": "cover, focus 60% 40%",
+  "mobileCrop": "cover, focus 60% 40%",
+  "alt": "Wooden deck facing the sea, with palm-thatched beach shades below"
+ },
+ {
+  "file": "hero/hero-beach.webp",
+  "width": 2160,
+  "height": 832,
+  "source": "approved design reference, restored",
+  "origin": "Ref 2 beach photo, button removed",
+  "section": "Hero slide 3",
+  "desktopCrop": "cover, focus 78% 60%",
+  "mobileCrop": "cover, focus 78% 60%",
+  "alt": "Palm-thatched huts on a sandy beach by a blue sea"
+ },
+ {
+  "file": "accommodation/bungalow-room-c/interior.webp",
+  "width": 1400,
+  "height": 793,
+  "source": "approved design reference, restored",
+  "origin": "Ref 4 photo strip",
+  "section": "Bungalow Room C card and page, gallery",
+  "desktopCrop": "card: top 80%; page 3:2",
+  "mobileCrop": "card: top 80%; page 3:2",
+  "alt": "Wood-panelled bedroom with a king bed, wall lamps and air conditioning"
+ },
+ {
+  "file": "accommodation/building-sea-view/exterior.webp",
+  "width": 1400,
+  "height": 686,
+  "source": "approved design reference, restored",
+  "origin": "Ref 4 photo strip",
+  "section": "Building Rooms card and page, gallery",
+  "desktopCrop": "card: top 80%; page 3:2",
+  "mobileCrop": "same",
+  "alt": "Two-storey white building with wooden balconies"
+ },
+ {
+  "file": "accommodation/khosha/beachfront.webp",
+  "width": 1400,
+  "height": 1125,
+  "source": "approved design reference, restored",
+  "origin": "Ref 1 beach photo, right hut",
+  "section": "Khosha card and page, gallery",
+  "desktopCrop": "card: top 80%; page 3:2",
+  "mobileCrop": "same",
+  "alt": "Palm-thatched khosha with loungers on the sand"
+ },
+ {
+  "file": "accommodation/bungalow-double-triple/exterior.webp",
+  "width": 1400,
+  "height": 798,
+  "source": "approved design reference, restored",
+  "origin": "Ref 4 photo strip",
+  "section": "Bungalow card and page, gallery",
+  "desktopCrop": "card: top 80%; page 3:2",
+  "mobileCrop": "same",
+  "alt": "Raised wooden bungalow with a covered porch and steps"
+ },
+ {
+  "file": "beach/beach-huts.webp",
+  "width": 2160,
+  "height": 832,
+  "source": "approved design reference, restored",
+  "origin": "Ref 2 beach photo, button removed",
+  "section": "About, room pages, gallery",
+  "desktopCrop": "16:9, focus 70% 50%",
+  "mobileCrop": "4:3, focus 70% 50%",
+  "alt": "Three palm-thatched huts on the beach, a few steps from the sea"
+ },
+ {
+  "file": "beach/beach-experience.webp",
+  "width": 1400,
+  "height": 771,
+  "source": "approved design reference, restored",
+  "origin": "Ref 1 Beach Experience",
+  "section": "Beach Experience, room pages, gallery",
+  "desktopCrop": "16:10",
+  "mobileCrop": "16:10",
+  "alt": "Wooden loungers in the shade of a thatched roof, facing the sea"
+ },
+ {
+  "file": "beach/beachfront-sunset.webp",
+  "width": 1920,
+  "height": 1345,
+  "source": "approved design reference, restored",
+  "origin": "Ref 3 hero, right side",
+  "section": "Gallery lead photo, room pages",
+  "desktopCrop": "2x2 tile",
+  "mobileCrop": "2x2 tile",
+  "alt": "Orange sky over the sea from a wooden balcony with a hanging lamp"
+ },
+ {
+  "file": "experiences/sinai-mountains.webp",
+  "width": 2000,
+  "height": 542,
+  "source": "approved design reference, restored",
+  "origin": "Ref 1 Experiences, cards removed",
+  "section": "Experiences background",
+  "desktopCrop": "cover, focus 20% 50%",
+  "mobileCrop": "same",
+  "alt": "Mountains beside the sea at dusk"
+ },
+ {
+  "file": "experiences/sinai-sunset.webp",
+  "width": 2000,
+  "height": 494,
+  "source": "approved design reference, restored",
+  "origin": "Ref 1 CTA, text removed",
+  "section": "Final booking CTA background",
+  "desktopCrop": "cover, focus 60% 30%",
+  "mobileCrop": "same",
+  "alt": "Layers of mountains under an orange sky"
+ },
+ {
+  "file": "gallery/sunset-terrace.webp",
+  "width": 1600,
+  "height": 1231,
+  "source": "approved design reference, restored",
+  "origin": "Ref 4 hero, right side",
+  "section": "Gallery",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "grid tile, cover",
+  "alt": "Sun low on the horizon behind a wooden terrace post and palm leaves"
+ },
+ {
+  "file": "gallery/terrace-dusk.webp",
+  "width": 1400,
+  "height": 636,
+  "source": "approved design reference, restored",
+  "origin": "Ref 8 image assets",
+  "section": "Gallery",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "grid tile, cover",
+  "alt": "Covered terrace with two wicker chairs at dusk"
+ },
+ {
+  "file": "gallery/room-white.webp",
+  "width": 1400,
+  "height": 728,
+  "source": "approved design reference, restored",
+  "origin": "Ref 4 photo strip",
+  "section": "Gallery",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "grid tile, cover",
+  "alt": "White room with a double bed, a mirror and air conditioning"
+ },
+ {
+  "file": "gallery/room-yellow.webp",
+  "width": 1200,
+  "height": 934,
+  "source": "approved design reference, restored",
+  "origin": "Ref 8 image assets",
+  "section": "Gallery",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "grid tile, cover",
+  "alt": "Wood-panelled room with a yellow bedspread"
+ },
+ {
+  "file": "gallery/bathroom.webp",
+  "width": 1200,
+  "height": 450,
+  "source": "approved design reference, restored",
+  "origin": "Ref 4 photo strip",
+  "section": "Gallery",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "grid tile, cover",
+  "alt": "Bathroom with a shower, toilet and washbasin"
+ },
+ {
+  "file": "gallery/shoreline.webp",
+  "width": 1200,
+  "height": 748,
+  "source": "approved design reference, restored",
+  "origin": "Ref 8 image assets",
+  "section": "Gallery",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "grid tile, cover",
+  "alt": "Turquoise water meeting a sandy shore"
+ },
+ {
+  "file": "gallery/sunset-sea.webp",
+  "width": 1200,
+  "height": 786,
+  "source": "approved design reference, restored",
+  "origin": "Ref 8 image assets",
+  "section": "Gallery",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "grid tile, cover",
+  "alt": "Sun on the horizon over a dark sea"
+ }
+]

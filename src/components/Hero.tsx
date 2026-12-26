@@ -1,0 +1,64 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Images, Pause, Play } from 'lucide-react'
+import { heroSlides } from '../content/media'
+import { site } from '../content/site'
+import { asset, useI18n } from '../lib/i18n'
+import { Icon, Img } from './ui'
+
+const focus = ['object-[70%_40%]', 'object-[60%_40%]', 'object-[78%_60%]']
+
+export function Hero() {
+  const { t, to } = useI18n()
+  const [i, setI] = useState(0)
+  const [playing, setPlaying] = useState(true)
+  const [loaded, setLoaded] = useState(false) // later slides wait for the first photo
+  const video = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(false)
+    const id = setTimeout(() => setLoaded(true), 2500)
+    return () => clearTimeout(id)
+  }, [])
+  useEffect(() => {
+    if (!playing || site.video.hero) return
+    const id = setTimeout(() => setI((n) => (n + 1) % heroSlides.length), 7000)
+    return () => clearTimeout(id)
+  }, [i, playing])
+  useEffect(() => { playing ? video.current?.play().catch(() => {}) : video.current?.pause() }, [playing])
+
+  return (
+    <section className={`on-dark relative flex h-[88svh] max-h-[900px] min-h-[640px] items-center overflow-hidden bg-ocean text-white xl:min-h-[680px] ${playing ? '' : 'paused'}`}>
+      {site.video.hero
+        ? <video ref={video} className="absolute inset-0 size-full object-cover" src={asset(site.video.hero)} poster={asset('assets/hero/hero-poster.webp')} autoPlay muted loop playsInline preload="metadata" />
+        : heroSlides.map((k, n) => (n === 0 || loaded) && (
+          <div key={k} className={`absolute inset-0 transition-opacity duration-[1600ms] ${n === i ? 'opacity-100' : 'opacity-0'}`} aria-hidden={n !== i}>
+            <Img k={k} mobile={n === 0 ? 'hero/hero-sunset-mobile' : undefined} eager={n === 0} sizes="(max-width: 767px) 190vw, 110vw" className={`kenburns size-full object-cover ${focus[n]}`} />
+          </div>))}
+      <div aria-hidden className="absolute inset-0 bg-linear-to-r from-[#140c07]/70 via-[#140c07]/35 to-transparent to-75% rtl:bg-linear-to-l max-md:bg-linear-to-b max-md:from-[#140c07]/55 max-md:via-[#140c07]/45 max-md:to-[#140c07]/20" />
+      <div className="wrap relative pt-[92px] pb-[150px] md:pb-[120px] xl:pt-[110px]">
+        <div className="rise xl:ps-14">
+          <p className="text-[12px] font-bold uppercase tracking-[0.24em] md:text-[14px]">{t.eyebrow}</p>
+          <h1 className="mt-3 max-w-[19ch] text-[clamp(36px,10.6vw,46px)] leading-[0.98] md:text-[70px] xl:text-[88px]">{t.heroTitle}</h1>
+          <p className="mt-4 max-w-[34ch] text-[16px] leading-relaxed md:max-w-[46ch] md:text-[18px]">{t.heroText}</p>
+          <div className="mt-7 flex flex-wrap gap-3 md:gap-5">
+            <Link to={to('/book')} className="btn-sun max-md:px-4 max-md:text-[14px] md:min-h-14 md:px-8"><Icon name="booking" className="size-5" />{t.bookStay}</Link>
+            {site.video.hero
+              ? <a href={asset(site.video.hero)} className="btn-line md:min-h-14 md:px-8"><Play size={18} fill="currentColor" aria-hidden />{t.watch}</a>
+              : <Link to={to('/gallery')} className="btn-line max-md:px-4 max-md:text-[14px] md:min-h-14 md:px-8"><Images size={19} aria-hidden />{t.explore}</Link>}
+          </div>
+        </div>
+      </div>
+      <div className="absolute inset-x-0 bottom-[104px] md:bottom-[84px]">
+        <div className="wrap relative flex items-center justify-center">
+          {!site.video.hero && heroSlides.map((k, n) => (
+            <button key={k} type="button" onClick={() => { setLoaded(true); setI(n) }} aria-label={`${t.slide} ${n + 1}`} aria-current={n === i} className="group grid h-8 place-items-center px-1">
+              <span className={`h-1 rounded-full transition-all ${n === i ? 'w-9 bg-white' : 'w-6 bg-white/50 group-hover:bg-white/80'}`} />
+            </button>))}
+          <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? t.pause : t.play} className="absolute end-5 grid size-11 place-items-center rounded-full border-[1.5px] border-white bg-ocean/40 hover:bg-ocean/70 md:end-10">
+            {playing ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
+          </button>
+        </div>
+      </div>
+    </section>
+  )
+}

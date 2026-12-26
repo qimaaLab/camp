@@ -1,0 +1,55 @@
+import { useEffect } from 'react'
+import { Route, Routes, useLocation } from 'react-router-dom'
+import { Header } from './components/Header'
+import { Footer } from './components/sections'
+import { BookingProvider } from './lib/booking'
+import { useI18n } from './lib/i18n'
+import { getMeta } from './lib/meta'
+import Book from './pages/Book'
+import Home from './pages/Home'
+import { GalleryPage, Legal, NotFound, RoomPage, Stay } from './pages/inner'
+
+function useNavigationEffects() {
+  const { pathname, hash } = useLocation()
+  const { lang } = useI18n()
+  useEffect(() => {
+    document.documentElement.lang = lang
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
+    const m = getMeta(pathname)
+    document.title = m.title
+    document.querySelector('meta[name=description]')?.setAttribute('content', m.description)
+    document.querySelector('link[rel=canonical]')?.setAttribute('href', m.canonical)
+  }, [pathname, lang])
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+    else scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname, hash])
+}
+
+const routes = (
+  <>
+    <Route index element={<Home />} />
+    <Route path="stay" element={<Stay />} />
+    <Route path="stay/:slug" element={<RoomPage />} />
+    <Route path="gallery" element={<GalleryPage />} />
+    <Route path="book" element={<Book />} />
+    <Route path="privacy" element={<Legal kind="privacy" />} />
+    <Route path="terms" element={<Legal kind="terms" />} />
+    <Route path="*" element={<NotFound />} />
+  </>
+)
+
+export default function App() {
+  const { t, lang } = useI18n()
+  useNavigationEffects()
+  return (
+    <BookingProvider>
+      <div lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+        <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }} className="btn-sun fixed start-4 -top-20 z-50 focus:top-4">{t.skip}</a>
+        <Header />
+        <main id="main" tabIndex={-1} className="outline-none"><Routes><Route path="/">{routes}</Route><Route path="/ar">{routes}</Route></Routes></main>
+        <Footer />
+      </div>
+    </BookingProvider>
+  )
+}
