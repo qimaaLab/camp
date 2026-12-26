@@ -83,13 +83,13 @@
   ]
  },
  "accommodation/bungalow-double-triple/exterior": {
-  "w": 1400,
-  "h": 798,
+  "w": 1656,
+  "h": 918,
   "widths": [
    480,
    800,
    1200,
-   1400
+   1656
   ]
  },
  "beach/beach-huts": {
@@ -321,6 +321,86 @@
    800,
    1200,
    1672
+  ]
+ },
+ "accommodation/bungalow-double-triple/porch": {
+  "w": 1640,
+  "h": 918,
+  "widths": [
+   480,
+   800,
+   1200,
+   1640
+  ]
+ },
+ "accommodation/bungalow-double-triple/twin-wood": {
+  "w": 1670,
+  "h": 942,
+  "widths": [
+   480,
+   800,
+   1200,
+   1670
+  ]
+ },
+ "accommodation/bungalow-double-triple/twin-light": {
+  "w": 1670,
+  "h": 942,
+  "widths": [
+   480,
+   800,
+   1200,
+   1670
+  ]
+ },
+ "accommodation/bungalow-double-triple/four-beds": {
+  "w": 1671,
+  "h": 941,
+  "widths": [
+   480,
+   800,
+   1200,
+   1671
+  ]
+ },
+ "accommodation/bungalow-double-triple/terrace": {
+  "w": 1672,
+  "h": 941,
+  "widths": [
+   480,
+   800,
+   1200,
+   1672
+  ]
+ },
+ "accommodation/bungalow-double-triple/terrace-sun": {
+  "w": 1640,
+  "h": 930,
+  "widths": [
+   480,
+   800,
+   1200,
+   1640
+  ]
+ },
+ "accommodation/bungalow-double-triple/bathroom": {
+  "w": 1672,
+  "h": 941,
+  "widths": [
+   480,
+   800,
+   1200,
+   1672
+  ]
+ },
+ "accommodation/bungalow-double-triple/exterior-card": {
+  "w": 1336,
+  "h": 608,
+  "widths": [
+   480,
+   800,
+   1200,
+   1336
   ]
  }
 }

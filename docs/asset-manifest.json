@@ -89,14 +89,14 @@
  },
  {
   "file": "accommodation/bungalow-double-triple/exterior.webp",
-  "width": 1400,
-  "height": 798,
-  "source": "approved design reference, restored",
-  "origin": "Ref 4 photo strip",
-  "section": "Bungalow card and page, gallery",
-  "desktopCrop": "card: top 80%; page 3:2",
+  "width": 1656,
+  "height": 918,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "Bungalow page, gallery",
+  "desktopCrop": "grid tile, cover",
   "mobileCrop": "same",
-  "alt": "Raised wooden bungalow with a covered porch and steps"
+  "alt": "Row of raised wooden bungalows with red roofs on the sand, with the sea beside them"
  },
  {
   "file": "beach/beach-huts.webp",
@@ -350,5 +350,93 @@
   "desktopCrop": "grid tile, cover",
   "mobileCrop": "grid tile, cover",
   "alt": "View from the balcony over the beach, the thatched huts and the sea"
+ },
+ {
+  "file": "accommodation/bungalow-double-triple/porch.webp",
+  "width": 1640,
+  "height": 918,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "Bungalow page",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "same",
+  "alt": "Wooden bungalow with a covered porch, carved railing and steps"
+ },
+ {
+  "file": "accommodation/bungalow-double-triple/twin-wood.webp",
+  "width": 1670,
+  "height": 942,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "Bungalow page",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "same",
+  "alt": "Wood-panelled room with two single beds and air conditioning"
+ },
+ {
+  "file": "accommodation/bungalow-double-triple/twin-light.webp",
+  "width": 1670,
+  "height": 942,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "Bungalow page",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "same",
+  "alt": "Light room with two beds, air conditioning and a private bathroom"
+ },
+ {
+  "file": "accommodation/bungalow-double-triple/four-beds.webp",
+  "width": 1671,
+  "height": 941,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "Bungalow page",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "same",
+  "alt": "Large wood-panelled room with four beds and air conditioning"
+ },
+ {
+  "file": "accommodation/bungalow-double-triple/terrace.webp",
+  "width": 1672,
+  "height": 941,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "Bungalow page",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "same",
+  "alt": "Bungalow terrace over the water, with red Bedouin cushions"
+ },
+ {
+  "file": "accommodation/bungalow-double-triple/terrace-sun.webp",
+  "width": 1640,
+  "height": 930,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "Bungalow page",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "same",
+  "alt": "Wicker chairs on the terrace and a low orange sun over the sea"
+ },
+ {
+  "file": "accommodation/bungalow-double-triple/bathroom.webp",
+  "width": 1672,
+  "height": 941,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "Bungalow page",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "same",
+  "alt": "Private bathroom with marble-pattern tiles, a shower, toilet and washbasin"
+ },
+ {
+  "file": "accommodation/bungalow-double-triple/exterior-card.webp",
+  "width": 1336,
+  "height": 608,
+  "source": "supplied by client",
+  "origin": "Crop of exterior",
+  "section": "Bungalow card, booking page",
+  "desktopCrop": "cover, focus 82% top",
+  "mobileCrop": "same",
+  "alt": "Row of raised wooden bungalows with red roofs on the sand, with the sea beside them"
  }
 ]

@@ -8,12 +8,13 @@ import { Img } from './ui'
 const big = 'col-span-2 row-span-2', wide = 'md:col-span-2'
 const seven = [big, '', '', '', '', wide, wide]
 const six = [big, '', '', wide, wide, 'col-span-2']
+const eight = [big, '', '', '', '', 'col-span-2', '', '']
 
 export function Gallery({ images, full, priority }: { images: ImageKey[]; full?: boolean; priority?: boolean }) {
   const { t, lang } = useI18n()
   const [open, setOpen] = useState<number | null>(null)
   const dlg = useRef<HTMLDialogElement>(null)
-  const spans = images.length === 6 ? six : seven
+  const spans = images.length === 6 ? six : images.length === 8 ? eight : seven
   const isOpen = open !== null
   useEffect(() => { if (isOpen) dlg.current?.showModal() }, [isOpen])
   const step = (d: number) => setOpen((o) => (o === null ? o : (o + d + images.length) % images.length))

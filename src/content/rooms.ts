@@ -11,9 +11,11 @@ export interface Room {
   amenities: { icon: string; text: L }[]
   intro: L
   image: string
-  /** Part of the main photo to keep when a card crops it. */
+  /** Tighter crop of the main photo for cards, where the text covers the lower half. */
+  cardImage?: string
+  /** Part of the card photo to keep when a card crops it. */
   focus?: string
-  /** Two photos show beside the main one. Five or six fill the photo grid with a lightbox. */
+  /** Two photos show beside the main one. Five to seven fill the photo grid with a lightbox. */
   more: string[]
   /** Set true only where the inventory really has one. */
   miniBar: boolean
@@ -66,14 +68,14 @@ export const rooms: Room[] = [
   },
   {
     slug: 'bungalow-double-triple', capacity: 3, miniBar: false,
-    name: { en: 'Bungalow', ar: 'بنجالو' }, subtitle: { en: 'Double / Triple', ar: 'مزدوج / ثلاثي' },
+    name: { en: 'Bungalow', ar: 'بنجالو' }, subtitle: sea,
     line1: { icon: 'guests', text: { en: 'Double & Triple', ar: 'مزدوج وثلاثي' } },
     line2: { icon: 'stay', text: { en: 'Private Bathroom • AC', ar: 'حمام خاص • تكييف' } },
     amenities: [bath, ac],
     intro: {
-      en: 'A wooden bungalow available as a double or a triple, with its own bathroom and air conditioning.',
-      ar: 'بنجالو خشبي متاح كغرفة مزدوجة أو ثلاثية، بحمام خاص وتكييف.',
+      en: 'A sea view wooden bungalow, available as a double or a triple, with its own bathroom and air conditioning.',
+      ar: 'بنجالو خشبي بإطلالة على البحر، متاح كغرفة مزدوجة أو ثلاثية، بحمام خاص وتكييف.',
     },
-    image: 'accommodation/bungalow-double-triple/exterior', more: ['beach/beach-experience', 'beach/beachfront-sunset'],
+    image: 'accommodation/bungalow-double-triple/exterior', cardImage: 'accommodation/bungalow-double-triple/exterior-card', focus: 'object-[82%_0%]', more: ['accommodation/bungalow-double-triple/porch', 'accommodation/bungalow-double-triple/twin-wood', 'accommodation/bungalow-double-triple/twin-light', 'accommodation/bungalow-double-triple/four-beds', 'accommodation/bungalow-double-triple/terrace', 'accommodation/bungalow-double-triple/terrace-sun', 'accommodation/bungalow-double-triple/bathroom'],
   },
 ]

@@ -23,7 +23,15 @@ export const alt: Record<ImageKey, L> = {
   'accommodation/building-sea-view/balcony': { en: 'Wooden balcony with wicker chairs and a low orange sun over the sea', ar: 'شرفة خشبية بها كراسي خيزران والشمس فوق البحر' },
   'accommodation/building-sea-view/beach-view': { en: 'View from the balcony over the beach, the thatched huts and the sea', ar: 'إطلالة من الشرفة على الشاطئ والخوش والبحر' },
   'accommodation/khosha/beachfront': { en: 'Palm-thatched khosha with loungers on the sand', ar: 'خوشة من سعف النخيل بها كراسي استرخاء على الرمال' },
-  'accommodation/bungalow-double-triple/exterior': { en: 'Raised wooden bungalow with a covered porch and steps', ar: 'بنجالو خشبي مرتفع بشرفة مغطاة وسلم' },
+  'accommodation/bungalow-double-triple/exterior': { en: 'Row of raised wooden bungalows with red roofs on the sand, with the sea beside them', ar: 'صف من البنجالو الخشبي المرتفع بأسقف حمراء على الرمال بجانب البحر' },
+  'accommodation/bungalow-double-triple/porch': { en: 'Wooden bungalow with a covered porch, carved railing and steps', ar: 'بنجالو خشبي بشرفة مغطاة وسور مشغول وسلم' },
+  'accommodation/bungalow-double-triple/twin-wood': { en: 'Wood-panelled room with two single beds and air conditioning', ar: 'غرفة بجدران خشبية بها سريران مفردان وتكييف' },
+  'accommodation/bungalow-double-triple/twin-light': { en: 'Light room with two beds, air conditioning and a private bathroom', ar: 'غرفة فاتحة بها سريران وتكييف وحمام خاص' },
+  'accommodation/bungalow-double-triple/four-beds': { en: 'Large wood-panelled room with four beds and air conditioning', ar: 'غرفة واسعة بجدران خشبية بها أربعة أسرة وتكييف' },
+  'accommodation/bungalow-double-triple/terrace': { en: 'Bungalow terrace over the water, with red Bedouin cushions', ar: 'شرفة البنجالو فوق المياه مباشرة بها قعدة بدوية حمراء' },
+  'accommodation/bungalow-double-triple/terrace-sun': { en: 'Wicker chairs on the terrace and a low orange sun over the sea', ar: 'كراسي خيزران على الشرفة والشمس فوق البحر' },
+  'accommodation/bungalow-double-triple/bathroom': { en: 'Private bathroom with marble-pattern tiles, a shower, toilet and washbasin', ar: 'حمام خاص ببلاط شكل الرخام به دش وحوض' },
+  'accommodation/bungalow-double-triple/exterior-card': { en: 'Row of raised wooden bungalows with red roofs on the sand, with the sea beside them', ar: 'صف من البنجالو الخشبي المرتفع بأسقف حمراء على الرمال بجانب البحر' },
   'about/room-sea-view': { en: 'Low orange sun over the sea, seen from the bed through the wooden windows of a room', ar: 'الشمس فوق البحر من السرير عبر الشبابيك الخشبية للغرفة' },
   'beach/beach-huts': { en: 'Three palm-thatched huts on the beach, a few steps from the sea', ar: 'ثلاث خوش من سعف النخيل على الشاطئ على بعد خطوات من البحر' },
   'beach/beach-experience': { en: 'Wooden loungers in the shade of a thatched roof, facing the sea', ar: 'كراسي خشبية تحت سقف من السعف في مواجهة البحر' },
@@ -37,7 +45,7 @@ export const alt: Record<ImageKey, L> = {
   'gallery/sunset-sea': { en: 'Sun on the horizon over a dark sea', ar: 'الشمس على الأفق فوق البحر' },
 }
 /** Photos whose subject is not in the middle when a tile crops them. */
-export const tileFocus: Partial<Record<ImageKey, string>> = { 'accommodation/building-sea-view/beds': 'object-[50%_80%]' }
+export const tileFocus: Partial<Record<ImageKey, string>> = { 'accommodation/bungalow-double-triple/exterior': 'object-[72%_50%]', 'accommodation/bungalow-double-triple/terrace': 'object-[50%_75%]', 'accommodation/building-sea-view/beds': 'object-[50%_80%]' }
 /** `focus` is the part of the photo that stays in view when the hero crops it. */
 export const heroSlides: { image: ImageKey; mobile: ImageKey; focus: string }[] = [
   { image: 'hero/hero-sunset', mobile: 'hero/hero-sunset-mobile', focus: 'object-[50%_60%]' },
