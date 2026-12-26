@@ -80,7 +80,7 @@ To replace a photo, export it at the same path and widths, then update its size 
 | `experiences/trips/bedouin-3.webp` | 1338×753 | Stock photo, Unsplash licence: https://unsplash.com/photos/NvyrDJoCg08 | Experiences pages, demo photo until the camp supplies its own | cover | cover | Coffee being prepared beside an open fire |
 | `experiences/trips/bedouin-4.webp` | 1176×662 | Stock photo, Unsplash licence: https://unsplash.com/photos/RIYHbvUVTzg | Experiences pages, demo photo until the camp supplies its own | cover | cover | Desert tents under a purple evening sky |
 | `hero/hero-poster.webp` | 1600×901 | From hero-sunset | Poster for a future hero video | cover | cover | – |
-| `hero/og-image.jpg` | 1200×630 | From hero-sunset | Social sharing | full | full | – |
+| `hero/og-image.jpg` | 1200×630 | From hero-sunset, with the logo | Social sharing | full | full | – |
 
 Arabic alt text is in `src/content/media.ts`.
 
