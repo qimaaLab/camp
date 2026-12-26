@@ -154,7 +154,7 @@ export function TripBooking({ trip }: { trip: Trip }) {
   const [s, update] = useTripSearch(trip)
   const sheet = useRef<HTMLDialogElement>(null), form = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState(0)
-  const request = () => { sheet.current?.close(); setOpen((n) => n + 1); form.current?.showModal() }
+  const request = () => { sheet.current?.close(); setOpen((n) => n + 1); form.current?.showModal(); requestAnimationFrame(() => form.current?.scrollTo(0, 0)) }
   const total = tripTotal(trip.rates, s), low = fromTripRate(trip.rates)
   const modal = (ref: typeof sheet, props: object, className: string, children: ReactNode) => (
     <dialog ref={ref} {...props} onClick={(e) => { if (e.target === ref.current) ref.current?.close() }} className={`fixed overflow-y-auto bg-paper p-5 text-ocean backdrop:bg-ocean/60 ${className}`}>
@@ -164,7 +164,7 @@ export function TripBooking({ trip }: { trip: Trip }) {
       <aside aria-label={x.panel} className="hidden lg:block"><div className="sticky top-[96px] max-h-[calc(100dvh-112px)] overflow-y-auto rounded-[18px] border border-amber/70 bg-paper p-6 shadow-[0_14px_34px_-18px_rgb(11_41_46/.4)] xl:p-7"><Panel trip={trip} s={s} update={update} onRequest={request} /></div></aside>
       <div className="room-bar fixed inset-x-0 bottom-0 z-30 border-t border-ocean/12 bg-paper/97 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-12px_rgb(11_41_46/.35)] lg:hidden">
         <div className="wrap flex items-center justify-between gap-4 py-3"><p className="min-w-0 text-[13px] leading-snug"><strong className="block text-[16px]">{total != null ? egp(total, lang) : low ? `${x.from} ${egp(low.amount, lang)}` : x.priceAsk}</strong><span className="block truncate">{s.date ? fmtDate(s.date, lang) : trip.name[lang]}</span></p>
-          <button type="button" aria-haspopup="dialog" onClick={() => sheet.current?.showModal()} className="btn-sea shrink-0 !rounded-xl"><CalendarDays size={18} aria-hidden />{x.request}</button></div></div>
+          <button type="button" aria-haspopup="dialog" onClick={() => sheet.current?.showModal()} className="btn-sea shrink-0 !rounded-xl max-[379px]:px-4"><CalendarDays size={18} aria-hidden className="max-[379px]:hidden" />{x.request}</button></div></div>
       {modal(sheet, { 'aria-label': x.panel }, 'inset-x-0 top-auto bottom-0 max-h-[92dvh] w-full rounded-t-[24px] pb-8 md:mx-auto md:max-w-[560px] lg:hidden', <Panel trip={trip} s={s} update={update} onRequest={request} />)}
       {modal(form, { 'aria-labelledby': 'trip-req-h' }, 'inset-0 m-auto h-fit max-h-[94dvh] w-full max-w-[940px] max-md:mb-0 max-md:rounded-t-[24px] md:rounded-[24px] md:p-9', open > 0 && <RequestForm key={open} trip={trip} s={s} update={update} close={() => form.current?.close()} />)}
     </>

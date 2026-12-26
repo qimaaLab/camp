@@ -29,7 +29,7 @@ function TripHero() {
     return () => { removeEventListener('scroll', on); cancelAnimationFrame(id) }
   }, [])
   return (
-    <section ref={ref} className="trip-hero on-dark relative isolate mt-[76px] flex h-[340px] items-center overflow-hidden bg-ocean text-white md:h-[400px] xl:h-[440px]">
+    <section ref={ref} className="trip-hero on-dark relative isolate mt-16 md:mt-[76px] flex h-[300px] items-center overflow-hidden bg-ocean text-white md:h-[400px] xl:h-[440px]">
       {/* `sizes` follows the photo's 3:1 shape: on narrow screens it is far wider than the hero that crops it. */}
       <div aria-hidden className="trip-hero-photo -z-10"><Img k="experiences/experiences-hero" eager decorative sizes="(max-width: 767px) max(100vw, 1260px), (max-width: 1279px) 1440px, max(100vw, 1560px)" className="size-full object-cover object-[70%_30%] md:object-[64%_30%] lg:object-[100%_30%]" /></div>
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-ocean/65 via-ocean/20 via-45% to-transparent to-75% rtl:bg-linear-to-l" />
@@ -71,7 +71,7 @@ export function TripsPage() {
   return (
     <>
       <TripHero />
-      <div className="wrap pt-5 pb-20">
+      <div className="wrap pt-3 pb-12 md:pt-5 md:pb-20">
         <div role="group" aria-label={x.filter} className="-mx-5 flex gap-7 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:gap-10 lg:justify-center xl:gap-14">{[null, ...cats].map((c) => (
           <button key={c ?? 'all'} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className="relative min-h-12 shrink-0 px-1 text-[16px] font-semibold after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-center after:scale-x-0 after:bg-amber after:transition-transform hover:after:scale-x-100 aria-pressed:font-bold aria-pressed:after:scale-x-100">{c ? x.cats[c] : x.all}</button>))}</div>
         {trips.some((t) => t.status === 'proposed') && <p className="mt-6 rounded-xl border border-amber/50 bg-sand/30 px-4 py-3 text-[14px] font-semibold">{x.draftAll}</p>}
@@ -114,9 +114,9 @@ function Detail({ trip }: { trip: Trip }) {
   const missing = trip.status === 'proposed' ? missingFields(trip) : []
   return (
     <div className="relative isolate">
-      <div aria-hidden className="trip-ridge mt-[76px]"><Img k="experiences/area/ridge" decorative sizes="900px" className="size-full object-cover object-top" /></div>
-      <div className="wrap pt-[96px] pb-20">
-        <nav aria-label="Breadcrumb"><ol className="flex flex-wrap items-center gap-x-3 text-[14px]">{([['/', t.home], ['/experiences', t.experiences]] as const).map(([p, n]) => <li key={p} className="flex items-center gap-3"><Link to={to(p)} className="py-2 hover:text-rust hover:underline">{n}</Link><span aria-hidden>/</span></li>)}<li aria-current="page" className="font-semibold">{trip.name[lang]}</li></ol></nav>
+      <div aria-hidden className="trip-ridge mt-16 md:mt-[76px]"><Img k="experiences/area/ridge" decorative sizes="900px" className="size-full object-cover object-top" /></div>
+      <div className="wrap pt-[70px] pb-12 md:pt-[96px] md:pb-20">
+        <nav aria-label="Breadcrumb"><ol className="flex flex-wrap items-center gap-x-3 text-[14px]">{([['/', t.home], ['/experiences', t.experiences]] as const).map(([p, n]) => <li key={p} className="flex items-center gap-3"><Link to={to(p)} className="py-2 hover:text-rust hover:underline max-xl:-mx-1.5 max-xl:inline-flex max-xl:min-h-11 max-xl:min-w-11 max-xl:items-center max-xl:justify-center max-xl:px-1.5">{n}</Link><span aria-hidden>/</span></li>)}<li aria-current="page" className="font-semibold">{trip.name[lang]}</li></ol></nav>
         <div className="mt-3 flex flex-wrap items-center gap-4"><p className="eyebrow">{x.cats[trip.categories[0]]}</p>{trip.status === 'proposed' && <span className={tag}>{x.draft}</span>}</div>
         <h1 className="mt-1 text-[48px] leading-[1.05] md:text-[68px] rtl:text-[36px] md:rtl:text-[50px]">{trip.name[lang]}</h1>
         <span aria-hidden className="mt-3 block h-1 w-20 bg-amber" />
@@ -141,7 +141,7 @@ function Detail({ trip }: { trip: Trip }) {
           </div>
           <TripBooking trip={trip} />
         </div>
-        {trips.length > 1 && <section className="mt-16"><h2 className="text-[40px] leading-none rtl:text-[30px]">{x.others}</h2><ul className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{[...trips.slice(trips.indexOf(trip) + 1), ...trips.slice(0, trips.indexOf(trip))].slice(0, 3).map((o, i) => <TripCard key={o.slug} trip={o} i={i} />)}</ul></section>}
+        {trips.length > 1 && <section className="mt-12 md:mt-16"><h2 className="text-[40px] max-md:text-[34px] leading-none rtl:text-[30px]">{x.others}</h2><ul className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{[...trips.slice(trips.indexOf(trip) + 1), ...trips.slice(0, trips.indexOf(trip))].slice(0, 3).map((o, i) => <TripCard key={o.slug} trip={o} i={i} />)}</ul></section>}
       </div>
     </div>
   )

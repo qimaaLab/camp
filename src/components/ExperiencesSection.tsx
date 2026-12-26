@@ -105,7 +105,7 @@ export function ExperiencesSection({ top }: { top?: boolean }) {
   }, [live])
 
   return (
-    <section ref={root} id="experiences" data-live={live} aria-labelledby="exp-h" className={`exp on-dark relative isolate overflow-hidden bg-ocean pb-16 text-white md:pb-24 ${top ? 'pt-[132px] md:pt-[150px]' : 'pt-16 md:pt-20'}`}>
+    <section ref={root} id="experiences" data-live={live} aria-labelledby="exp-h" className={`exp on-dark relative isolate overflow-hidden bg-ocean pb-12 text-white md:pb-24 ${top ? 'pt-[132px] md:pt-[150px]' : 'pt-12 md:pt-20'}`}>
       <div aria-hidden className="absolute inset-0 -z-10">
         <div className="exp-photo"><Img k="experiences/nuweiba-panorama" mobile="experiences/nuweiba-panorama-mobile" decorative sizes="(max-width: 1279px) 170vw, 120vw" className="size-full object-cover object-[50%_35%]" /></div>
         <div className="exp-clouds" dir="ltr">
@@ -118,7 +118,7 @@ export function ExperiencesSection({ top }: { top?: boolean }) {
           <p className="eyebrow !text-sun">{t.expEye}</p>
           <H id="exp-h" className="h2 mt-2 xl:!text-[60px]">{t.expTitle}</H>
         </div>
-        <ul className="mt-14 grid grid-cols-2 gap-3.5 max-[339px]:grid-cols-1 md:mt-16 md:gap-6 xl:mt-20 xl:grid-cols-4 xl:gap-7">
+        <ul className="mt-9 grid grid-cols-2 gap-3.5 max-[339px]:grid-cols-1 md:mt-16 md:gap-6 xl:mt-20 xl:grid-cols-4 xl:gap-7">
           {picks.length ? picks.map((p, i) => <Tilt key={p.trip.slug} i={i}><TripTile {...p} /></Tilt>) : (top ? experiences : home.experiences).filter((e) => e.confirmed).map((e, i) => <Card key={e.label.en} item={e} i={i} near={near} play={live} />)}
         </ul>
         {!top && <div className="mt-9 text-center"><SeeMore to="/experiences" about={t.expTitle} dark className="" />{picks.some((p) => !p.trip.photos.length) && <p className="mt-4 text-[13px] text-white/85">{tripText[lang].stockList}</p>}</div>}

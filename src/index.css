@@ -33,6 +33,13 @@
   :focus-visible { outline: 3px solid var(--color-amber); outline-offset: 3px; }
   .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-sun); }
   source { display: none; }
+  @media (max-width: 1279px) {
+    html { scroll-padding-top: 80px; }
+    html:has(dialog[open]) { overflow: hidden; } /* the page behind a sheet or menu stays still */
+    dialog { overscroll-behavior: contain; }
+  }
+  /* iPhones zoom the page when a field under 16px is focused */
+  @media (max-width: 1279px) and (pointer: coarse) { input, select, textarea { font-size: 16px !important; } }
   @media (max-width: 1023px) { main:has(.room-bar) + footer { padding-bottom: 80px; } }
   button, select, summary { cursor: pointer; }
   dialog { max-width: none; max-height: none; margin: 0; border: 0; padding: 0; background: none; color: inherit; }
@@ -50,6 +57,12 @@
   .field { @apply w-full rounded-xl border border-sea/30 bg-white px-4 py-3 text-base; }
 }
 
+/* Mobile menu: slides in from the side its button is on. */
+.drawer { --from: 100%; animation: drawer 0.32s cubic-bezier(0.2, 0.7, 0.2, 1); }
+[dir='rtl'] .drawer { --from: -100%; }
+.drawer::backdrop { animation: fade 0.3s; }
+@keyframes drawer { from { transform: translateX(var(--from)); } }
+@keyframes fade { from { opacity: 0; } }
 .kenburns { animation: kb 16s ease-in-out infinite alternate; }
 .paused .kenburns { animation-play-state: paused; }
 @keyframes kb { from { transform: scale(1); } to { transform: scale(1.06) translate(-0.8%, 0.6%); } }

@@ -1,7 +1,7 @@
 import type { Lang } from './site'
 const en = {
   skip: 'Skip to content', home: 'Home', stay: 'Stay', experiences: 'Experiences', gallery: 'Gallery', about: 'About', contact: 'Contact', bookNow: 'Book Now',
-  menu: 'Open menu', close: 'Close', otherLang: 'العربية', eyebrow: 'Sea View Camp — Nuweiba',
+  menu: 'Open menu', menuLabel: 'Main menu', language: 'Language', close: 'Close', otherLang: 'العربية', eyebrow: 'Sea View Camp — Nuweiba',
   heroTitle: 'Where the Sea Meets the Mountains', heroText: 'A relaxing beachfront camp in Nuweiba, offering cozy stays, stunning sea views, and the true Sinai experience.',
   bookStay: 'Book Your Stay', watch: 'Watch Video', explore: 'View Gallery', pause: 'Pause slideshow', play: 'Play slideshow', slide: 'Show photo', tour: 'Camp Tour',
   checkIn: 'Check-in', checkOut: 'Check-out', guests: 'Guests', rooms: 'Rooms', selectDate: 'Select date', check: 'Check Availability',
@@ -27,7 +27,7 @@ const en = {
 }
 const ar: typeof en = {
   skip: 'انتقل إلى المحتوى', home: 'الرئيسية', stay: 'الإقامة', experiences: 'التجارب', gallery: 'الصور', about: 'عن الكامب', contact: 'تواصل معنا', bookNow: 'احجز الآن',
-  menu: 'افتح القائمة', close: 'إغلاق', otherLang: 'English', eyebrow: 'سي ڤيو كامب — نويبع',
+  menu: 'افتح القائمة', menuLabel: 'القائمة الرئيسية', language: 'اللغة', close: 'إغلاق', otherLang: 'English', eyebrow: 'سي ڤيو كامب — نويبع',
   heroTitle: 'حيث يلتقي البحر بالجبال', heroText: 'كامب هادئ على شاطئ نويبع، بإقامة مريحة وإطلالة ساحرة على البحر وتجربة سيناء الحقيقية.',
   bookStay: 'احجز إقامتك', watch: 'شاهد الفيديو', explore: 'شاهد الصور', pause: 'إيقاف عرض الصور', play: 'تشغيل عرض الصور', slide: 'اعرض الصورة', tour: 'جولة في الكامب',
   checkIn: 'الوصول', checkOut: 'المغادرة', guests: 'الضيوف', rooms: 'الغرف', selectDate: 'اختر التاريخ', check: 'تحقق من التوافر',

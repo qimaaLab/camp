@@ -161,7 +161,7 @@ export function RoomBooking({ room }: { room: Room }) {
   const sheet = useRef<HTMLDialogElement>(null)
   const form = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState(0) // a new key gives each request a fresh form
-  const request = () => { sheet.current?.close(); setOpen((n) => n + 1); form.current?.showModal() }
+  const request = () => { sheet.current?.close(); setOpen((n) => n + 1); form.current?.showModal(); requestAnimationFrame(() => form.current?.scrollTo(0, 0)) }
   const d = describe(s, lang), low = fromRate(stay.rates)
   const x = (ref: typeof sheet) => <button type="button" onClick={() => ref.current?.close()} aria-label={b.close} className="absolute end-3 top-3 z-10 grid size-11 place-items-center rounded-full bg-ivory hover:bg-sand/50"><X size={20} /></button>
   const outside = (ref: typeof sheet) => (e: React.MouseEvent) => { if (e.target === ref.current) ref.current?.close() }
@@ -170,7 +170,7 @@ export function RoomBooking({ room }: { room: Room }) {
       <aside aria-label={b.panel} className="hidden lg:block"><div className="sticky top-[96px] max-h-[calc(100dvh-112px)] overflow-y-auto rounded-[22px] bg-paper p-6 shadow-[0_14px_34px_-14px_rgb(11_41_46/.35)]"><Panel room={room} stay={stay} onRequest={request} title /></div></aside>
       <div className="room-bar fixed inset-x-0 bottom-0 z-30 border-t border-ocean/12 bg-paper/97 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-12px_rgb(11_41_46/.35)] lg:hidden">
         <div className="wrap flex items-center justify-between gap-4 py-3"><p className="min-w-0 text-[13px] leading-snug"><strong className="block text-[16px]">{stay.quote ? egp(stay.quote.total, lang) : low != null ? `${b.from} ${egp(low, lang)}` : b.onRequest}</strong><span className="block truncate">{d.nights ? `${d.nightsText} • ${d.party}` : d.party}</span></p>
-          <button type="button" aria-haspopup="dialog" onClick={() => sheet.current?.showModal()} className="btn-sea shrink-0"><CalendarCheck size={18} aria-hidden />{b.request}</button></div></div>
+          <button type="button" aria-haspopup="dialog" onClick={() => sheet.current?.showModal()} className="btn-sea shrink-0 max-[379px]:px-4"><CalendarCheck size={18} aria-hidden className="max-[379px]:hidden" />{b.request}</button></div></div>
       <dialog ref={sheet} aria-label={b.panel} onClick={outside(sheet)} className="fixed inset-x-0 top-auto bottom-0 max-h-[92dvh] w-full overflow-y-auto rounded-t-[24px] bg-paper p-5 pb-8 text-ocean backdrop:bg-ocean/60 md:mx-auto md:max-w-[560px] lg:hidden">{x(sheet)}<Panel room={room} stay={stay} onRequest={request} title={false} /></dialog>
       <dialog ref={form} aria-labelledby="req-h" onClick={outside(form)} className="fixed inset-0 m-auto h-fit max-h-[94dvh] w-full max-w-[940px] overflow-y-auto bg-paper p-5 text-ocean backdrop:bg-ocean/60 max-md:mb-0 max-md:rounded-t-[24px] md:rounded-[24px] md:p-9">{x(form)}{open > 0 && <RequestForm key={open} room={room} stay={stay} close={() => form.current?.close()} />}</dialog>
     </>

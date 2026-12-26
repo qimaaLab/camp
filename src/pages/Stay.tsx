@@ -29,7 +29,7 @@ function Listing({ room, left }: { room: Room; left: Record<string, number | nul
       <Link to={href} tabIndex={-1} aria-hidden className="group block overflow-hidden"><Img k={(room.cardImage ?? room.image) as ImageKey} decorative sizes="(max-width: 767px) 92vw, 380px" className={`aspect-[16/10] size-full object-cover transition-transform duration-700 group-hover:scale-105 md:aspect-auto md:min-h-[300px] ${room.focus ?? ''}`} /></Link>
       <div className="grid gap-5 p-5 md:p-6 xl:grid-cols-[1fr_210px] xl:gap-8 xl:p-7">
         <div><h3 className="text-[32px] leading-none"><Link to={href} className="hover:text-rust">{room.name[lang]}</Link></h3>
-          <ul className="mt-4 grid gap-2 text-[15px] font-semibold">{facts.map((f) => <li key={f.icon} className="flex items-center gap-3"><Icon name={f.icon} className="size-[22px] text-amber" />{f.text}</li>)}</ul>
+          <ul className="mt-4 grid gap-2 text-[15px] font-semibold max-md:flex max-md:flex-wrap max-md:gap-x-5 max-md:[&>li:nth-child(2)]:order-last">{facts.map((f) => <li key={f.icon} className="flex items-center gap-3"><Icon name={f.icon} className="size-[22px] text-amber" />{f.text}</li>)}</ul>
           <ul aria-label={b.amenities} className="mt-4 flex flex-wrap gap-2">{room.amenities.map((a) => <li key={a.text.en} className="flex items-center gap-2 rounded-full bg-ivory px-3 py-1.5 text-[13px] font-semibold"><Icon name={a.icon} className="size-4 text-amber" />{a.text[lang]}</li>)}</ul>
           <p className="mt-4 flex items-start gap-2.5 text-[14px]"><Utensils size={17} className="mt-0.5 shrink-0 text-amber" aria-hidden />{stay.codes.length ? stay.codes.map((c) => mealNames[c].name[lang]).join(lang === 'ar' ? '، ' : ', ') : b.mealsShort}</p></div>
         <div className="flex flex-col justify-end gap-3 border-ocean/12 max-xl:border-t max-xl:pt-5 xl:border-s xl:ps-7">
@@ -58,7 +58,7 @@ export function Stay() {
   return (
     <Page title={t.stayTitle} text={t.stayText}>
       <BookingWidget onSearch={() => { results.current?.focus({ preventScroll: true }); results.current?.scrollIntoView() }} />
-      <section className="pt-10">
+      <section className="pt-8 md:pt-10">
         <h2 ref={results} tabIndex={-1} className="scroll-mt-28 text-[36px] leading-none outline-none">{good.length ? b.fits : b.noFit}</h2>
         <p role="status" className="mt-2 text-[15px]">{[d.dates, d.nightsText, d.party, d.rooms].filter(Boolean).join(' • ')}{!d.nights && <> • {b.anyDates}</>}</p>
         {list(good)}

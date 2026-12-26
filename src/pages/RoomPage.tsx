@@ -30,7 +30,7 @@ export function RoomPage() {
   return (
       <Page title={room.name[lang]} text={room.subtitle[lang]} crumbs={[['/stay', t.stay]]}>
         <Gallery images={[room.image, ...room.more] as ImageKey[]} priority />
-        <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_380px] xl:gap-16">
+        <div className="mt-10 max-md:mt-7 grid gap-12 max-md:gap-10 lg:grid-cols-[1fr_380px] xl:gap-16">
           <div className="grid content-start gap-12">
             <ul className="grid gap-4 border-b border-ocean/12 pb-8 md:grid-cols-3">{top.map((f) => <li key={f.k} className="flex items-center gap-4"><Icon name={f.icon} className="size-9 text-amber" /><span><span className="block text-[13px]">{f.k}</span><strong className="text-[16px]">{f.v}</strong></span></li>)}</ul>
             <section><h2 className={h}>{b.about}</h2><div className="mt-4 grid max-w-[66ch] gap-4 text-[17px] leading-relaxed"><p>{room.intro[lang]}</p><p>{room.details[lang]}</p></div></section>
@@ -43,8 +43,8 @@ export function RoomPage() {
           </div>
           <RoomBooking room={room} />
         </div>
-        <section aria-labelledby="room-rev" className="mt-16"><h2 id="room-rev" className="text-[40px] leading-none">{b.reviewsTitle}</h2><ReviewList room={room.slug} more /></section>
-        <h2 className="mt-16 mb-6 text-[40px] leading-none">{t.otherRooms}</h2>
+        <section aria-labelledby="room-rev" className="mt-12 md:mt-16"><h2 id="room-rev" className="text-[40px] max-md:text-[34px] leading-none">{b.reviewsTitle}</h2><ReviewList room={room.slug} more /></section>
+        <h2 className="mt-12 md:mt-16 mb-6 text-[40px] max-md:text-[34px] leading-none">{t.otherRooms}</h2>
         <ul className="grid gap-4 md:grid-cols-3">{rooms.filter((x) => x !== room).map((x) => <li key={x.slug}><AccommodationCard room={x} /></li>)}</ul>
       </Page>
   )

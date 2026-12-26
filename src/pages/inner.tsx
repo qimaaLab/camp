@@ -13,13 +13,13 @@ import { useRooms } from '../lib/rooms'
 export function Page({ title, text, children, crumbs = [] }: { title: string; text?: string; children: ReactNode; crumbs?: [string, string][] }) {
   const { t, to } = useI18n()
   return (
-    <div className="wrap pt-[108px] pb-20 md:pt-[124px]">
+    <div className="wrap pt-[76px] pb-12 md:pt-[124px] md:pb-20">
       <nav aria-label="Breadcrumb"><ol className="flex flex-wrap items-center gap-1.5 text-[14px]">
-        {([['/', t.home], ...crumbs] as [string, string][]).map(([p, n]) => <li key={p} className="flex items-center gap-1.5"><Link to={to(p)} className="py-1 font-semibold text-rust hover:underline">{n}</Link><ChevronRight size={14} className="flip" aria-hidden /></li>)}
+        {([['/', t.home], ...crumbs] as [string, string][]).map(([p, n]) => <li key={p} className="flex items-center gap-1.5"><Link to={to(p)} className="py-1 font-semibold text-rust hover:underline max-xl:-mx-1.5 max-xl:inline-flex max-xl:min-h-11 max-xl:min-w-11 max-xl:items-center max-xl:justify-center max-xl:px-1.5">{n}</Link><ChevronRight size={14} className="flip" aria-hidden /></li>)}
         <li aria-current="page">{title}</li></ol></nav>
-      <h1 className="mt-3 text-[46px] leading-none md:text-[64px]">{title}</h1>
+      <h1 className="mt-3 text-[42px] leading-none max-md:mt-1 md:text-[64px]">{title}</h1>
       {text && <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed">{text}</p>}
-      <div className="mt-9">{children}</div>
+      <div className="mt-9 max-md:mt-6">{children}</div>
     </div>
   )
 }
@@ -36,7 +36,7 @@ export function GalleryPage() {
   return (
     <>
       <Page title={t.galTitle}>
-        <div className="grid gap-14 md:gap-16">
+        <div className="grid gap-11 md:gap-16">
           {rooms.map((r, i) => (
             <section key={r.slug} aria-labelledby={`g-${r.slug}`}>
               <div className="mb-5 flex flex-wrap items-end justify-between gap-x-6">
