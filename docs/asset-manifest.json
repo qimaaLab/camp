@@ -66,17 +66,6 @@
   "alt": "Straw umbrellas and a row of red-roofed wooden bungalows on the beach"
  },
  {
-  "file": "accommodation/bungalow-room-c/interior.webp",
-  "width": 1400,
-  "height": 793,
-  "source": "approved design reference, restored",
-  "origin": "Ref 4 photo strip",
-  "section": "Bungalow Room C card and page, gallery",
-  "desktopCrop": "card: top 80%; page 3:2",
-  "mobileCrop": "card: top 80%; page 3:2",
-  "alt": "Wood-panelled bedroom with a king bed, wall lamps and air conditioning"
- },
- {
   "file": "accommodation/building-sea-view/exterior.webp",
   "width": 1400,
   "height": 686,
@@ -251,5 +240,82 @@
   "desktopCrop": "16:9, focus 44% 50%",
   "mobileCrop": "4:3, focus 44% 50%",
   "alt": "Low orange sun over the sea, seen from the bed through the wooden windows of a room"
+ },
+ {
+  "file": "accommodation/bungalow-room/exterior.webp",
+  "width": 1672,
+  "height": 941,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "Bungalow Room page, card",
+  "desktopCrop": "grid tile, cover; card focus 82% 50%",
+  "mobileCrop": "grid tile, cover",
+  "alt": "Wooden sea-facing rooms with tall windows and wicker chairs outside, with the Sinai mountains behind"
+ },
+ {
+  "file": "accommodation/bungalow-room/bed.webp",
+  "width": 1448,
+  "height": 1086,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "Bungalow Room page, gallery",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "grid tile, cover",
+  "alt": "Wood-panelled room with a king bed, warm wall lamps and air conditioning"
+ },
+ {
+  "file": "accommodation/bungalow-room/room-sofa.webp",
+  "width": 1672,
+  "height": 941,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "Bungalow Room page",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "grid tile, cover",
+  "alt": "Whole bungalow room with a king bed, a red sofa and a coffee table"
+ },
+ {
+  "file": "accommodation/bungalow-room/bathroom.webp",
+  "width": 1672,
+  "height": 941,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "Bungalow Room page",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "grid tile, cover",
+  "alt": "Wood-panelled private bathroom with a walk-in shower, toilet and washbasin"
+ },
+ {
+  "file": "accommodation/bungalow-room/night.webp",
+  "width": 1671,
+  "height": 941,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "Bungalow Room page",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "grid tile, cover",
+  "alt": "The room in the evening, with a sloped wooden ceiling, air conditioning and a lantern"
+ },
+ {
+  "file": "accommodation/bungalow-room/beach-view.webp",
+  "width": 1672,
+  "height": 941,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "Bungalow Room page",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "grid tile, cover",
+  "alt": "Thatched huts, loungers and the sea, seen through the room window"
+ },
+ {
+  "file": "accommodation/bungalow-room/sea-view.webp",
+  "width": 1774,
+  "height": 887,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026",
+  "section": "Bungalow Room page",
+  "desktopCrop": "grid tile, cover",
+  "mobileCrop": "grid tile, cover",
+  "alt": "Low orange sun over the sea, seen from the bed"
  }
 ]

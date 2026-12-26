@@ -38,10 +38,12 @@ export function RoomPage() {
     .filter((f, i, a) => a.findIndex((g) => g.text.en === f.text.en) === i && !(i < 2 && f.text.en.includes('Bathroom')))
   return (
     <Page title={room.name[lang]} text={room.subtitle[lang]} crumbs={[['/stay', t.stay]]}>
+      {room.more.length > 2 ? <Gallery images={[room.image, ...room.more] as ImageKey[]} priority /> : (
       <div className="grid gap-4 md:grid-cols-[2fr_1fr]">
         <Img k={room.image as ImageKey} eager sizes="(max-width: 767px) 92vw, 800px" className="aspect-[3/2] size-full rounded-[22px] object-cover" />
         <div className="grid grid-cols-2 gap-4 md:grid-cols-1">{room.more.map((k) => <Img key={k} k={k as ImageKey} sizes="(max-width: 767px) 46vw, 400px" className="aspect-[3/2] size-full rounded-[22px] object-cover" />)}</div>
       </div>
+      )}
       <div className="mt-10 grid gap-10 md:grid-cols-[1.2fr_1fr] xl:gap-20">
         <div><p className="max-w-[60ch] text-[19px] leading-relaxed">{room.intro[lang]}</p>
           <Link to={`${to('/book').pathname}?room=${room.slug}`} className="btn-sea mt-7 !min-h-14 px-8"><Icon name="booking" className="size-5" />{t.requestRoom}</Link></div>

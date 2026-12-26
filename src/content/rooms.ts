@@ -11,6 +11,9 @@ export interface Room {
   amenities: { icon: string; text: L }[]
   intro: L
   image: string
+  /** Part of the main photo to keep when a card crops it. */
+  focus?: string
+  /** Two photos show beside the main one. Six fill the photo grid with a lightbox. */
   more: string[]
   /** Set true only where the inventory really has one. */
   miniBar: boolean
@@ -23,8 +26,8 @@ const sea = { en: 'Sea View', ar: 'إطلالة على البحر' }
 
 export const rooms: Room[] = [
   {
-    slug: 'bungalow-room-c', capacity: 4, miniBar: false,
-    name: { en: 'Bungalow Room C', ar: 'بنجالو غرفة C' }, subtitle: sea,
+    slug: 'bungalow-room', capacity: 4, miniBar: false,
+    name: { en: 'Bungalow Room', ar: 'غرفة بنجالو' }, subtitle: sea,
     line1: { icon: 'guests', text: { en: 'Up to 4 Guests', ar: 'حتى 4 أفراد' } },
     line2: { icon: 'stay', text: { en: 'King Bed + Sofa Bed', ar: 'سرير كينج + كنبة سرير' } },
     amenities: [bath, ac, heater],
@@ -32,7 +35,7 @@ export const rooms: Room[] = [
       en: 'A sea view bungalow room for up to four guests, with a king bed and a sofa bed. Suited to families and small groups who want to stay together.',
       ar: 'غرفة بنجالو بإطلالة على البحر تتسع لأربعة أفراد، بها سرير كينج وكنبة سرير. مناسبة للعائلات والمجموعات الصغيرة.',
     },
-    image: 'accommodation/bungalow-room-c/interior', more: ['beach/beachfront-sunset', 'beach/beach-huts'],
+    image: 'accommodation/bungalow-room/exterior', focus: 'object-[82%_50%]', more: ['accommodation/bungalow-room/bed', 'accommodation/bungalow-room/room-sofa', 'accommodation/bungalow-room/bathroom', 'accommodation/bungalow-room/night', 'accommodation/bungalow-room/beach-view', 'accommodation/bungalow-room/sea-view'],
   },
   {
     slug: 'building-sea-view', capacity: 3, miniBar: false,

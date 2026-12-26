@@ -2,7 +2,7 @@
 
 All files are in `public/assets/`. Each photo has a full-size `.webp` master plus responsive `-<width>.avif` and `-<width>.webp` copies.
 
-**Photo source:** the hero photos (1672×941, enlarged to 2880px) and the About photo were supplied by the client. The rest are interim: each was extracted on its own from the approved design references, cleaned of interface text, and enlarged with Real-ESRGAN. Fine detail is reconstructed, so replace them with the camp's own photos before launch, room photos first.
+**Photo source:** the hero photos (1672×941, enlarged to 2880px) the About photo and the Bungalow Room photos were supplied by the client. The rest are interim: each was extracted on its own from the approved design references, cleaned of interface text, and enlarged with Real-ESRGAN. Fine detail is reconstructed, so replace them with the camp's own photos before launch, room photos first.
 
 To replace a photo, export it at the same path and widths, then update its size in `src/content/images.json` and its alt text in `src/content/media.ts`.
 
@@ -16,7 +16,6 @@ To replace a photo, export it at the same path and widths, then update its size 
 | `hero/hero-camp-mobile.webp` | 965×1621 | Portrait crop of hero-camp | Hero slide 2, mobile | not used | cover, focus 50% 45% | Wooden rooms with glass fronts and a white two-storey building, with the Sinai mountains behind |
 | `hero/hero-beachfront.webp` | 2880×1621 | Supplied by client, 26 Dec 2026 | Hero slide 3 | cover, focus 50% 72% | replaced by hero-beachfront-mobile | Straw umbrellas and a row of red-roofed wooden bungalows on the beach |
 | `hero/hero-beachfront-mobile.webp` | 965×1621 | Portrait crop of hero-beachfront | Hero slide 3, mobile | not used | cover, focus 50% 72% | Straw umbrellas and a row of red-roofed wooden bungalows on the beach |
-| `accommodation/bungalow-room-c/interior.webp` | 1400×793 | Ref 4 photo strip | Bungalow Room C card and page, gallery | card: top 80%; page 3:2 | card: top 80%; page 3:2 | Wood-panelled bedroom with a king bed, wall lamps and air conditioning |
 | `accommodation/building-sea-view/exterior.webp` | 1400×686 | Ref 4 photo strip | Building Rooms card and page, gallery | card: top 80%; page 3:2 | same | Two-storey white building with wooden balconies |
 | `accommodation/khosha/beachfront.webp` | 1400×1125 | Ref 1 beach photo, right hut | Khosha card and page, gallery | card: top 80%; page 3:2 | same | Palm-thatched khosha with loungers on the sand |
 | `accommodation/bungalow-double-triple/exterior.webp` | 1400×798 | Ref 4 photo strip | Bungalow card and page, gallery | card: top 80%; page 3:2 | same | Raised wooden bungalow with a covered porch and steps |
@@ -33,6 +32,13 @@ To replace a photo, export it at the same path and widths, then update its size 
 | `gallery/shoreline.webp` | 1200×748 | Ref 8 image assets | Gallery | grid tile, cover | grid tile, cover | Turquoise water meeting a sandy shore |
 | `gallery/sunset-sea.webp` | 1200×786 | Ref 8 image assets | Gallery | grid tile, cover | grid tile, cover | Sun on the horizon over a dark sea |
 | `about/room-sea-view.webp` | 1774×887 | Supplied by client, 26 Dec 2026 | About | 16:9, focus 44% 50% | 4:3, focus 44% 50% | Low orange sun over the sea, seen from the bed through the wooden windows of a room |
+| `accommodation/bungalow-room/exterior.webp` | 1672×941 | Supplied by client, 26 Dec 2026 | Bungalow Room page, card | grid tile, cover; card focus 82% 50% | grid tile, cover | Wooden sea-facing rooms with tall windows and wicker chairs outside, with the Sinai mountains behind |
+| `accommodation/bungalow-room/bed.webp` | 1448×1086 | Supplied by client, 26 Dec 2026 | Bungalow Room page, gallery | grid tile, cover | grid tile, cover | Wood-panelled room with a king bed, warm wall lamps and air conditioning |
+| `accommodation/bungalow-room/room-sofa.webp` | 1672×941 | Supplied by client, 26 Dec 2026 | Bungalow Room page | grid tile, cover | grid tile, cover | Whole bungalow room with a king bed, a red sofa and a coffee table |
+| `accommodation/bungalow-room/bathroom.webp` | 1672×941 | Supplied by client, 26 Dec 2026 | Bungalow Room page | grid tile, cover | grid tile, cover | Wood-panelled private bathroom with a walk-in shower, toilet and washbasin |
+| `accommodation/bungalow-room/night.webp` | 1671×941 | Supplied by client, 26 Dec 2026 | Bungalow Room page | grid tile, cover | grid tile, cover | The room in the evening, with a sloped wooden ceiling, air conditioning and a lantern |
+| `accommodation/bungalow-room/beach-view.webp` | 1672×941 | Supplied by client, 26 Dec 2026 | Bungalow Room page | grid tile, cover | grid tile, cover | Thatched huts, loungers and the sea, seen through the room window |
+| `accommodation/bungalow-room/sea-view.webp` | 1774×887 | Supplied by client, 26 Dec 2026 | Bungalow Room page | grid tile, cover | grid tile, cover | Low orange sun over the sea, seen from the bed |
 | `hero/hero-poster.webp` | 1600×901 | From hero-sunset | Poster for a future hero video | cover | cover | – |
 | `hero/og-image.jpg` | 1200×630 | From hero-sunset | Social sharing | full | full | – |
 

@@ -62,16 +62,6 @@
    965
   ]
  },
- "accommodation/bungalow-room-c/interior": {
-  "w": 1400,
-  "h": 793,
-  "widths": [
-   480,
-   800,
-   1200,
-   1400
-  ]
- },
  "accommodation/building-sea-view/exterior": {
   "w": 1400,
   "h": 686,
@@ -223,6 +213,76 @@
   ]
  },
  "about/room-sea-view": {
+  "w": 1774,
+  "h": 887,
+  "widths": [
+   480,
+   800,
+   1200,
+   1774
+  ]
+ },
+ "accommodation/bungalow-room/exterior": {
+  "w": 1672,
+  "h": 941,
+  "widths": [
+   480,
+   800,
+   1200,
+   1672
+  ]
+ },
+ "accommodation/bungalow-room/bed": {
+  "w": 1448,
+  "h": 1086,
+  "widths": [
+   480,
+   800,
+   1200,
+   1448
+  ]
+ },
+ "accommodation/bungalow-room/room-sofa": {
+  "w": 1672,
+  "h": 941,
+  "widths": [
+   480,
+   800,
+   1200,
+   1672
+  ]
+ },
+ "accommodation/bungalow-room/bathroom": {
+  "w": 1672,
+  "h": 941,
+  "widths": [
+   480,
+   800,
+   1200,
+   1672
+  ]
+ },
+ "accommodation/bungalow-room/night": {
+  "w": 1671,
+  "h": 941,
+  "widths": [
+   480,
+   800,
+   1200,
+   1671
+  ]
+ },
+ "accommodation/bungalow-room/beach-view": {
+  "w": 1672,
+  "h": 941,
+  "widths": [
+   480,
+   800,
+   1200,
+   1672
+  ]
+ },
+ "accommodation/bungalow-room/sea-view": {
   "w": 1774,
   "h": 887,
   "widths": [

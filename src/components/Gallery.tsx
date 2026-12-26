@@ -7,7 +7,7 @@ import { Img } from './ui'
 // Seven photos fill three rows of four columns exactly
 const spans = ['md:col-span-2 md:row-span-2', '', '', '', '', 'md:col-span-2', 'md:col-span-2']
 
-export function Gallery({ images, full }: { images: ImageKey[]; full?: boolean }) {
+export function Gallery({ images, full, priority }: { images: ImageKey[]; full?: boolean; priority?: boolean }) {
   const { t, lang } = useI18n()
   const [open, setOpen] = useState<number | null>(null)
   const dlg = useRef<HTMLDialogElement>(null)
@@ -22,7 +22,7 @@ export function Gallery({ images, full }: { images: ImageKey[]; full?: boolean }
         {images.map((k, i) => (
           <li key={k} className={`${spans[i % 7]} ${i % 7 === 0 ? 'max-md:col-span-2 max-md:row-span-2' : ''}`}>
             <button type="button" onClick={() => setOpen(i)} aria-label={`${t.openPhoto}: ${alt[k][lang]}`} className="group block size-full overflow-hidden rounded-[16px] bg-sand/40">
-              <Img k={k} decorative sizes={spans[i % 7] ? '(max-width: 767px) 92vw, 620px' : '(max-width: 767px) 46vw, 420px'} className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <Img k={k} decorative eager={i === 0 && !!priority} sizes={spans[i % 7] ? '(max-width: 767px) 92vw, 620px' : '(max-width: 767px) 46vw, 420px'} className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
             </button>
           </li>))}
       </ul>

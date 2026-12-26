@@ -8,8 +8,8 @@ const pages: Record<string, Record<Lang, [string, string]>> = {
     ar: ['سي ڤيو كامب نويبع | كامب على البحر في جنوب سيناء', 'كامب على شاطئ نويبع في جنوب سيناء: بنجالو وغرف بإطلالة على البحر وخوشة على الرمال. شاهد الغرف وأرسل طلب الحجز.'],
   },
   '/stay': {
-    en: ['Bungalows & Sea View Rooms in Nuweiba | Sea View Camp', 'Compare accommodation at Sea View Camp Nuweiba: Bungalow Room C, Building Rooms, Khosha and Double / Triple Bungalows.'],
-    ar: ['بنجالو وغرف بإطلالة بحرية في نويبع | سي ڤيو كامب', 'قارن أماكن الإقامة في سي ڤيو كامب نويبع: بنجالو غرفة C، غرف المبنى، الخوشة، والبنجالو المزدوج والثلاثي.'],
+    en: ['Bungalows & Sea View Rooms in Nuweiba | Sea View Camp', 'Compare accommodation at Sea View Camp Nuweiba: Bungalow Room, Building Rooms, Khosha and Double / Triple Bungalows.'],
+    ar: ['بنجالو وغرف بإطلالة بحرية في نويبع | سي ڤيو كامب', 'قارن أماكن الإقامة في سي ڤيو كامب نويبع: غرفة بنجالو، غرف المبنى، الخوشة، والبنجالو المزدوج والثلاثي.'],
   },
   '/gallery': {
     en: ['Photos of the Beach, Rooms and Views | Sea View Camp Nuweiba', 'Photos of the beach, bungalows, rooms and terrace views at Sea View Camp in Nuweiba.'],

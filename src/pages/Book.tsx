@@ -60,7 +60,7 @@ export default function Book() {
             const st = status(r); const on = room === r.slug && st.ok
             return (
               <li key={r.slug} className={`grid grid-cols-[110px_1fr] overflow-hidden rounded-[18px] border-2 bg-paper md:grid-cols-[210px_1fr] ${on ? 'border-sea' : 'border-transparent'}`}>
-                <Img k={r.image as ImageKey} decorative sizes="260px" className="size-full min-h-[170px] object-cover" />
+                <Img k={r.image as ImageKey} decorative sizes="260px" className={`size-full min-h-[170px] object-cover ${r.focus ?? ''}`} />
                 <div className="flex flex-col p-4 md:p-5"><h3 className="!font-sans text-[18px] leading-tight !font-bold !tracking-normal">{r.name[lang]} <span className="block text-[15px] font-medium">{r.subtitle[lang]}</span></h3>
                   <p className="mt-2 flex items-center gap-2 text-[14px]"><Icon name={r.line2.icon} className="size-[18px] text-amber" />{r.line2.text[lang]}</p>
                   <p className={`mt-1.5 grow text-[14px] font-semibold ${st.ok ? 'text-palm' : 'text-[#9a2f16]'}`}>{avail.state === 'loading' ? '…' : st.text}</p>
