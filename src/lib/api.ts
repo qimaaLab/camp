@@ -21,7 +21,8 @@ export interface BookingRequest {
 }
 export async function sendBookingRequest(b: BookingRequest) {
   const r = await fetch(`${site.supabaseUrl}/rest/v1/booking_requests`, {
-    method: 'POST', headers: { ...headers, Prefer: 'return=minimal' }, body: JSON.stringify(b),
+    // keepalive: the request still arrives when WhatsApp takes over the screen
+    method: 'POST', keepalive: true, headers: { ...headers, Prefer: 'return=minimal' }, body: JSON.stringify(b),
   })
   if (!r.ok) throw new Error(`booking ${r.status}`)
 }
@@ -34,7 +35,8 @@ export interface TripRequest {
 }
 export async function sendTripRequest(b: TripRequest) {
   const r = await fetch(`${site.supabaseUrl}/rest/v1/experience_requests`, {
-    method: 'POST', headers: { ...headers, Prefer: 'return=minimal' }, body: JSON.stringify(b),
+    // keepalive: the request still arrives when WhatsApp takes over the screen
+    method: 'POST', keepalive: true, headers: { ...headers, Prefer: 'return=minimal' }, body: JSON.stringify(b),
   })
   if (!r.ok) throw new Error(`trip ${r.status}`)
 }

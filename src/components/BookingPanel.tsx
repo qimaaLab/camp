@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { CalendarCheck, Check, Phone, X } from 'lucide-react'
+import { CalendarCheck, Check, MessageCircle, Phone, X } from 'lucide-react'
 import { bookingText } from '../content/bookingText'
 import { mealNames, policy, type MealCode, type MealOffer } from '../content/pricing'
 import type { Room } from '../content/rooms'
@@ -7,10 +7,11 @@ import { site } from '../content/site'
 import { sendBookingRequest } from '../lib/api'
 import { useBooking } from '../lib/booking'
 import { guestsOf, today, validateSearch } from '../lib/dates'
-import { count, describe, egp, fmtNight, num } from '../lib/format'
+import { count, describe, egp, fmtDate, fmtNight, num } from '../lib/format'
 import { useI18n } from '../lib/i18n'
 import { fromRate } from '../lib/quote'
 import { useAvailability, useStay } from '../lib/useStay'
+import { waLink, waMessage } from '../lib/whatsapp'
 import { SearchFields, type FieldsHandle } from './SearchFields'
 
 type Stay = ReturnType<typeof useStay>
@@ -85,6 +86,24 @@ function Panel({ room, stay, onRequest, title }: { room: Room; stay: Stay; onReq
   )
 }
 
+/** After sending: the WhatsApp step first, then the phone. */
+export function SentSteps({ wa, text }: { wa: string | null; text: string }) {
+  const { t, lang } = useI18n()
+  const b = bookingText[lang]
+  return wa ? (
+    <><p className="mt-3 text-[16px] leading-relaxed">{b.waStep}</p>
+      <a href={wa} target="_blank" rel="noopener" className="btn-sea mt-5"><MessageCircle size={19} aria-hidden />{b.waOpen}</a>
+      <p className="mt-4 text-[15px]">{b.waOr} <Call /></p></>
+  ) : (
+    <><p className="mt-3 text-[16px] leading-relaxed">{text} <Call /></p>
+      <a href={`tel:${site.phone.tel}`} className="btn-sea mt-6"><Phone size={18} aria-hidden />{t.call}</a></>)
+}
+export function SendFailed({ wa }: { wa: string | null }) {
+  const { t, lang } = useI18n()
+  const b = bookingText[lang]
+  return <p role="alert" className={bad}>{wa ? <>{b.waFail} <a href={wa} target="_blank" rel="noopener" className="underline underline-offset-4">{b.waOpen}</a></> : <>{t.sendFail} <Call /></>}</p>
+}
+
 export const Call = () => <a href={`tel:${site.phone.tel}`} dir="ltr" className="font-bold whitespace-nowrap underline decoration-amber decoration-2 underline-offset-4">{site.phone.display}</a>
 
 function RequestForm({ room, stay, close }: { room: Room; stay: Stay; close: () => void }) {
@@ -95,6 +114,7 @@ function RequestForm({ room, stay, close }: { room: Room; stay: Stay; close: () 
   const [err, setErr] = useState<{ name?: boolean; phone?: boolean; email?: boolean }>({})
   const done = useRef<HTMLHeadingElement>(null)
   const box = useRef<HTMLFormElement>(null)
+  const [wa, setWa] = useState<string | null>(null)
   const d = describe(s, lang)
   useEffect(() => { if (state === 'sent') done.current?.focus() }, [state])
 
@@ -107,6 +127,15 @@ function RequestForm({ room, stay, close }: { room: Room; stay: Stay; close: () 
     setErr(v)
     const first = (['name', 'phone', 'email'] as const).find((k) => v[k])
     if (first) return (form.elements.namedItem(first) as HTMLElement).focus()
+    if (site.whatsapp) {
+      const url = waLink(site.whatsapp, waMessage(b.waStay, [
+        [b.stay, `${room.name[lang]}, ${room.subtitle[lang]}`], [b.checkIn, fmtDate(s.checkIn, lang)], [b.checkOut, fmtDate(s.checkOut, lang)], [b.nights, num(d.nights, lang)],
+        [b.adults, num(s.adults, lang)], [b.children, s.children ? num(s.children, lang) : null], [b.rooms, num(s.rooms, lang)], [b.meal, stay.meal && mealNames[stay.meal].name[lang]],
+        stay.quote ? [b.total, egp(stay.quote.total, lang)] : [b.price, b.onRequest], [b.name, name], [b.phone, phone], [b.email, email], [b.note, c.note.trim()],
+      ], b.waEnd))
+      setWa(url)
+      window.open(url, '_blank', 'noopener') // inside the tap itself, or phones block it
+    }
     setState('busy')
     try {
       await sendBookingRequest({
@@ -129,8 +158,8 @@ function RequestForm({ room, stay, close }: { room: Room; stay: Stay; close: () 
     <div className="grid gap-6 md:grid-cols-2">
       <div><span className="grid size-14 place-items-center rounded-full bg-palm text-white"><Check aria-hidden /></span>
         <h2 ref={done} tabIndex={-1} id="req-h" className="mt-4 text-[40px] leading-none outline-none">{b.sent}</h2>
-        <p className="mt-3 text-[16px] leading-relaxed">{b.sentText} <Call /></p>
-        <div className="mt-6 flex flex-wrap gap-3"><a href={`tel:${site.phone.tel}`} className="btn-sea"><Phone size={18} aria-hidden />{t.call}</a><button type="button" onClick={close} className="btn border border-sea">{b.done}</button></div></div>
+        <SentSteps wa={wa} text={b.sentText} />
+        <button type="button" onClick={close} className="btn mt-4 border border-sea">{b.done}</button></div>
       {summary}</div>)
 
   const field = (k: 'name' | 'phone' | 'email', label: string, msg: string, props: object, opt = false) => (
@@ -145,9 +174,9 @@ function RequestForm({ room, stay, close }: { room: Room; stay: Stay; close: () 
         {field('email', b.email, b.errEmail, { type: 'email', dir: 'ltr', autoComplete: 'email', maxLength: 200, required: policy.emailRequired }, !policy.emailRequired)}
         <label className="block text-[15px] font-bold">{b.note}<span className="font-normal"> ({b.optional})</span><textarea rows={3} maxLength={1000} value={c.note} placeholder={b.noteHint} onChange={(e) => setContact({ note: e.target.value })} className="field mt-1.5 font-normal placeholder:text-ocean/65" /></label></div>
       <div className="grid content-start gap-4">{summary}
-        {state === 'fail' && <p role="alert" className={bad}>{t.sendFail} <Call /></p>}
-        <button type="button" onClick={submit} disabled={state === 'busy'} className="btn-sea !min-h-14 disabled:opacity-60">{state === 'busy' ? t.sending : b.send}</button>
-        <p className="text-[13px] leading-relaxed">{b.sendNote} {t.privacyNote}</p></div>
+        {state === 'fail' && <SendFailed wa={wa} />}
+        <button type="button" onClick={submit} disabled={state === 'busy'} className="btn-sea !min-h-14 disabled:opacity-60">{site.whatsapp && <MessageCircle size={20} aria-hidden />}{state === 'busy' ? t.sending : site.whatsapp ? b.waSend : b.send}</button>
+        <p className="text-[13px] leading-relaxed">{site.whatsapp && `${b.waNote} `}{b.sendNote} {t.privacyNote}</p></div>
     </form>
   )
 }

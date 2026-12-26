@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { CalendarDays, Check, ChevronDown, Lock, Minus, Phone, Plus, Users, X } from 'lucide-react'
+import { CalendarDays, Check, ChevronDown, Lock, MessageCircle, Minus, Plus, Users, X } from 'lucide-react'
 import { bookingText } from '../content/bookingText'
 import { site } from '../content/site'
 import { showDrafts, type Trip, type TripType } from '../content/trips'
@@ -10,7 +10,8 @@ import { today } from '../lib/dates'
 import { count, egp, fmtDate, num } from '../lib/format'
 import { useI18n } from '../lib/i18n'
 import { fromTripRate, MAX_TRIP_CHILDREN, MAX_TRIP_PARTY, tripTotal, validateTrip, type TripError, type TripSearch } from '../lib/trip'
-import { Call } from './BookingPanel'
+import { waLink, waMessage } from '../lib/whatsapp'
+import { SendFailed, SentSteps } from './BookingPanel'
 import { Calendar } from './Calendar'
 
 const KEY = 'svc-trips' // separate from the stay search in 'svc-booking'
@@ -91,6 +92,7 @@ function RequestForm({ trip, s, update, close }: { trip: Trip; s: TripSearch; up
   const [state, setState] = useState<'idle' | 'busy' | 'sent' | 'fail'>('idle')
   const [err, setErr] = useState<{ name?: boolean; phone?: boolean; email?: boolean }>({})
   const form = useRef<HTMLFormElement>(null), done = useRef<HTMLHeadingElement>(null)
+  const [wa, setWa] = useState<string | null>(null)
   const open = trip.status === 'confirmed', total = tripTotal(trip.rates, s)
   useEffect(() => { if (state === 'sent') done.current?.focus() }, [state])
 
@@ -102,6 +104,14 @@ function RequestForm({ trip, s, update, close }: { trip: Trip; s: TripSearch; up
     setErr(v)
     const first = (['name', 'phone', 'email'] as const).find((k) => v[k])
     if (first) return (form.current!.elements.namedItem(first) as HTMLElement).focus()
+    if (site.whatsapp) {
+      const url = waLink(site.whatsapp, waMessage(b.waTrip, [
+        [x.trip, trip.name[lang]], [x.date, fmtDate(s.date, lang)], [x.time, s.time], [x.type, s.type && x[s.type]], [b.adults, num(s.adults, lang)], [b.children, s.children ? num(s.children, lang) : null],
+        total == null ? [x.price, x.priceAsk] : [x.total, egp(total, lang)], [b.name, name], [b.phone, phone], [b.email, email], [b.note, s.note.trim()],
+      ], b.waEnd))
+      setWa(url)
+      window.open(url, '_blank', 'noopener') // inside the tap itself, or phones block it
+    }
     setState('busy')
     try {
       await sendTripRequest({
@@ -123,8 +133,8 @@ function RequestForm({ trip, s, update, close }: { trip: Trip; s: TripSearch; up
     <div className="grid gap-6 md:grid-cols-2">
       <div><span className="grid size-14 place-items-center rounded-full bg-palm text-white"><Check aria-hidden /></span>
         <h2 ref={done} tabIndex={-1} id="trip-req-h" className="mt-4 text-[40px] leading-none outline-none">{b.sent}</h2>
-        <p className="mt-3 text-[16px] leading-relaxed">{x.sentText} <Call /></p>
-        <div className="mt-6 flex flex-wrap gap-3"><a href={`tel:${site.phone.tel}`} className="btn-sea"><Phone size={18} aria-hidden />{t.call}</a><button type="button" onClick={close} className="btn border border-sea">{b.done}</button></div></div>
+        <SentSteps wa={wa} text={x.sentText} />
+        <button type="button" onClick={close} className="btn mt-4 border border-sea">{b.done}</button></div>
       {summary}</div>)
 
   const field = (k: 'name' | 'phone' | 'email', label: string, msg: string, props: object, opt = false) => (
@@ -139,10 +149,10 @@ function RequestForm({ trip, s, update, close }: { trip: Trip; s: TripSearch; up
         {field('email', b.email, b.errEmail, { type: 'email', dir: 'ltr', autoComplete: 'email', maxLength: 200 }, true)}
         <label className="block text-[15px] font-bold">{b.note}<span className="font-normal"> ({b.optional})</span><textarea rows={3} maxLength={1000} value={s.note} placeholder={x.noteHint} onChange={(e) => update({ note: e.target.value })} className="field mt-1.5 font-normal placeholder:text-ocean/65" /></label></div>
       <div className="grid content-start gap-4">{summary}
-        {state === 'fail' && <p role="alert" className={bad}>{t.sendFail} <Call /></p>}
+        {state === 'fail' && <SendFailed wa={wa} />}
         {!open && <p className="rounded-xl bg-sand/40 p-3.5 text-[14px] font-semibold">{x.draftSend}</p>}
-        <button type="button" onClick={submit} disabled={state === 'busy' || !open} className="btn-sea !min-h-14 disabled:opacity-45">{state === 'busy' ? t.sending : b.send}</button>
-        <p className="text-[13px] leading-relaxed">{x.sendNote} {t.privacyNote}</p></div>
+        <button type="button" onClick={submit} disabled={state === 'busy' || !open} className="btn-sea !min-h-14 disabled:opacity-45">{site.whatsapp && <MessageCircle size={20} aria-hidden />}{state === 'busy' ? t.sending : site.whatsapp ? b.waSend : b.send}</button>
+        <p className="text-[13px] leading-relaxed">{site.whatsapp && `${b.waNote} `}{x.sendNote} {t.privacyNote}</p></div>
     </form>
   )
 }

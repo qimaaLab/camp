@@ -17,6 +17,8 @@ const en = {
   capErr: 'This stay sleeps up to', capNeed: 'You need', capFix: 'Change to', close: 'Close', edit: 'Change details',
   formTitle: 'Request your booking', name: 'Full name', phone: 'Phone number', email: 'Email', optional: 'optional', note: 'Special requests', noteHint: 'For example children and their ages, meals or arrival time', errEmail: 'Enter a valid email address.', send: 'Send Request', sendNote: 'This is a request, not a confirmed booking.',
   sent: 'Request received', sentText: 'Thank you. Your booking is not confirmed yet. To confirm your dates and price, call the camp:', done: 'Done',
+  waSend: 'Send on WhatsApp', waOpen: 'Open WhatsApp', waNote: 'WhatsApp opens with your details ready. You press Send there.', waStep: 'One step left: press Send in WhatsApp so the camp gets your message. Nothing is confirmed until the camp replies.', waOr: 'You can also call:', waFail: 'We couldn’t save your request here, but you can still send it on WhatsApp.',
+  waStay: 'Hello, I would like to request a booking at Sea View Camp Nuweiba:', waTrip: 'Hello, I would like to request a trip with Sea View Camp Nuweiba:', waEnd: 'Please confirm availability and the price.', checkIn: 'Check-in', checkOut: 'Check-out', price: 'Price',
 }
 const ar: typeof en = {
   adults: 'البالغون', children: 'الأطفال', rooms: 'الغرف', a1: 'بالغ', an: 'بالغين', c1: 'طفل', cn: 'أطفال', r1: 'غرفة', rn: 'غرف', none: 'بدون',
@@ -36,5 +38,7 @@ const ar: typeof en = {
   capErr: 'هذه الإقامة تتسع حتى', capNeed: 'تحتاج', capFix: 'غيّر إلى', close: 'إغلاق', edit: 'تعديل التفاصيل',
   formTitle: 'اطلب حجزك', name: 'الاسم بالكامل', phone: 'رقم الهاتف', email: 'البريد الإلكتروني', optional: 'اختياري', note: 'طلبات خاصة', noteHint: 'مثل الأطفال وأعمارهم أو الوجبات أو موعد الوصول', errEmail: 'اكتب بريدًا إلكترونيًا صحيحًا.', send: 'أرسل الطلب', sendNote: 'هذا طلب وليس حجزًا مؤكدًا.',
   sent: 'وصل طلبك', sentText: 'شكرًا لك. حجزك غير مؤكد بعد. لتأكيد التواريخ والسعر، اتصل بالكامب:', done: 'تم',
+  waSend: 'أرسل على واتساب', waOpen: 'افتح واتساب', waNote: 'يفتح واتساب والتفاصيل جاهزة، ثم تضغط إرسال هناك.', waStep: 'باقي خطوة واحدة: اضغط إرسال في واتساب حتى تصل رسالتك إلى الكامب. لا يوجد تأكيد حتى يرد الكامب.', waOr: 'يمكنك أيضًا الاتصال:', waFail: 'تعذر حفظ طلبك هنا، لكن يمكنك إرساله على واتساب.',
+  waStay: 'مرحبًا، أريد طلب حجز في سي ڤيو كامب نويبع:', waTrip: 'مرحبًا، أريد طلب رحلة مع سي ڤيو كامب نويبع:', waEnd: 'من فضلكم أكدوا التوافر والسعر.', checkIn: 'الوصول', checkOut: 'المغادرة', price: 'السعر',
 }
 export const bookingText: Record<Lang, typeof en> = { en, ar }

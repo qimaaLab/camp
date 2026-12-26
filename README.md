@@ -81,3 +81,7 @@ A separate page for camp staff, in English and Arabic: dashboard, requests, rese
 - Publishing accommodation changes updates the public site in the visitor's browser. The text search engines read is refreshed at the next build.
 - `src/content/*` stays the fallback if the database can't be reached.
 - `VITE_ADMIN_DEMO=1` builds the panel with invented data in memory. Never set it on the live site.
+
+## WhatsApp requests
+
+Sending a stay or trip request saves it for the admin panel and opens WhatsApp with the details typed in. The guest presses Send there. The number is `site.whatsapp` in `src/content/site.ts`; `null` turns this off.

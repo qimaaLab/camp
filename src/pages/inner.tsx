@@ -60,12 +60,12 @@ export const ContactPage = () => <><LocationSection top /><BookingCTA /></>
 
 const legal = {
   privacy: {
-    en: [['What we collect', 'When you send a booking request, we store your name, phone number, email if you give it, dates, number of adults, children and rooms, the stay and meal plan you chose, and any special requests. A trip request stores your contact details, the trip, date, time and type you chose, the number of adults and children, and your notes. We do not ask for payment details on this website.'],
+    en: [['What we collect', 'When you send a booking request, we store your name, phone number, email if you give it, dates, number of adults, children and rooms, the stay and meal plan you chose, and any special requests. A trip request stores your contact details, the trip, date, time and type you chose, the number of adults and children, and your notes. Sending a request also opens WhatsApp with these details, and WhatsApp handles that message under its own terms. We do not ask for payment details on this website.'],
       ['Why we collect it', 'We use these details to answer your request and arrange your stay. We do not sell them.'],
       ['Where it is stored', 'Requests are stored with Supabase, our database provider, in the European Union.'],
       ['On your device', 'Your browser remembers your search and the contact details you type until you close the tab. This website sets no advertising or analytics cookies. If you open the map, Google may set its own cookies.'],
       ['Your choices', 'To see, correct or delete your details, call the camp on 010 7060 6662.']],
-    ar: [['ما الذي نجمعه', 'عند إرسال طلب حجز نحفظ اسمك ورقم هاتفك وبريدك الإلكتروني إن كتبته، والتواريخ وعدد البالغين والأطفال والغرف، والإقامة والوجبات التي اخترتها، وأي طلبات خاصة. وعند طلب رحلة نحفظ بيانات التواصل والرحلة وتاريخها وموعدها ونوعها وعدد البالغين والأطفال وملاحظاتك. لا نطلب بيانات دفع على هذا الموقع.'],
+    ar: [['ما الذي نجمعه', 'عند إرسال طلب حجز نحفظ اسمك ورقم هاتفك وبريدك الإلكتروني إن كتبته، والتواريخ وعدد البالغين والأطفال والغرف، والإقامة والوجبات التي اخترتها، وأي طلبات خاصة. وعند طلب رحلة نحفظ بيانات التواصل والرحلة وتاريخها وموعدها ونوعها وعدد البالغين والأطفال وملاحظاتك. وعند الإرسال يفتح واتساب ومعه هذه التفاصيل، وتخضع الرسالة هناك لشروط واتساب. لا نطلب بيانات دفع على هذا الموقع.'],
       ['لماذا نجمعه', 'نستخدم هذه البيانات للرد على طلبك وترتيب إقامتك، ولا نبيعها.'],
       ['أين تُحفظ', 'تُحفظ الطلبات لدى Supabase، مزود قاعدة البيانات، داخل الاتحاد الأوروبي.'],
       ['على جهازك', 'يتذكر المتصفح بحثك وبيانات التواصل التي تكتبها حتى تغلق الصفحة. لا يستخدم الموقع ملفات تتبع إعلانية أو تحليلية. إذا فتحت الخريطة فقد تضع جوجل ملفاتها الخاصة.'],
