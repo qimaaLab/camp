@@ -34,10 +34,10 @@ export function AboutSection({ top }: { top?: boolean }) {
     <section id="about" aria-labelledby="about-h" className={`wrap py-9 md:py-20 ${top ? 'max-md:!pt-[80px] md:pt-[148px]' : ''}`}>
       <Reveal className="grid items-center gap-10 max-md:gap-5 md:grid-cols-[5fr_6fr] xl:grid-cols-[5fr_7fr] xl:gap-16">
         <div>
-          <Heading eye={t.aboutEye} title={t.aboutTitle} id="about-h" top={top} />
+          <div className={top ? '' : 'max-md:[&_h2]:text-[clamp(22px,7.1vw,30px)] rtl:max-md:[&_h2]:text-[24px]'}><HeadRow more={!top && <SeeMore to="/about" about={t.about} />}><Heading eye={t.aboutEye} title={t.aboutTitle} id="about-h" top={top} /></HeadRow></div>
           <p className="mt-4 max-w-[44ch] text-[17px] leading-relaxed max-md:mt-2.5 max-md:text-[16px]">{t.aboutText}</p>
           <Features items={top ? aboutFeatures : home.about} className="mt-7 max-md:mt-5 grid max-w-[500px] grid-cols-3 gap-y-6 divide-x divide-ocean/12" />
-          {!top && <SeeMore to="/about" about={t.about} className="mt-6 max-md:mt-2" />}
+          {!top && <SeeMore to="/about" about={t.about} className="mt-6 max-md:hidden" />}
         </div>
         <div className="relative overflow-hidden rounded-[22px]">
           <Img k="about/room-sea-view" sizes="(max-width: 767px) 150vw, 1000px" className="aspect-[2/1] w-full object-cover object-[44%_50%] md:aspect-square xl:aspect-[16/9]" />
