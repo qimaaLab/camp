@@ -5,6 +5,7 @@ import { bookingText } from '../content/bookingText'
 import { galleryHome, home } from '../content/home'
 import { aboutFeatures, beachFeatures, reviews, reviewSummary, site, type Feature, type Review } from '../content/site'
 import { asset, useI18n } from '../lib/i18n'
+import { useRooms } from '../lib/rooms'
 import { Gallery } from './Gallery'
 import { AccommodationCard } from './RoomCard'
 import { Logo } from './Header'
@@ -43,12 +44,13 @@ export function AboutSection({ top }: { top?: boolean }) {
 }
 
 export function AccommodationSection() {
+  const { rooms } = useRooms()
   const { t } = useI18n()
   return (
     <section id="stay" aria-labelledby="stay-h" className="wrap pb-20">
       <Reveal>
         <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6"><Heading eye={t.accEye} title={t.accTitle} id="stay-h" line /><SeeMore to="/stay" about={t.accTitle} /></div>
-        <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">{home.rooms.map((r) => <li key={r.slug}><AccommodationCard room={r} /></li>)}</ul>
+        <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">{home.rooms.flatMap((h) => rooms.find((r) => r.slug === h.slug) ?? []).map((r) => <li key={r.slug}><AccommodationCard room={r} /></li>)}</ul>
       </Reveal>
     </section>
   )

@@ -7,11 +7,11 @@ import { AccommodationCard } from '../components/RoomCard'
 import { Icon } from '../components/ui'
 import { bookingText } from '../content/bookingText'
 import type { ImageKey } from '../content/media'
-import { mealNames, policy, rates } from '../content/pricing'
-import { rooms } from '../content/rooms'
+import { mealNames, policy } from '../content/pricing'
 import { facilities } from '../content/site'
 import { num } from '../lib/format'
 import { useI18n } from '../lib/i18n'
+import { useRooms } from '../lib/rooms'
 import { mealCodes } from '../lib/quote'
 import { NotFound, Page } from './inner'
 
@@ -20,6 +20,7 @@ const icons = { wifi: Wifi, parking: Car, restaurant: Utensils, beach: Umbrella,
 export function RoomPage() {
   const { t, lang } = useI18n()
   const { slug } = useParams()
+  const { rooms, rates } = useRooms()
   const room = rooms.find((r) => r.slug === slug)
   if (!room) return <NotFound />
   const b = bookingText[lang], r = rates[room.slug], codes = mealCodes(r)

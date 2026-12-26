@@ -54,3 +54,21 @@ To publish a trip after the owner confirms it:
 3. In Supabase, set `active = true` for its slug in `experiences`. Requests are refused until then.
 
 Requests go to `experience_requests`, apart from `booking_requests`. `booking_request_id` can link the two later.
+
+## Staff panel (`/admin/`)
+
+A separate page for camp staff, in English and Arabic: dashboard, requests, reservations, room calendar, accommodation, rates and meal plans. It is built with the site and hosted with it. The public page does not load its code.
+
+**First login**
+1. In Supabase, open Authentication → Users → Add user, and create the owner's email and password there.
+2. Give that account access in the SQL editor: `insert into staff (user_id, name, role) select id, 'Name', 'owner' from auth.users where email = 'owner@example.com';`
+3. For reception staff use the role `reception`: they handle requests and reservations but cannot change rooms or prices.
+4. In Authentication → Sign In / Providers, turn off new user sign-ups. An account without a `staff` row sees nothing either way.
+
+**Before the first booking** the owner adds each real room under Accommodation → Rooms. Until then the site shows "Availability on request".
+
+**How it works**
+- Confirming a stay request creates one reservation per room. The database refuses two live reservations on one room for the same night.
+- Publishing accommodation changes updates the public site in the visitor's browser. The text search engines read is refreshed at the next build.
+- `src/content/*` stays the fallback if the database can't be reached.
+- `VITE_ADMIN_DEMO=1` builds the panel with invented data in memory. Never set it on the live site.

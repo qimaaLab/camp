@@ -6,12 +6,13 @@ import { Icon, Img } from '../components/ui'
 import { bookingText } from '../content/bookingText'
 import type { ImageKey } from '../content/media'
 import { mealNames } from '../content/pricing'
-import { rooms, type Room } from '../content/rooms'
+import type { Room } from '../content/rooms'
 import { useBooking } from '../lib/booking'
 import { guestsOf, roomsNeeded } from '../lib/dates'
 import { count, describe, egp, num } from '../lib/format'
 import { useI18n } from '../lib/i18n'
 import { fromRate } from '../lib/quote'
+import { useRooms } from '../lib/rooms'
 import { useAvailability, useStay } from '../lib/useStay'
 import { Page } from './inner'
 
@@ -48,6 +49,7 @@ export function Stay() {
   const { t, lang } = useI18n()
   const b = bookingText[lang]
   const { search: s } = useBooking()
+  const { rooms } = useRooms()
   const left = useAvailability(s)
   const results = useRef<HTMLHeadingElement>(null)
   const fits = (r: Room) => roomsNeeded(guestsOf(s), r.capacity) <= s.rooms

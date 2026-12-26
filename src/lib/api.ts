@@ -1,4 +1,5 @@
 import { site } from '../content/site'
+import type { RoomEdit } from './roomEdit'
 
 const headers = { apikey: site.supabaseKey, 'Content-Type': 'application/json' }
 
@@ -36,4 +37,11 @@ export async function sendTripRequest(b: TripRequest) {
     method: 'POST', headers: { ...headers, Prefer: 'return=minimal' }, body: JSON.stringify(b),
   })
   if (!r.ok) throw new Error(`trip ${r.status}`)
+}
+
+export interface PublishedRoom { slug: string; active: boolean; published: Partial<RoomEdit> | null }
+export async function getPublishedRooms(): Promise<PublishedRoom[]> {
+  const r = await fetch(`${site.supabaseUrl}/rest/v1/room_types?select=slug,active,published`, { headers })
+  if (!r.ok) throw new Error(`rooms ${r.status}`)
+  return r.json()
 }

@@ -6,9 +6,9 @@ import { ExperiencesSection } from '../components/ExperiencesSection'
 import { AboutSection, BeachExperience, BookingCTA, LocationSection, ReviewList, Reviews } from '../components/sections'
 import { galleryExtra, type ImageKey } from '../content/media'
 import { bookingText } from '../content/bookingText'
-import { rooms } from '../content/rooms'
 import { site } from '../content/site'
 import { useI18n } from '../lib/i18n'
+import { useRooms } from '../lib/rooms'
 
 export function Page({ title, text, children, crumbs = [] }: { title: string; text?: string; children: ReactNode; crumbs?: [string, string][] }) {
   const { t, to } = useI18n()
@@ -31,6 +31,7 @@ export function ReviewsPage() {
 }
 
 export function GalleryPage() {
+  const { rooms } = useRooms()
   const { t, lang, to } = useI18n()
   return (
     <>

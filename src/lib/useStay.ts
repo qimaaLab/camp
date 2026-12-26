@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import { bookingText } from '../content/bookingText'
-import { policy, rates } from '../content/pricing'
+import { policy } from '../content/pricing'
 import type { Room } from '../content/rooms'
 import { checkAvailability } from './api'
 import { useBooking } from './booking'
 import { guestsOf, roomsNeeded, today, validateSearch, type Search } from './dates'
 import { useI18n } from './i18n'
+import { useRooms } from './rooms'
 import { defaultMeal, mealCodes, quote } from './quote'
 
 /** Availability comes through this one hook, so a PMS can replace the source without touching the pages. */
@@ -25,6 +26,7 @@ export function useStay(room: Room, left: Record<string, number | null>) {
   const { lang } = useI18n()
   const b = bookingText[lang]
   const { search: s, meals } = useBooking()
+  const { rates } = useRooms()
   const r = rates[room.slug]
   const codes = mealCodes(r)
   const chosen = meals[room.slug]
