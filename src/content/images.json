@@ -1,7 +1,7 @@
 {
  "hero/hero-sunset": {
   "w": 2880,
-  "h": 1376,
+  "h": 1621,
   "widths": [
    480,
    800,
@@ -12,35 +12,54 @@
   ]
  },
  "hero/hero-sunset-mobile": {
-  "w": 1202,
-  "h": 1948,
+  "w": 965,
+  "h": 1621,
   "widths": [
    480,
    800,
-   1200,
-   1202
+   965
   ]
  },
- "hero/hero-deck": {
-  "w": 2160,
-  "h": 1009,
+ "hero/hero-camp": {
+  "w": 2880,
+  "h": 1621,
   "widths": [
    480,
    800,
    1200,
    1600,
-   2160
+   2160,
+   2880
   ]
  },
- "hero/hero-beach": {
-  "w": 2160,
-  "h": 832,
+ "hero/hero-camp-mobile": {
+  "w": 965,
+  "h": 1621,
+  "widths": [
+   480,
+   800,
+   965
+  ]
+ },
+ "hero/hero-beachfront": {
+  "w": 2880,
+  "h": 1621,
   "widths": [
    480,
    800,
    1200,
    1600,
-   2160
+   2160,
+   2880
+  ]
+ },
+ "hero/hero-beachfront-mobile": {
+  "w": 965,
+  "h": 1621,
+  "widths": [
+   480,
+   800,
+   965
   ]
  },
  "accommodation/bungalow-room-c/interior": {

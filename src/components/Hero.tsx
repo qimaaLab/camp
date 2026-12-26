@@ -6,8 +6,6 @@ import { site } from '../content/site'
 import { asset, useI18n } from '../lib/i18n'
 import { Icon, Img } from './ui'
 
-const focus = ['object-[70%_40%]', 'object-[60%_40%]', 'object-[78%_60%]']
-
 export function Hero() {
   const { t, to } = useI18n()
   const [i, setI] = useState(0)
@@ -30,13 +28,13 @@ export function Hero() {
     <section className={`on-dark relative flex h-[88svh] max-h-[900px] min-h-[640px] items-center overflow-hidden bg-ocean text-white xl:min-h-[680px] ${playing ? '' : 'paused'}`}>
       {site.video.hero
         ? <video ref={video} className="absolute inset-0 size-full object-cover" src={asset(site.video.hero)} poster={asset('assets/hero/hero-poster.webp')} autoPlay muted loop playsInline preload="metadata" />
-        : heroSlides.map((k, n) => (n === 0 || loaded) && (
-          <div key={k} className={`absolute inset-0 transition-opacity duration-[1600ms] ${n === i ? 'opacity-100' : 'opacity-0'}`} aria-hidden={n !== i}>
-            <Img k={k} mobile={n === 0 ? 'hero/hero-sunset-mobile' : undefined} eager={n === 0} sizes="(max-width: 767px) 190vw, 110vw" className={`kenburns size-full object-cover ${focus[n]}`} />
+        : heroSlides.map((s, n) => (n === 0 || loaded) && (
+          <div key={s.image} className={`absolute inset-0 transition-opacity duration-[1600ms] ${n === i ? 'opacity-100' : 'opacity-0'}`} aria-hidden={n !== i}>
+            <Img k={s.image} mobile={s.mobile} eager={n === 0} sizes="(max-width: 767px) 100vw, 110vw" className={`kenburns size-full object-cover ${s.focus}`} />
           </div>))}
-      <div aria-hidden className="absolute inset-0 bg-linear-to-r from-[#140c07]/70 via-[#140c07]/35 to-transparent to-75% rtl:bg-linear-to-l max-md:bg-linear-to-b max-md:from-[#140c07]/55 max-md:via-[#140c07]/45 max-md:to-[#140c07]/20" />
+      <div aria-hidden className="absolute inset-0 bg-linear-to-r from-[#140c07]/70 via-[#140c07]/50 via-40% to-transparent to-80% rtl:bg-linear-to-l max-md:bg-linear-to-b max-md:from-[#140c07]/55 max-md:via-[#140c07]/60 max-md:to-[#140c07]/20" />
       <div className="wrap relative pt-[92px] pb-[150px] md:pb-[120px] xl:pt-[110px]">
-        <div className="rise xl:ps-14">
+        <div className="rise [text-shadow:0_1px_14px_rgb(20_12_7/.55)] xl:ps-14 [&_a]:[text-shadow:none]">
           <p className="text-[12px] font-bold uppercase tracking-[0.24em] md:text-[14px]">{t.eyebrow}</p>
           <h1 className="mt-3 max-w-[19ch] text-[clamp(36px,10.6vw,46px)] leading-[0.98] md:text-[70px] xl:text-[88px]">{t.heroTitle}</h1>
           <p className="mt-4 max-w-[34ch] text-[16px] leading-relaxed md:max-w-[46ch] md:text-[18px]">{t.heroText}</p>
@@ -50,8 +48,8 @@ export function Hero() {
       </div>
       <div className="absolute inset-x-0 bottom-[104px] md:bottom-[84px]">
         <div className="wrap relative flex items-center justify-center">
-          {!site.video.hero && heroSlides.map((k, n) => (
-            <button key={k} type="button" onClick={() => { setLoaded(true); setI(n) }} aria-label={`${t.slide} ${n + 1}`} aria-current={n === i} className="group grid h-8 place-items-center px-1">
+          {!site.video.hero && heroSlides.map((s, n) => (
+            <button key={s.image} type="button" onClick={() => { setLoaded(true); setI(n) }} aria-label={`${t.slide} ${n + 1}`} aria-current={n === i} className="group grid h-8 place-items-center px-1">
               <span className={`h-1 rounded-full transition-all ${n === i ? 'w-9 bg-white' : 'w-6 bg-white/50 group-hover:bg-white/80'}`} />
             </button>))}
           <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? t.pause : t.play} className="absolute end-5 grid size-11 place-items-center rounded-full border-[1.5px] border-white bg-ocean/40 hover:bg-ocean/70 md:end-10">
