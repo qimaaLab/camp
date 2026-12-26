@@ -52,6 +52,12 @@ To replace a photo, export it at the same path and widths, then update its size 
 | `accommodation/bungalow/twin.webp` | 1448×1086 | Supplied by client, 26 Dec 2026 | Bungalow (terrace) page, gallery | grid tile, cover | same | Light room with two beds, air conditioning and a private bathroom |
 | `accommodation/bungalow/terrace.webp` | 1448×1086 | Supplied by client, 26 Dec 2026 | Bungalow (terrace) page, gallery | grid tile, cover | same | Covered terrace with two chairs in front of the bungalow |
 | `accommodation/bungalow/garden.webp` | 1448×1086 | Supplied by client, 26 Dec 2026 | Bungalow (terrace) page, gallery | grid tile, cover | same | Bungalows on stone terraces among green trees in the morning sun |
+| `experiences/area/mountains.webp` | 1240×620 | Crop of hero-camp | Experiences pages, camp-area photo used until trip photos arrive | cover | cover | Sinai mountains behind the camp, with thatched shelters on the sand |
+| `experiences/area/sea.webp` | 1500×750 | Crop of hero-sunset | Experiences pages, camp-area photo used until trip photos arrive | cover | cover | Teal sea and sandy beach at sunset, with mountains across the water |
+| `experiences/area/waves.webp` | 1100×550 | Crop of hero-sunset | Experiences pages, camp-area photo used until trip photos arrive | cover | cover | Small waves reaching the beach in warm evening light |
+| `experiences/area/beach.webp` | 1700×850 | Crop of hero-beachfront | Experiences pages, camp-area photo used until trip photos arrive | cover | cover | Row of straw umbrellas and loungers on the beach beside a blue sea |
+| `experiences/area/ridge.webp` | 988×494 | Crop of sinai-sunset | Experiences pages, camp-area photo used until trip photos arrive | cover | cover | Dark mountain ridge under an orange sky |
+| `experiences/area/peaks.webp` | 1200×600 | Crop of hero-camp, enlarged | Experiences pages, camp-area photo used until trip photos arrive | cover | cover | Rocky Sinai mountains under a clear sky behind the camp |
 | `hero/hero-poster.webp` | 1600×901 | From hero-sunset | Poster for a future hero video | cover | cover | – |
 | `hero/og-image.jpg` | 1200×630 | From hero-sunset | Social sharing | full | full | – |
 

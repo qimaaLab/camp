@@ -1,0 +1,38 @@
+import type { Lang } from './site'
+const en = {
+  meta: ['Trips & Excursions in Nuweiba | Sea View Camp', 'Sea, mountain and desert trips around Nuweiba, South Sinai. See each trip and send a request to Sea View Camp.'],
+  title: 'Explore Nuweiba', sub: 'Discover adventures beyond your stay', filter: 'Trip categories', all: 'All Experiences',
+  cats: { sea: 'Sea Adventures', mountain: 'Mountain Adventures', desert: 'Desert Adventures', culture: 'Cultural Experiences' },
+  cat: { sea: 'Sea adventure', mountain: 'Mountain adventure', desert: 'Desert adventure', culture: 'Cultural experience' },
+  explore: 'Explore trip', tbc: 'To be confirmed', tbcLong: 'Details to be confirmed.', priceAsk: 'Price on request', from: 'From', perPerson: 'per person', perGroup: 'per group',
+  about: 'About the trip', duration: 'Duration', group: 'Group size', difficulty: 'Difficulty', level: { easy: 'Easy', moderate: 'Moderate', hard: 'Hard' }, upTo: 'Up to', people: 'people',
+  itinerary: 'Trip itinerary', included: 'What’s included', excluded: 'Not included', before: 'Before you go',
+  schedule: 'Operating days and times', meeting: 'Meeting point', transport: 'Transportation', food: 'Food and drinks', equipment: 'Equipment', age: 'Age restrictions', safety: 'Safety requirements', cancellation: 'Cancellation', operator: 'Run by',
+  reviews: 'Guest reviews of this trip', others: 'Other experiences', areaPhoto: 'Photo of the camp area', areaPhotos: 'These photos show the camp area, not the trip.',
+  panel: 'Request this experience', perAdult: 'per adult', perChild: 'per child', date: 'Trip date', pickDate: 'Select a date', calTitle: 'Choose your trip date', time: 'Departure time', pickTime: 'Select a time', adults: 'Adults', children: 'Children', fewer: 'Fewer', more: 'More',
+  type: 'Trip type', shared: 'Shared', private: 'Private', total: 'Total', request: 'Request Trip', subject: 'Subject to confirmation.',
+  errDate: 'Choose a trip date.', errPast: 'The trip date can’t be in the past.', errTime: 'Choose a departure time.', errParty: 'This is more people than one request can take. Please call the camp.',
+  formTitle: 'Request your trip', summary: 'Trip summary', trip: 'Experience', guests: 'Guests', price: 'Price', noteHint: 'For example children’s ages, swimming or diving experience, or health needs',
+  sendNote: 'This is a request, not a confirmed trip. The camp confirms the trip, price and time with you.', sentText: 'Thank you. Your trip is not confirmed yet. To confirm the date and price, call the camp:',
+  draft: 'Proposed trip', draftNote: 'Pending confirmation by the camp owner. This page is not on the public website yet.', draftList: 'Still needed from the owner', draftAll: 'Trips marked “Proposed trip” are pending confirmation by the camp owner. They are not on the public website yet.', draftSend: 'Requests open once the camp owner confirms this trip.',
+  need: { photos: 'Trip photos', types: 'Shared or private', rates: 'Prices', departures: 'Departure times' },
+}
+const ar: typeof en = {
+  meta: ['رحلات وأنشطة في نويبع | سي ڤيو كامب', 'رحلات بحرية وجبلية وصحراوية حول نويبع، جنوب سيناء. شاهد كل رحلة وأرسل طلبك إلى سي ڤيو كامب.'],
+  title: 'اكتشف نويبع', sub: 'مغامرات تكمل إقامتك', filter: 'أنواع الرحلات', all: 'كل التجارب',
+  cats: { sea: 'مغامرات بحرية', mountain: 'مغامرات جبلية', desert: 'مغامرات صحراوية', culture: 'تجارب ثقافية' },
+  cat: { sea: 'مغامرة بحرية', mountain: 'مغامرة جبلية', desert: 'مغامرة صحراوية', culture: 'تجربة ثقافية' },
+  explore: 'تفاصيل الرحلة', tbc: 'يُحدد لاحقًا', tbcLong: 'التفاصيل تُحدد لاحقًا.', priceAsk: 'السعر عند الطلب', from: 'من', perPerson: 'للفرد', perGroup: 'للمجموعة',
+  about: 'عن الرحلة', duration: 'المدة', group: 'عدد الأفراد', difficulty: 'مستوى الصعوبة', level: { easy: 'سهل', moderate: 'متوسط', hard: 'صعب' }, upTo: 'حتى', people: 'أفراد',
+  itinerary: 'برنامج الرحلة', included: 'السعر يشمل', excluded: 'السعر لا يشمل', before: 'قبل الرحلة',
+  schedule: 'أيام ومواعيد الرحلة', meeting: 'نقطة التجمع', transport: 'المواصلات', food: 'الطعام والمشروبات', equipment: 'المعدات', age: 'شروط السن', safety: 'متطلبات السلامة', cancellation: 'الإلغاء', operator: 'منظم الرحلة',
+  reviews: 'آراء الضيوف عن هذه الرحلة', others: 'تجارب أخرى', areaPhoto: 'صورة لمنطقة الكامب', areaPhotos: 'هذه الصور لمنطقة الكامب وليست من الرحلة.',
+  panel: 'اطلب هذه التجربة', perAdult: 'للبالغ', perChild: 'للطفل', date: 'تاريخ الرحلة', pickDate: 'اختر التاريخ', calTitle: 'اختر تاريخ الرحلة', time: 'موعد الانطلاق', pickTime: 'اختر الموعد', adults: 'البالغون', children: 'الأطفال', fewer: 'أقل', more: 'أكثر',
+  type: 'نوع الرحلة', shared: 'مشتركة', private: 'خاصة', total: 'الإجمالي', request: 'اطلب الرحلة', subject: 'الطلب يحتاج إلى تأكيد.',
+  errDate: 'اختر تاريخ الرحلة.', errPast: 'تاريخ الرحلة لا يمكن أن يكون في الماضي.', errTime: 'اختر موعد الانطلاق.', errParty: 'العدد أكبر من المسموح في طلب واحد. اتصل بالكامب.',
+  formTitle: 'اطلب رحلتك', summary: 'ملخص الرحلة', trip: 'التجربة', guests: 'الضيوف', price: 'السعر', noteHint: 'مثل أعمار الأطفال أو خبرة السباحة والغوص أو أي احتياجات صحية',
+  sendNote: 'هذا طلب وليس رحلة مؤكدة. يؤكد الكامب معك الرحلة والسعر والموعد.', sentText: 'شكرًا لك. رحلتك غير مؤكدة بعد. لتأكيد التاريخ والسعر، اتصل بالكامب:',
+  draft: 'رحلة مقترحة', draftNote: 'في انتظار تأكيد صاحب الكامب. هذه الصفحة غير منشورة على الموقع العام بعد.', draftList: 'المطلوب من صاحب الكامب', draftAll: 'الرحلات المكتوب عليها «رحلة مقترحة» في انتظار تأكيد صاحب الكامب، وغير منشورة على الموقع العام بعد.', draftSend: 'تُفتح الطلبات بعد أن يؤكد صاحب الكامب هذه الرحلة.',
+  need: { photos: 'صور الرحلة', types: 'مشتركة أو خاصة', rates: 'الأسعار', departures: 'مواعيد الانطلاق' },
+}
+export const tripText: Record<Lang, typeof en> = { en, ar }

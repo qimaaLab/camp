@@ -418,5 +418,62 @@
    1200,
    1448
   ]
+ },
+ "experiences/area/mountains": {
+  "w": 1240,
+  "h": 620,
+  "widths": [
+   480,
+   800,
+   1200,
+   1240
+  ]
+ },
+ "experiences/area/sea": {
+  "w": 1500,
+  "h": 750,
+  "widths": [
+   480,
+   800,
+   1200,
+   1500
+  ]
+ },
+ "experiences/area/waves": {
+  "w": 1100,
+  "h": 550,
+  "widths": [
+   480,
+   800,
+   1100
+  ]
+ },
+ "experiences/area/beach": {
+  "w": 1700,
+  "h": 850,
+  "widths": [
+   480,
+   800,
+   1200,
+   1700
+  ]
+ },
+ "experiences/area/ridge": {
+  "w": 988,
+  "h": 494,
+  "widths": [
+   480,
+   800,
+   988
+  ]
+ },
+ "experiences/area/peaks": {
+  "w": 1200,
+  "h": 600,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
  }
 }

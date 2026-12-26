@@ -3,6 +3,12 @@ import manifest from './images.json'
 
 export type ImageKey = keyof typeof manifest
 export const alt: Record<ImageKey, L> = {
+  'experiences/area/peaks': { en: 'Rocky Sinai mountains under a clear sky behind the camp', ar: 'جبال سيناء الصخرية تحت سماء صافية خلف الكامب' },
+  'experiences/area/mountains': { en: 'Sinai mountains behind the camp, with thatched shelters on the sand', ar: 'جبال سيناء خلف الكامب ومظلات من السعف على الرمال' },
+  'experiences/area/sea': { en: 'Teal sea and sandy beach at sunset, with mountains across the water', ar: 'بحر أزرق وشاطئ رملي وقت الغروب وجبال على الجانب الآخر' },
+  'experiences/area/waves': { en: 'Small waves reaching the beach in warm evening light', ar: 'أمواج صغيرة تصل إلى الشاطئ في ضوء المساء' },
+  'experiences/area/beach': { en: 'Row of straw umbrellas and loungers on the beach beside a blue sea', ar: 'صف من مظلات القش والكراسي على الشاطئ أمام بحر أزرق' },
+  'experiences/area/ridge': { en: 'Dark mountain ridge under an orange sky', ar: 'سلسلة جبال داكنة تحت سماء برتقالية' },
   'hero/hero-sunset': { en: 'Thatched terrace with wicker chairs above a sandy beach, with a low orange sun over the sea', ar: 'شرفة بسقف من السعف وكراسي خيزران أمام شاطئ رملي وشمس برتقالية فوق البحر' },
   'hero/hero-sunset-mobile': { en: 'Thatched terrace with wicker chairs above a sandy beach, with a low orange sun over the sea', ar: 'شرفة بسقف من السعف وكراسي خيزران أمام شاطئ رملي وشمس برتقالية فوق البحر' },
   'hero/hero-camp': { en: 'Wooden rooms with glass fronts and a white two-storey building, with the Sinai mountains behind', ar: 'غرف خشبية بواجهات زجاجية ومبنى أبيض من طابقين وخلفهما جبال سيناء' },

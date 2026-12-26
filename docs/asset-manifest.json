@@ -460,5 +460,71 @@
   "desktopCrop": "grid tile, cover",
   "mobileCrop": "same",
   "alt": "Bungalows on stone terraces among green trees in the morning sun"
+ },
+ {
+  "file": "experiences/area/mountains.webp",
+  "width": 1240,
+  "height": 620,
+  "source": "approved design reference, restored",
+  "origin": "Crop of hero-camp",
+  "section": "Experiences pages, camp-area photo used until trip photos arrive",
+  "desktopCrop": "cover",
+  "mobileCrop": "cover",
+  "alt": "Sinai mountains behind the camp, with thatched shelters on the sand"
+ },
+ {
+  "file": "experiences/area/sea.webp",
+  "width": 1500,
+  "height": 750,
+  "source": "approved design reference, restored",
+  "origin": "Crop of hero-sunset",
+  "section": "Experiences pages, camp-area photo used until trip photos arrive",
+  "desktopCrop": "cover",
+  "mobileCrop": "cover",
+  "alt": "Teal sea and sandy beach at sunset, with mountains across the water"
+ },
+ {
+  "file": "experiences/area/waves.webp",
+  "width": 1100,
+  "height": 550,
+  "source": "approved design reference, restored",
+  "origin": "Crop of hero-sunset",
+  "section": "Experiences pages, camp-area photo used until trip photos arrive",
+  "desktopCrop": "cover",
+  "mobileCrop": "cover",
+  "alt": "Small waves reaching the beach in warm evening light"
+ },
+ {
+  "file": "experiences/area/beach.webp",
+  "width": 1700,
+  "height": 850,
+  "source": "approved design reference, restored",
+  "origin": "Crop of hero-beachfront",
+  "section": "Experiences pages, camp-area photo used until trip photos arrive",
+  "desktopCrop": "cover",
+  "mobileCrop": "cover",
+  "alt": "Row of straw umbrellas and loungers on the beach beside a blue sea"
+ },
+ {
+  "file": "experiences/area/ridge.webp",
+  "width": 988,
+  "height": 494,
+  "source": "approved design reference, restored",
+  "origin": "Crop of sinai-sunset",
+  "section": "Experiences pages, camp-area photo used until trip photos arrive",
+  "desktopCrop": "cover",
+  "mobileCrop": "cover",
+  "alt": "Dark mountain ridge under an orange sky"
+ },
+ {
+  "file": "experiences/area/peaks.webp",
+  "width": 1200,
+  "height": 600,
+  "source": "approved design reference, restored",
+  "origin": "Crop of hero-camp, enlarged",
+  "section": "Experiences pages, camp-area photo used until trip photos arrive",
+  "desktopCrop": "cover",
+  "mobileCrop": "cover",
+  "alt": "Rocky Sinai mountains under a clear sky behind the camp"
  }
 ]

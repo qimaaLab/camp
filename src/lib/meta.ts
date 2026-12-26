@@ -1,5 +1,7 @@
 import { rooms } from '../content/rooms'
 import { site, type Lang } from '../content/site'
+import { trips } from '../content/trips'
+import { tripText } from '../content/tripText'
 import { langOf, stripLang, withLang } from './i18n'
 
 const pages: Record<string, Record<Lang, [string, string]>> = {
@@ -34,16 +36,18 @@ const pages: Record<string, Record<Lang, [string, string]>> = {
   '/privacy': { en: ['Privacy Policy | Sea View Camp Nuweiba', 'What this website collects when you send a booking request, and why.'], ar: ['سياسة الخصوصية | سي ڤيو كامب نويبع', 'البيانات التي يجمعها الموقع عند إرسال طلب حجز وسبب جمعها.'] },
   '/terms': { en: ['Terms & Conditions | Sea View Camp Nuweiba', 'How booking requests to Sea View Camp Nuweiba work.'], ar: ['الشروط والأحكام | سي ڤيو كامب نويبع', 'كيف تعمل طلبات الحجز في سي ڤيو كامب نويبع.'] },
 }
-export const paths = [...Object.keys(pages), ...rooms.map((r) => `/stay/${r.slug}`)]
+export const paths = [...Object.keys(pages), ...rooms.map((r) => `/stay/${r.slug}`), ...trips.map((x) => `/experiences/${x.slug}`)]
 
 export function getMeta(pathname: string) {
   const lang = langOf(pathname)
   const path = stripLang(pathname)
   const room = rooms.find((r) => path === `/stay/${r.slug}`)
-  const known = !!room || !!pages[path]
+  const trip = trips.find((x) => path === `/experiences/${x.slug}`)
+  const known = !!room || trip?.status === 'confirmed' || !!pages[path]
   const [title, description] = room
     ? [`${room.name[lang]} – ${room.subtitle[lang]} | ${lang === 'ar' ? 'سي ڤيو كامب نويبع' : 'Sea View Camp Nuweiba'}`, room.intro[lang]]
-    : pages[path]?.[lang] ?? (lang === 'ar' ? ['الصفحة غير موجودة', ''] : ['Page not found | Sea View Camp Nuweiba', ''])
+    : trip ? [`${trip.name[lang]} | ${lang === 'ar' ? 'سي ڤيو كامب نويبع' : 'Sea View Camp Nuweiba'}`, trip.summary[lang]]
+    : path === '/experiences' && trips.length ? tripText[lang].meta : pages[path]?.[lang] ?? (lang === 'ar' ? ['الصفحة غير موجودة', ''] : ['Page not found | Sea View Camp Nuweiba', ''])
   const abs = (p: string) => site.url + p
   const graph: object[] = [{
     '@type': 'LodgingBusiness', '@id': `${site.url}/#camp`, name: 'Sea View Camp Nuweiba', alternateName: 'سي ڤيو كامب نويبع',
@@ -52,8 +56,9 @@ export function getMeta(pathname: string) {
     geo: { '@type': 'GeoCoordinates', latitude: site.coords.lat, longitude: site.coords.lng },
     ...(site.url && { url: site.url, logo: abs('/assets/brand/sea-view-logo.png'), image: abs('/assets/hero/og-image.jpg') }),
   }]
-  if (room && site.url) graph.push({
-    '@type': 'BreadcrumbList', itemListElement: [['/', lang === 'ar' ? 'الرئيسية' : 'Home'], ['/stay', lang === 'ar' ? 'الإقامة' : 'Stay'], [path, room.name[lang]]]
+  const leaf = room ? ['/stay', lang === 'ar' ? 'الإقامة' : 'Stay', room.name[lang]] : trip ? ['/experiences', lang === 'ar' ? 'التجارب' : 'Experiences', trip.name[lang]] : null
+  if (leaf && site.url) graph.push({
+    '@type': 'BreadcrumbList', itemListElement: [['/', lang === 'ar' ? 'الرئيسية' : 'Home'], [leaf[0], leaf[1]], [path, leaf[2]]]
       .map(([p, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(withLang(p, lang)) })),
   })
   return { lang, title, description, index: known && !!site.url, canonical: site.url && known ? abs(withLang(path, lang)) : '',

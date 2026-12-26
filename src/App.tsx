@@ -8,7 +8,8 @@ import { getMeta } from './lib/meta'
 import Home from './pages/Home'
 import { RoomPage } from './pages/RoomPage'
 import { Stay } from './pages/Stay'
-import { AboutPage, ContactPage, ExperiencesPage, GalleryPage, Legal, NotFound, ReviewsPage } from './pages/inner'
+import { TripPage, TripsPage } from './pages/Trips'
+import { AboutPage, ContactPage, GalleryPage, Legal, NotFound, ReviewsPage } from './pages/inner'
 
 function useNavigationEffects() {
   const { pathname, hash } = useLocation()
@@ -38,7 +39,8 @@ const routes = (
     <Route path="stay" element={<Stay />} />
     <Route path="stay/:slug" element={<RoomPage />} />
     <Route path="home" element={<GoTo path="/" />} />
-    <Route path="experiences" element={<ExperiencesPage />} />
+    <Route path="experiences" element={<TripsPage />} />
+    <Route path="experiences/:slug" element={<TripPage />} />
     <Route path="about" element={<AboutPage />} />
     <Route path="contact" element={<ContactPage />} />
     <Route path="gallery" element={<GalleryPage />} />

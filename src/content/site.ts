@@ -51,9 +51,7 @@ export const experiences: Feature[] = [
   // The camp faces east over the Gulf of Aqaba, so the sun rises over the sea and sets behind the mountains.
   { icon: 'sunrise', scene: 'sunrise-sea', label: { en: 'Sunrise Over the Sea', ar: 'شروق على البحر' }, confirmed: true },
   { icon: 'food', scene: 'camp-restaurant', label: { en: 'Camp Restaurant', ar: 'مطعم الكامب' }, confirmed: true }, // Google listing
-  { icon: 'snorkeling', label: { en: 'Snorkeling & Diving', ar: 'سنوركلينج وغوص' }, confirmed: false },
-  { icon: 'mountains', label: { en: 'Mountain Trips', ar: 'رحلات الجبال' }, confirmed: false },
-  { icon: 'campfire', label: { en: 'Beach Bonfire', ar: 'سهرة نار على الشاطئ' }, confirmed: false },
+  // Trips such as diving or safari are set up in trips.ts.
 ]
 
 /** Facilities on the camp's Google listing. Pool is listed there too, but it needs the owner's confirmation. */

@@ -24,3 +24,16 @@ export async function sendBookingRequest(b: BookingRequest) {
   })
   if (!r.ok) throw new Error(`booking ${r.status}`)
 }
+
+/** Trip requests are kept apart from stay requests. The database refuses trips that are not active. */
+export interface TripRequest {
+  experience_slug: string; trip_date: string; departure_time: string | null; adults: number; children: number
+  trip_type: 'shared' | 'private' | null; quoted_total: number | null
+  guest_name: string; phone: string; email: string | null; note: string | null; language: string
+}
+export async function sendTripRequest(b: TripRequest) {
+  const r = await fetch(`${site.supabaseUrl}/rest/v1/experience_requests`, {
+    method: 'POST', headers: { ...headers, Prefer: 'return=minimal' }, body: JSON.stringify(b),
+  })
+  if (!r.ok) throw new Error(`trip ${r.status}`)
+}

@@ -1,0 +1,19 @@
+/* Trips pages: slow hero depth, card zoom, and an itinerary line that draws itself. */
+.trip-hero { --p: 0; }
+.trip-hero-photo { position: absolute; inset: -40px 0; transform: translate3d(0, calc(var(--p) * 60px), 0); will-change: transform; }
+.trip-hero-photo img { animation: kb 22s ease-in-out infinite alternate; }
+/* The sea gives way to the Sinai mountains and back. */
+.trip-hero-second { opacity: 0; transform: scale(1.75); transform-origin: 0 50%; animation: trip-swap 24s ease-in-out infinite; }
+@keyframes trip-swap { 0%, 38% { opacity: 0; } 50%, 88% { opacity: 1; } 100% { opacity: 0; } }
+.trip-ridge { position: absolute; inset-block-start: 0; inset-inline-end: 0; width: min(62%, 900px); height: 320px; z-index: -1; opacity: 0.3; mix-blend-mode: multiply; filter: sepia(0.5) brightness(1.5) contrast(0.8); mask-image: linear-gradient(to left, #000 35%, transparent), linear-gradient(#000 45%, transparent 96%); mask-composite: intersect; pointer-events: none; }
+[dir='rtl'] .trip-ridge { transform: scaleX(-1); }
+.trip-card { transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s; }
+.trip-card img { transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .trip-card:hover { transform: translateY(-5px); box-shadow: 0 24px 40px -22px rgb(11 41 46 / 0.55); }
+  .trip-card:hover img { transform: scale(1.06); }
+}
+.trip-in { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 70ms); }
+.trip-line { position: absolute; inset-block: 10px; inset-inline-start: 5px; width: 2px; background: rgb(184 117 69 / 0.4); transform-origin: top; transition: transform 1.6s 0.2s cubic-bezier(0.3, 0.6, 0.2, 1); }
+.reveal.off .trip-line { transform: scaleY(0); }
+@media (prefers-reduced-motion: reduce) { .trip-hero-photo, .trip-card:hover, .trip-card:hover img { transform: none; } }

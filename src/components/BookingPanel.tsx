@@ -85,7 +85,7 @@ function Panel({ room, stay, onRequest, title }: { room: Room; stay: Stay; onReq
   )
 }
 
-const Call = () => <a href={`tel:${site.phone.tel}`} dir="ltr" className="font-bold whitespace-nowrap underline decoration-amber decoration-2 underline-offset-4">{site.phone.display}</a>
+export const Call = () => <a href={`tel:${site.phone.tel}`} dir="ltr" className="font-bold whitespace-nowrap underline decoration-amber decoration-2 underline-offset-4">{site.phone.display}</a>
 
 function RequestForm({ room, stay, close }: { room: Room; stay: Stay; close: () => void }) {
   const { t, lang } = useI18n()

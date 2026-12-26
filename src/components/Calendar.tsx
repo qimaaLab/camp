@@ -10,10 +10,13 @@ const useIso = typeof window === 'undefined' ? useEffect : useLayoutEffect
 const month = (d: string, n = 0) => { const x = new Date(d.slice(0, 7) + '-01T00:00:00Z'); x.setUTCMonth(x.getUTCMonth() + n); return x.toISOString().slice(0, 10) }
 
 /** The site's own calendar. Browser date pickers are blocked in embedded pages and look different everywhere. */
-export function Calendar({ phase, setPhase, anchor }: { phase: Phase; setPhase: (p: Phase | null) => void; anchor: HTMLElement | null }) {
+export function Calendar({ phase, setPhase, anchor, single }: { phase: Phase; setPhase: (p: Phase | null) => void; anchor: HTMLElement | null
+  /** Pick one date instead of a stay. */ single?: { date: string; title: string; pick: (d: string) => void } }) {
   const { t, lang } = useI18n()
   const b = bookingText[lang]
-  const { search: s, update } = useBooking()
+  const { search, update } = useBooking()
+  const s = single ? { checkIn: single.date, checkOut: '' } : search
+  const title = single ? single.title : phase === 'checkIn' ? b.pickIn : b.pickOut
   const now = today()
   const [cur, setCur] = useState(() => (phase === 'checkOut' ? s.checkOut || (s.checkIn && addDays(s.checkIn, 1)) : s.checkIn) || now)
   const [view, setView] = useState(() => month(cur))
@@ -36,6 +39,7 @@ export function Calendar({ phase, setPhase, anchor }: { phase: Phase; setPhase: 
 
   const off = (d: string) => d < now || (phase === 'checkOut' && !!s.checkIn && nightsBetween(s.checkIn, d) > 60)
   function pick(d: string) {
+    if (single) { single.pick(d); return setPhase(null) }
     if (phase === 'checkIn' || !s.checkIn || d <= s.checkIn) {
       update({ checkIn: d, ...(s.checkOut <= d && { checkOut: '' }) }); setPhase('checkOut')
     } else { update({ checkOut: d }); setPhase(null) }
@@ -69,10 +73,10 @@ export function Calendar({ phase, setPhase, anchor }: { phase: Phase; setPhase: 
   }
   const nav = 'absolute top-0 grid size-11 place-items-center rounded-full hover:bg-ivory disabled:opacity-25'
   return (
-    <dialog ref={dlg} aria-label={phase === 'checkIn' ? b.pickIn : b.pickOut} onCancel={(e) => { e.preventDefault(); setPhase(null) }} onClick={(e) => { if (e.target === dlg.current) setPhase(null) }}
+    <dialog ref={dlg} aria-label={title} onCancel={(e) => { e.preventDefault(); setPhase(null) }} onClick={(e) => { if (e.target === dlg.current) setPhase(null) }}
       style={pos ?? undefined} className="fixed m-0 text-ocean backdrop:bg-ocean/35 max-md:inset-x-0 max-md:top-auto max-md:bottom-0 max-md:w-full">
       <div onKeyDown={key} className="rounded-t-[24px] bg-paper p-5 pb-7 shadow-[0_24px_60px_-18px_rgb(11_41_46/.6)] md:w-[680px] md:rounded-[24px] md:p-6">
-        <div className="mb-4 flex items-center justify-between gap-4"><p role="status" className="text-[18px] font-bold">{phase === 'checkIn' ? b.pickIn : b.pickOut}</p>
+        <div className="mb-4 flex items-center justify-between gap-4"><p role="status" className="text-[18px] font-bold">{title}</p>
           <button type="button" onClick={() => setPhase(null)} aria-label={t.close} className="grid size-11 place-items-center rounded-full bg-ivory hover:bg-sand/50"><X size={20} /></button></div>
         <div className="relative grid gap-8 md:grid-cols-2">
           <button type="button" aria-label={b.prevMonth} disabled={view <= month(now)} onClick={() => setView(month(view, -1))} className={`${nav} start-0 -translate-y-2.5`}><ChevronLeft className="flip" /></button>
