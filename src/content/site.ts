@@ -37,10 +37,10 @@ export const aboutFeatures: Feature[] = [
 
 /** Set confirmed: true once the owner confirms an item. Unconfirmed items are never rendered. */
 export const beachFeatures: Feature[] = [
-  { icon: 'umbrella', label: { en: 'Beach Access', ar: 'وصول للشاطئ' }, confirmed: true }, // Google listing
-  { icon: 'food', label: { en: 'Food & Drinks', ar: 'مأكولات ومشروبات' }, confirmed: true }, // Google listing: restaurant
-  { icon: 'campfire', label: { en: 'Camp Vibes', ar: 'أجواء الكامب' }, confirmed: true },
-  { icon: 'beachfront', label: { en: 'Sea Views', ar: 'إطلالة بحرية' }, confirmed: true },
+  { icon: 'umbrella', art: 'beach-access', label: { en: 'Beach Access', ar: 'وصول للشاطئ' }, confirmed: true }, // Google listing
+  { icon: 'food', art: 'food-drinks', label: { en: 'Food & Drinks', ar: 'مأكولات ومشروبات' }, confirmed: true }, // Google listing: restaurant
+  { icon: 'campfire', art: 'camp-vibes', label: { en: 'Camp Vibes', ar: 'أجواء الكامب' }, confirmed: true },
+  { icon: 'beachfront', art: 'sea-views', label: { en: 'Sea Views', ar: 'إطلالة بحرية' }, confirmed: true },
   { icon: 'umbrella', label: { en: 'Private Beach', ar: 'شاطئ خاص' }, confirmed: false },
   { icon: 'snorkeling', label: { en: 'Snorkeling', ar: 'سنوركلينج' }, confirmed: false },
 ]

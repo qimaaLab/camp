@@ -103,7 +103,7 @@ Traced from the supplied file to SVG. Shapes and proportions are unchanged. The 
 
 ## 3D icons (supplied by client, 26 Dec 2026)
 
-Transparent background, 710×670 PNG master and 360×340 WebP for the site: `icons-3d/beachfront`, `icons-3d/sea-mountain-views`, `icons-3d/all-facilities`. Used in the About section.
+Transparent background, 710×670 PNG master and 360×340 WebP for the site: `icons-3d/beachfront`, `icons-3d/sea-mountain-views`, `icons-3d/all-facilities` in the About section; `icons-3d/beach-access`, `icons-3d/food-drinks`, `icons-3d/camp-vibes`, `icons-3d/sea-views` in Beach Experience. Supplied by the client.
 
 ## Icons (drawn for this project, SVG, 48×48 grid)
 
