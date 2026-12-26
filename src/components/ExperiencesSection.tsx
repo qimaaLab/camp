@@ -41,7 +41,8 @@ function Card({ item, i, near, play }: { item: Feature; i: number; near: boolean
   )
 }
 
-export function ExperiencesSection() {
+export function ExperiencesSection({ top }: { top?: boolean }) {
+  const H = top ? 'h1' : 'h2'
   const { t } = useI18n()
   const root = useRef<HTMLElement>(null)
   const [near, setNear] = useState(false)
@@ -76,7 +77,7 @@ export function ExperiencesSection() {
   }, [live])
 
   return (
-    <section ref={root} id="experiences" data-live={live} aria-labelledby="exp-h" className="exp on-dark relative isolate overflow-hidden bg-ocean pt-16 pb-16 text-white md:pt-20 md:pb-24">
+    <section ref={root} id="experiences" data-live={live} aria-labelledby="exp-h" className={`exp on-dark relative isolate overflow-hidden bg-ocean pb-16 text-white md:pb-24 ${top ? 'pt-[132px] md:pt-[150px]' : 'pt-16 md:pt-20'}`}>
       <div aria-hidden className="absolute inset-0 -z-10">
         <div className="exp-photo"><Img k="experiences/nuweiba-panorama" mobile="experiences/nuweiba-panorama-mobile" decorative sizes="(max-width: 1279px) 170vw, 120vw" className="size-full object-cover object-[50%_35%]" /></div>
         <div className="exp-clouds" dir="ltr">
@@ -87,12 +88,12 @@ export function ExperiencesSection() {
       <div className="wrap">
         <div className="text-center [text-shadow:0_1px_18px_rgb(6_26_30/.65)]">
           <p className="eyebrow !text-sun">{t.expEye}</p>
-          <h2 id="exp-h" className="h2 mt-2 xl:!text-[60px]">{t.expTitle}</h2>
+          <H id="exp-h" className="h2 mt-2 xl:!text-[60px]">{t.expTitle}</H>
         </div>
         <ul className="mt-14 grid grid-cols-2 gap-3.5 max-[339px]:grid-cols-1 md:mt-16 md:gap-6 xl:mt-20 xl:grid-cols-4 xl:gap-7">
           {experiences.filter((e) => e.confirmed).map((e, i) => <Card key={e.label.en} item={e} i={i} near={near} play={live} />)}
         </ul>
-        <button type="button" onClick={() => { setNear(true); setMoving(!moving) }} aria-label={moving ? t.motionOff : t.motionOn} className="absolute end-5 top-5 grid size-11 place-items-center rounded-full border border-white/60 bg-ocean/45 hover:bg-ocean/75 md:end-10 md:top-8">
+        <button type="button" onClick={() => { setNear(true); setMoving(!moving) }} aria-label={moving ? t.motionOff : t.motionOn} className={`absolute end-5 grid size-11 place-items-center rounded-full border border-white/60 bg-ocean/45 hover:bg-ocean/75 md:end-10 ${top ? 'top-[92px] md:top-[108px]' : 'top-5 md:top-8'}`}>
           {moving ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
         </button>
       </div>

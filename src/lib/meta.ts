@@ -4,12 +4,24 @@ import { langOf, stripLang, withLang } from './i18n'
 
 const pages: Record<string, Record<Lang, [string, string]>> = {
   '/': {
-    en: ['Sea View Camp Nuweiba | Beachfront Camp in South Sinai', 'Beachfront camp in Nuweiba, South Sinai, with bungalows, sea view rooms and khosha on the sand. See the rooms and request your dates.'],
-    ar: ['سي ڤيو كامب نويبع | كامب على البحر في جنوب سيناء', 'كامب على شاطئ نويبع في جنوب سيناء: بنجالو وغرف بإطلالة على البحر وخوشة على الرمال. شاهد الغرف وأرسل طلب الحجز.'],
+    en: ['Sea View Camp Nuweiba | Beachfront Camp in South Sinai', 'Beachfront camp in Nuweiba, South Sinai, with bungalows and sea view rooms by the beach. See the rooms and request your dates.'],
+    ar: ['سي ڤيو كامب نويبع | كامب على البحر في جنوب سيناء', 'كامب على شاطئ نويبع في جنوب سيناء: بنجالو وغرف بإطلالة على البحر. شاهد الغرف وأرسل طلب الحجز.'],
   },
   '/stay': {
-    en: ['Bungalows & Sea View Rooms in Nuweiba | Sea View Camp', 'Compare accommodation at Sea View Camp Nuweiba: Bungalow Room, Building Rooms, Khosha and Double / Triple Bungalows.'],
-    ar: ['بنجالو وغرف بإطلالة بحرية في نويبع | سي ڤيو كامب', 'قارن أماكن الإقامة في سي ڤيو كامب نويبع: غرفة بنجالو، غرف المبنى، الخوشة، والبنجالو المزدوج والثلاثي.'],
+    en: ['Bungalows & Sea View Rooms in Nuweiba | Sea View Camp', 'Compare accommodation at Sea View Camp Nuweiba: Bungalow Room, Building Rooms and Double / Triple Bungalows.'],
+    ar: ['بنجالو وغرف بإطلالة بحرية في نويبع | سي ڤيو كامب', 'قارن أماكن الإقامة في سي ڤيو كامب نويبع: غرفة بنجالو، غرف المبنى، والبنجالو المزدوج والثلاثي.'],
+  },
+  '/experiences': {
+    en: ['Beach, Mountains & Sunrise in Nuweiba | Sea View Camp', 'What a stay at Sea View Camp Nuweiba feels like: beach days, mountain views, sunrise over the Gulf of Aqaba and the camp restaurant.'],
+    ar: ['الشاطئ والجبال والشروق في نويبع | سي ڤيو كامب', 'تجارب سي ڤيو كامب نويبع: أيام على الشاطئ، مناظر الجبال، الشروق على خليج العقبة، ومطعم الكامب.'],
+  },
+  '/about': {
+    en: ['About Sea View Camp | Nuweiba, South Sinai', 'A beachfront camp in Nuweiba between the sea and the Sinai mountains. Read about the camp and what guests say.'],
+    ar: ['عن سي ڤيو كامب | نويبع، جنوب سيناء', 'كامب على شاطئ نويبع بين البحر وجبال سيناء. تعرف على الكامب وآراء ضيوفه.'],
+  },
+  '/contact': {
+    en: ['Contact & Location | Sea View Camp Nuweiba', 'Phone number, address, map and directions to Sea View Camp on the Nuweiba - Taba road, South Sinai.'],
+    ar: ['التواصل والموقع | سي ڤيو كامب نويبع', 'رقم الهاتف والعنوان والخريطة والاتجاهات إلى سي ڤيو كامب على طريق نويبع - طابا، جنوب سيناء.'],
   },
   '/gallery': {
     en: ['Photos of the Beach, Rooms and Views | Sea View Camp Nuweiba', 'Photos of the beach, bungalows, rooms and terrace views at Sea View Camp in Nuweiba.'],
@@ -30,7 +42,7 @@ export function getMeta(pathname: string) {
   const room = rooms.find((r) => path === `/stay/${r.slug}`)
   const known = !!room || !!pages[path]
   const [title, description] = room
-    ? [`${room.name[lang]} – ${room.subtitle[lang]} | ${lang === 'ar' ? 'سي ڤيو كامب نويبع' : 'Sea View Camp Nuweiba'}`, room.intro[lang]]
+    ? [`${room.name[lang]}${room.seo ? ' ' + room.seo[lang] : ''} – ${room.subtitle[lang]} | ${lang === 'ar' ? 'سي ڤيو كامب نويبع' : 'Sea View Camp Nuweiba'}`, room.intro[lang]]
     : pages[path]?.[lang] ?? (lang === 'ar' ? ['الصفحة غير موجودة', ''] : ['Page not found | Sea View Camp Nuweiba', ''])
   const abs = (p: string) => site.url + p
   const graph: object[] = [{

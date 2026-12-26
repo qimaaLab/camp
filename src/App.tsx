@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Header } from './components/Header'
 import { Footer } from './components/sections'
 import { BookingProvider } from './lib/booking'
@@ -7,7 +7,7 @@ import { useI18n } from './lib/i18n'
 import { getMeta } from './lib/meta'
 import Book from './pages/Book'
 import Home from './pages/Home'
-import { GalleryPage, Legal, NotFound, RoomPage, Stay } from './pages/inner'
+import { AboutPage, ContactPage, ExperiencesPage, GalleryPage, Legal, NotFound, RoomPage, Stay } from './pages/inner'
 
 function useNavigationEffects() {
   const { pathname, hash } = useLocation()
@@ -26,11 +26,20 @@ function useNavigationEffects() {
   }, [pathname, hash])
 }
 
+function GoHome() {
+  const { to } = useI18n()
+  return <Navigate to={to('/')} replace />
+}
+
 const routes = (
   <>
     <Route index element={<Home />} />
     <Route path="stay" element={<Stay />} />
     <Route path="stay/:slug" element={<RoomPage />} />
+    <Route path="home" element={<GoHome />} />
+    <Route path="experiences" element={<ExperiencesPage />} />
+    <Route path="about" element={<AboutPage />} />
+    <Route path="contact" element={<ContactPage />} />
     <Route path="gallery" element={<GalleryPage />} />
     <Route path="book" element={<Book />} />
     <Route path="privacy" element={<Legal kind="privacy" />} />

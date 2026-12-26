@@ -39,11 +39,12 @@ export function Reveal({ children, className = '' }: { children: ReactNode; clas
   return <div ref={ref} className={`reveal ${className}`}>{children}</div>
 }
 
-export function Heading({ eye, title, id, dark, line }: { eye: string; title: string; id?: string; dark?: boolean; line?: boolean }) {
+export function Heading({ eye, title, id, dark, line, top }: { eye: string; title: string; id?: string; dark?: boolean; line?: boolean; top?: boolean }) {
+  const H = top ? 'h1' : 'h2'
   return (
     <div className="grow">
       <p className={`eyebrow flex items-center gap-4 ${dark ? '!text-sun' : ''}`}><span className="shrink-0">{eye}</span>{line && <span aria-hidden className="h-px grow bg-amber/35" />}</p>
-      <h2 id={id} className="h2 mt-2">{title}</h2>
+      <H id={id} className="h2 mt-2">{title}</H>
     </div>
   )
 }

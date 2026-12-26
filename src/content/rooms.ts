@@ -3,6 +3,8 @@ import type { L } from './site'
 export interface Room {
   slug: string
   name: L
+  /** Extra words for the page title when two stays share a name. */
+  seo?: L
   subtitle: L
   /** Guests per room. null = owner has not confirmed it. */
   capacity: number | null
@@ -52,19 +54,16 @@ export const rooms: Room[] = [
     image: 'accommodation/building-sea-view/exterior', focus: 'object-[42%_50%]', more: ['accommodation/building-sea-view/king-bed', 'accommodation/building-sea-view/bathroom', 'accommodation/building-sea-view/beds', 'accommodation/building-sea-view/balcony', 'accommodation/building-sea-view/beach-view'],
   },
   {
-    slug: 'khosha', capacity: null, miniBar: false,
-    name: { en: 'Khosha', ar: 'خوشة' }, subtitle: sea,
-    line1: { icon: 'location', text: { en: 'First Row on the Beach', ar: 'الصف الأول على الشاطئ' } },
-    line2: { icon: 'stay', text: { en: 'King Bed • External Bathroom', ar: 'سرير كينج • حمام خارجي' } },
-    amenities: [
-      { icon: 'beachfront', text: { en: 'First Row on the Beach', ar: 'الصف الأول على الشاطئ' } },
-      { icon: 'bathroom', text: { en: 'External Bathroom', ar: 'حمام خارجي' } },
-    ],
+    slug: 'bungalow', capacity: 3, miniBar: false, seo: { en: 'with Terrace', ar: 'بتراس' },
+    name: { en: 'Bungalow', ar: 'بنجالو' }, subtitle: sea,
+    line1: { icon: 'guests', text: { en: 'Double & Triple', ar: 'مزدوج وثلاثي' } },
+    line2: { icon: 'stay', text: { en: 'Private Bathroom • AC', ar: 'حمام خاص • تكييف' } },
+    amenities: [bath, ac],
     intro: {
-      en: 'The closest stay to the water: a khosha in the first row on the beach, with a king bed. The bathroom is outside the khosha.',
-      ar: 'أقرب إقامة للمياه: خوشة في الصف الأول على الشاطئ بسرير كينج. الحمام خارج الخوشة.',
+      en: 'A wooden bungalow with its own covered terrace, available as a double or a triple, with a private bathroom and air conditioning.',
+      ar: 'بنجالو خشبي بتراس مغطى خاص، متاح كغرفة مزدوجة أو ثلاثية، بحمام خاص وتكييف.',
     },
-    image: 'accommodation/khosha/beachfront', more: ['beach/beach-experience', 'beach/beach-huts'],
+    image: 'accommodation/bungalow/exterior', focus: 'object-[50%_22%]', more: ['accommodation/bungalow/single-bed', 'accommodation/bungalow/bathroom-door', 'accommodation/bungalow/twin', 'accommodation/bungalow/terrace', 'accommodation/bungalow/garden'],
   },
   {
     slug: 'bungalow-double-triple', capacity: 3, miniBar: false,

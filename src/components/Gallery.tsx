@@ -6,15 +6,16 @@ import { Img } from './ui'
 
 // Each pattern fills three rows of four columns exactly
 const big = 'col-span-2 row-span-2', wide = 'md:col-span-2'
+const plain = ['']
 const seven = [big, '', '', '', '', wide, wide]
 const six = [big, '', '', wide, wide, 'col-span-2']
 const eight = [big, '', '', '', '', 'col-span-2', '', '']
 
-export function Gallery({ images, full, priority }: { images: ImageKey[]; full?: boolean; priority?: boolean }) {
+export function Gallery({ images, priority }: { images: ImageKey[]; priority?: boolean }) {
   const { t, lang } = useI18n()
   const [open, setOpen] = useState<number | null>(null)
   const dlg = useRef<HTMLDialogElement>(null)
-  const spans = images.length === 6 ? six : images.length === 8 ? eight : seven
+  const spans = images.length === 6 ? six : images.length === 8 ? eight : images.length === 7 ? seven : plain
   const isOpen = open !== null
   useEffect(() => { if (isOpen) dlg.current?.showModal() }, [isOpen])
   const step = (d: number) => setOpen((o) => (o === null ? o : (o + d + images.length) % images.length))
@@ -22,7 +23,7 @@ export function Gallery({ images, full, priority }: { images: ImageKey[]; full?:
   const x0 = useRef(0)
   return (
     <>
-      <ul className={`grid auto-rows-[150px] grid-flow-dense grid-cols-2 gap-3 md:gap-4 ${full ? 'md:auto-rows-[210px] md:grid-cols-4' : 'md:auto-rows-[200px] md:grid-cols-4 xl:auto-rows-[230px]'}`}>
+      <ul className={`grid auto-rows-[150px] grid-flow-dense grid-cols-2 gap-3 md:gap-4 md:auto-rows-[200px] md:grid-cols-4 xl:auto-rows-[230px]`}>
         {images.map((k, i) => (
           <li key={k} className={`${spans[i % spans.length]}`}>
             <button type="button" onClick={() => setOpen(i)} aria-label={`${t.openPhoto}: ${alt[k][lang]}`} className="group block size-full overflow-hidden rounded-[16px] bg-sand/40">

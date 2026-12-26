@@ -33,7 +33,7 @@ Features marked `confirmed: false` never appear on the site. Set them to `true` 
 ## Before launch
 
 - [ ] Replace the interim photos with the camp's own (see `docs/ASSETS.md`)
-- [ ] Confirm activities, Khosha capacity and room counts
+- [ ] Confirm activities, bungalow capacity and room counts
 - [ ] Add a notification for new booking requests
 - [ ] Have the owner approve the Privacy and Terms pages, including the cancellation policy
 - [ ] Set `VITE_SITE_URL`

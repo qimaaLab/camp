@@ -12,6 +12,10 @@ const page = (url, file) => {
 }
 for (const u of urls) page(u, u === '/' ? 'dist/index.html' : `dist${u}/index.html`)
 page('/404', 'dist/404.html')
+for (const l of ['', '/ar']) { // /home is an alias of the homepage
+  mkdirSync(`dist${l}/home`, { recursive: true })
+  writeFileSync(`dist${l}/home/index.html`, `<!doctype html><meta charset="utf-8"><title>Sea View Camp</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${l || '/'}"><a href="${l || '/'}">Sea View Camp</a>`)
+}
 if (siteUrl) {
   const alt = (p) => ['en', 'ar'].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${siteUrl}${withLang(p, l)}"/>`).join('')
   writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pagePaths.flatMap((p) => ['en', 'ar'].map((l) => `<url><loc>${siteUrl}${withLang(p, l)}</loc>${alt(p)}</url>`)).join('\n')}\n</urlset>\n`)

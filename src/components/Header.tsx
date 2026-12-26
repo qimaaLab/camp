@@ -4,18 +4,9 @@ import { Globe, Menu, X } from 'lucide-react'
 import { asset, useI18n, withLang } from '../lib/i18n'
 import { Icon } from './ui'
 
-const items = [['home', '/'], ['stay', '/stay'], ['experiences', '/#experiences'], ['gallery', '/gallery'], ['about', '/#about'], ['contact', '/#contact']] as const
+const items = [['home', '/'], ['stay', '/stay'], ['experiences', '/experiences'], ['gallery', '/gallery'], ['about', '/about'], ['contact', '/contact']] as const
 
-function useActive(path: string) {
-  const [section, set] = useState('')
-  useEffect(() => {
-    if (path !== '/') return
-    const f = () => set([...['about', 'stay', 'experiences', 'gallery', 'contact']].reverse().find((id) => (document.getElementById(id)?.getBoundingClientRect().top ?? 1e9) < innerHeight * 0.4) ?? 'home')
-    f(); addEventListener('scroll', f, { passive: true })
-    return () => removeEventListener('scroll', f)
-  }, [path])
-  return path === '/' ? section || 'home' : path.startsWith('/stay') ? 'stay' : path.slice(1)
-}
+const activeItem = (path: string) => (path === '/' ? 'home' : path.split('/')[1])
 
 function LangLink({ className }: { className: string }) {
   const { lang, t, path } = useI18n()
@@ -31,7 +22,7 @@ export function Header() {
   const { t, to, path } = useI18n()
   const { pathname, hash } = useLocation()
   const [solid, setSolid] = useState(false)
-  const active = useActive(path)
+  const active = activeItem(path)
   const menu = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const f = () => setSolid(scrollY > 40)

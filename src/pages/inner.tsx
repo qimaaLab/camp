@@ -3,9 +3,10 @@ import { Link, useParams } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { AccommodationCard } from '../components/RoomCard'
 import { Gallery } from '../components/Gallery'
-import { BookingCTA } from '../components/sections'
+import { ExperiencesSection } from '../components/ExperiencesSection'
+import { AboutSection, BeachExperience, BookingCTA, LocationSection, Reviews } from '../components/sections'
 import { Icon, Img } from '../components/ui'
-import { galleryAll, type ImageKey } from '../content/media'
+import { galleryExtra, type ImageKey } from '../content/media'
 import { rooms } from '../content/rooms'
 import { site } from '../content/site'
 import { useI18n } from '../lib/i18n'
@@ -57,9 +58,30 @@ export function RoomPage() {
 }
 
 export function GalleryPage() {
-  const { t } = useI18n()
-  return <><Page title={t.galTitle}><Gallery images={galleryAll} full /></Page><BookingCTA /></>
+  const { t, lang, to } = useI18n()
+  return (
+    <>
+      <Page title={t.galTitle}>
+        <div className="grid gap-14 md:gap-16">
+          {rooms.map((r, i) => (
+            <section key={r.slug} aria-labelledby={`g-${r.slug}`}>
+              <div className="mb-5 flex flex-wrap items-end justify-between gap-x-6">
+                <h2 id={`g-${r.slug}`} className="text-[34px] leading-none md:text-[42px]">{r.name[lang]}</h2>
+                <Link to={to(`/stay/${r.slug}`)} className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-bold hover:text-rust">{t.details}<ChevronRight size={16} className="flip" aria-hidden /></Link>
+              </div>
+              <Gallery images={[r.image, ...r.more] as ImageKey[]} priority={i === 0} />
+            </section>))}
+          {galleryExtra.length > 0 && <section aria-labelledby="g-more"><h2 id="g-more" className="mb-5 text-[34px] leading-none md:text-[42px]">{t.galMore}</h2><Gallery images={galleryExtra} /></section>}
+        </div>
+      </Page>
+      <BookingCTA />
+    </>
+  )
 }
+
+export const ExperiencesPage = () => <><ExperiencesSection top /><BeachExperience /><BookingCTA /></>
+export const AboutPage = () => <><AboutSection top /><Reviews /><BookingCTA /></>
+export const ContactPage = () => <><LocationSection top /><BookingCTA /></>
 
 const legal = {
   privacy: {
