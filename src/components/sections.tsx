@@ -2,18 +2,18 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ExternalLink, MapPin, Phone, Play, Star } from 'lucide-react'
 import { bookingText } from '../content/bookingText'
-import { galleryHome } from '../content/media'
-import { rooms } from '../content/rooms'
-import { aboutFeatures, beachFeatures, reviews, reviewSummary, site, type Feature } from '../content/site'
+import { galleryHome, home } from '../content/home'
+import { aboutFeatures, beachFeatures, reviews, reviewSummary, site, type Feature, type Review } from '../content/site'
 import { asset, useI18n } from '../lib/i18n'
 import { Gallery } from './Gallery'
 import { AccommodationCard } from './RoomCard'
 import { Logo } from './Header'
 import { Heading, Icon, Img, Reveal } from './ui'
 
-function More({ to, children }: { to: string; children: string }) {
-  const { to: path } = useI18n()
-  return <Link to={path(to)} className="group mb-1 inline-flex min-h-11 shrink-0 items-center gap-2 text-[15px] font-bold hover:text-rust">{children}<span className="transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1"><ArrowRight size={18} className="flip" /></span></Link>
+/** Homepage link to a section's own page. `about` names the section for screen readers. */
+export function SeeMore({ to, about, dark, className = 'mb-1' }: { to: string; about: string; dark?: boolean; className?: string }) {
+  const { to: path, t } = useI18n()
+  return <Link to={path(to)} className={`group ${className} inline-flex min-h-11 shrink-0 items-center gap-2 text-[15px] font-bold ${dark ? 'btn-line' : 'hover:text-rust'}`}>{t.seeMore}<span className="sr-only">: {about}</span><span className="transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1"><ArrowRight size={18} className="flip" /></span></Link>
 }
 
 function Features({ items, className }: { items: Feature[]; className: string }) {
@@ -30,7 +30,8 @@ export function AboutSection({ top }: { top?: boolean }) {
         <div>
           <Heading eye={t.aboutEye} title={t.aboutTitle} id="about-h" top={top} />
           <p className="mt-4 max-w-[44ch] text-[17px] leading-relaxed">{t.aboutText}</p>
-          <Features items={aboutFeatures} className="mt-7 grid max-w-[500px] grid-cols-3 divide-x divide-ocean/12" />
+          <Features items={top ? aboutFeatures : home.about} className="mt-7 grid max-w-[500px] grid-cols-3 gap-y-6 divide-x divide-ocean/12" />
+          {!top && <SeeMore to="/about" about={t.about} className="mt-6" />}
         </div>
         <div className="relative overflow-hidden rounded-[22px]">
           <Img k="about/room-sea-view" sizes="(max-width: 767px) 150vw, 1000px" className="aspect-[4/3] w-full object-cover object-[44%_50%] md:aspect-square xl:aspect-[16/9]" />
@@ -46,14 +47,14 @@ export function AccommodationSection() {
   return (
     <section id="stay" aria-labelledby="stay-h" className="wrap pb-20">
       <Reveal>
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6"><Heading eye={t.accEye} title={t.accTitle} id="stay-h" line /><More to="/stay">{t.viewRooms}</More></div>
-        <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">{rooms.map((r) => <li key={r.slug}><AccommodationCard room={r} /></li>)}</ul>
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6"><Heading eye={t.accEye} title={t.accTitle} id="stay-h" line /><SeeMore to="/stay" about={t.accTitle} /></div>
+        <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">{home.rooms.map((r) => <li key={r.slug}><AccommodationCard room={r} /></li>)}</ul>
       </Reveal>
     </section>
   )
 }
 
-export function BeachExperience() {
+export function BeachExperience({ full }: { full?: boolean }) {
   const { t } = useI18n()
   return (
     <section aria-labelledby="beach-h" className="bg-paper py-16 md:py-20">
@@ -61,7 +62,8 @@ export function BeachExperience() {
         <div>
           <Heading eye={t.beachEye} title={t.beachTitle} id="beach-h" />
           <p className="mt-4 max-w-[44ch] text-[17px] leading-relaxed">{t.beachText}</p>
-          <Features items={beachFeatures} className="mt-8 grid grid-cols-4 gap-2" />
+          <Features items={full ? beachFeatures : home.beach} className="mt-8 grid grid-cols-4 gap-x-2 gap-y-6" />
+          {!full && <SeeMore to="/experiences" about={t.beachTitle} className="mt-6" />}
         </div>
         <div className="overflow-hidden rounded-[22px]"><Img k="accommodation/bungalow-double-triple/terrace" sizes="(max-width: 767px) 92vw, 620px" className="aspect-[16/10] w-full object-cover object-[55%_50%]" /></div>
       </Reveal>
@@ -80,7 +82,7 @@ export function GallerySection() {
   return (
     <section aria-labelledby="gal-h" className="wrap py-16 md:py-20">
       <Reveal>
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6"><Heading eye={t.galEye} title={t.galTitle} id="gal-h" /><More to="/gallery">{t.viewGallery}</More></div>
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6"><Heading eye={t.galEye} title={t.galTitle} id="gal-h" /><SeeMore to="/gallery" about={t.galTitle} /></div>
         <Gallery images={galleryHome} />
       </Reveal>
     </section>
@@ -88,11 +90,11 @@ export function GallerySection() {
 }
 
 /** Reviews with their original source. Property-level ones are labelled as such on room pages. */
-export function ReviewList({ room, more }: { room?: string; more?: boolean }) {
-  const { t, lang, to } = useI18n()
+export function ReviewList({ room, more, only }: { room?: string; /** Link to all reviews. */ more?: boolean; /** Fixed selection. */ only?: Review[] }) {
+  const { t, lang } = useI18n()
   const b = bookingText[lang]
   const own = room ? reviews.filter((r) => r.room === room) : []
-  const shown = own.length ? own : reviews.filter((r) => !room || !r.room)
+  const shown = only ?? (own.length ? own : reviews.filter((r) => !room || !r.room))
   const card = 'flex flex-col rounded-[18px] bg-paper p-6 shadow-[0_6px_22px_-10px_rgb(11_41_46/.25)]'
   const link = 'inline-flex min-h-11 items-center gap-1.5 text-[14px] font-bold underline decoration-amber decoration-2 underline-offset-4 hover:text-rust'
   return (
@@ -113,14 +115,14 @@ export function ReviewList({ room, more }: { room?: string; more?: boolean }) {
               <a href={r.url} target="_blank" rel="noopener" className={link}>{t.readOn} {r.source}<ExternalLink size={14} aria-hidden /></a></figcaption>
           </figure>))}
       </div>
-      {more && <Link to={to('/reviews')} className="mt-5 inline-flex min-h-11 items-center gap-2 text-[15px] font-bold hover:text-rust">{b.allReviews}<ArrowRight size={18} className="flip" aria-hidden /></Link>}
+      {more && <SeeMore to="/reviews" about={b.reviewsTitle} className="mt-5" />}
     </>
   )
 }
 
 export function Reviews() {
   const { t } = useI18n()
-  return <section aria-labelledby="rev-h" className="wrap pb-16 md:pb-24"><Reveal><Heading eye={t.revEye} title={t.revTitle} id="rev-h" /><ReviewList more /></Reveal></section>
+  return <section aria-labelledby="rev-h" className="wrap pb-16 md:pb-24"><Reveal><Heading eye={t.revEye} title={t.revTitle} id="rev-h" /><ReviewList more only={home.reviews} /></Reveal></section>
 }
 
 export function LocationSection({ top }: { top?: boolean }) {
@@ -138,6 +140,7 @@ export function LocationSection({ top }: { top?: boolean }) {
             <li className="flex gap-3"><Phone size={20} className="mt-0.5 shrink-0 text-amber" aria-hidden /><a href={`tel:${site.phone.tel}`} dir="ltr" className="font-semibold hover:text-rust">{site.phone.display}</a></li>
           </ul>
           <a href={site.directionsUrl} target="_blank" rel="noopener" className="btn-sea mt-7"><MapPin size={18} aria-hidden />{t.directions}</a>
+          {!top && <SeeMore to="/contact" about={t.contact} className="mt-7 ms-6" />}
         </div>
         <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] bg-[#cfe0dd]">
           {/* The map (and Google's cookies) loads only when the visitor asks for it */}

@@ -52,7 +52,7 @@ export function GalleryPage() {
   )
 }
 
-export const ExperiencesPage = () => <><ExperiencesSection top /><BeachExperience /><BookingCTA /></>
+export const ExperiencesPage = () => <><ExperiencesSection top /><BeachExperience full /><BookingCTA /></>
 export const AboutPage = () => <><AboutSection top /><Reviews /><BookingCTA /></>
 export const ContactPage = () => <><LocationSection top /><BookingCTA /></>
 

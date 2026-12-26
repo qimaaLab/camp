@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { Pause, Play } from 'lucide-react'
+import { home } from '../content/home'
 import { experiences, type Feature } from '../content/site'
 import type { ImageKey } from '../content/media'
 import { asset, useI18n } from '../lib/i18n'
+import { SeeMore } from './sections'
 import { Icon, Img } from './ui'
 import './experiences.css'
 
@@ -91,8 +93,9 @@ export function ExperiencesSection({ top }: { top?: boolean }) {
           <H id="exp-h" className="h2 mt-2 xl:!text-[60px]">{t.expTitle}</H>
         </div>
         <ul className="mt-14 grid grid-cols-2 gap-3.5 max-[339px]:grid-cols-1 md:mt-16 md:gap-6 xl:mt-20 xl:grid-cols-4 xl:gap-7">
-          {experiences.filter((e) => e.confirmed).map((e, i) => <Card key={e.label.en} item={e} i={i} near={near} play={live} />)}
+          {(top ? experiences : home.experiences).filter((e) => e.confirmed).map((e, i) => <Card key={e.label.en} item={e} i={i} near={near} play={live} />)}
         </ul>
+        {!top && <div className="mt-9 text-center"><SeeMore to="/experiences" about={t.expTitle} dark className="" /></div>}
         <button type="button" onClick={() => { setNear(true); setMoving(!moving) }} aria-label={moving ? t.motionOff : t.motionOn} className={`absolute end-5 grid size-11 place-items-center rounded-full border border-white/60 bg-ocean/45 hover:bg-ocean/75 md:end-10 ${top ? 'top-[92px] md:top-[108px]' : 'top-5 md:top-8'}`}>
           {moving ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
         </button>

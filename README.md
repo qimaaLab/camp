@@ -25,6 +25,8 @@ Features marked `confirmed: false` never appear on the site. Set them to `true` 
 
 ## Booking journey
 
+The homepage shows a fixed selection set in `src/content/home.ts`. New rooms, experiences, photos and reviews appear on their own pages only.
+
 Home or Stay search → room page → Request Booking form → request received. One shared state (`src/lib/booking.tsx`) carries the search, meal choice and contact details through every step.
 
 - **Prices, meal plans, fees and policies:** `src/content/pricing.ts`. Nights up to 28 Feb 2027 are priced. Later nights, meal plans, fees and policies are empty until the owner supplies them, and show as "Price on request". Rates can differ by weekday or date range. A total appears only when every part of it is known.

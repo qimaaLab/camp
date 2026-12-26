@@ -54,7 +54,5 @@ export const heroSlides: { image: ImageKey; mobile: ImageKey; focus: string }[] 
   { image: 'hero/hero-camp', mobile: 'hero/hero-camp-mobile', focus: 'object-[50%_45%]' },
   { image: 'hero/hero-beachfront', mobile: 'hero/hero-beachfront-mobile', focus: 'object-[50%_72%]' },
 ]
-/** Seven room photos for the homepage preview of the gallery. */
-export const galleryHome: ImageKey[] = ['accommodation/building-sea-view/balcony', 'accommodation/building-sea-view/exterior', 'accommodation/bungalow-room/bed', 'accommodation/bungalow/exterior', 'accommodation/bungalow-double-triple/porch', 'accommodation/bungalow-room/beach-view', 'accommodation/building-sea-view/beach-view']
 /** The gallery page shows every room photo automatically. Add any other camp photo here to show it at the end. */
 export const galleryExtra: ImageKey[] = []
