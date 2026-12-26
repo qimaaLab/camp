@@ -60,8 +60,8 @@ Requests go to `experience_requests`, apart from `booking_requests`. `booking_re
 A separate page for camp staff, in English and Arabic: dashboard, requests, reservations, room calendar, accommodation, rates and meal plans. It is built with the site and hosted with it. The public page does not load its code.
 
 **First login**
-1. In Supabase, open Authentication → Users → Add user, and create the owner's email and password there.
-2. Give that account access in the SQL editor: `insert into staff (user_id, name, role) select id, 'Name', 'owner' from auth.users where email = 'owner@example.com';`
+1. Invite the email in the SQL editor: `insert into private.staff_invites (email, name, role) values ('owner@example.com', 'Name', 'owner');` (lower case).
+2. In Supabase, open Authentication → Users → Add user, enter that email and a password, and keep "Auto Confirm User" on. The account gets its role by itself.
 3. For reception staff use the role `reception`: they handle requests and reservations but cannot change rooms or prices.
 4. In Authentication → Sign In / Providers, turn off new user sign-ups. An account without a `staff` row sees nothing either way.
 
