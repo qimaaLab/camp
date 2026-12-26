@@ -4,6 +4,8 @@ const en = {
   childAge: 'Age of child', pickAge: 'Choose age', under1: 'Under 1', agesTitle: 'Children’s ages on arrival', search: 'Search Stays', change: 'Your search',
   errAdults: 'At least one adult is needed.', errAges: 'Choose an age for each child.', errParty: 'For more than 20 guests, please call the camp.',
   results: 'Stays for', anyDates: 'Add your dates to request a stay.', fits: 'Stays that fit your group', noFit: 'No single choice fits with this number of rooms.', moreRooms: 'These need more rooms for your group', needRooms: 'You need at least', useRooms: 'Search with', perRoom: 'per room',
+  pickIn: 'Choose your check-in date', pickOut: 'Choose your check-out date', prevMonth: 'Previous month', nextMonth: 'Next month',
+  roomLimit: 'Up to 4 guests per room. Add a room for more.', forAdults: 'for 2 adults', extraAdult: 'Extra adult', extraAdults: 'Extra adults', extraNote: 'for each extra adult, per night',
   sleeps: 'Sleeps up to', askCap: 'Ask the camp about capacity', view: 'View Details', beds: 'Beds', guests: 'Guests', viewType: 'View',
   perNight: 'per room, per night', from: 'From', onRequest: 'Price on request', onRequestNote: 'The camp confirms the price with you before you book.',
   availRequest: 'Availability on request', availLeft: 'left for these dates', soldOut: 'Fully booked for these dates', tooFew: 'Not enough rooms left for these dates',
@@ -13,7 +15,7 @@ const en = {
   propertyReviews: 'These reviews are about the whole camp, not this room.', allReviews: 'All guest reviews', reviewsTitle: 'Guest Reviews', reviewsText: 'Real reviews from Google and Tripadvisor. Each one links to its source.',
   panel: 'Your stay', request: 'Request Booking', summary: 'Booking summary', nights: 'Nights', n1: 'night', nn: 'nights', stay: 'Stay', dates: 'Dates', party: 'Guests', meal: 'Meal plan', roomCost: 'Room', mealCost: 'Meals', total: 'Total', nightly: 'Price for each night', noDates: 'Choose your dates to see your stay.',
   capErr: 'This stay sleeps up to', capNeed: 'You need', capFix: 'Change to', close: 'Close', edit: 'Change details',
-  formTitle: 'Request your booking', name: 'Full name', phone: 'Phone number', email: 'Email', optional: 'optional', note: 'Special requests', noteHint: 'For example meals, arrival time or beds', errEmail: 'Enter a valid email address.', send: 'Send Request', sendNote: 'This is a request, not a confirmed booking.',
+  formTitle: 'Request your booking', name: 'Full name', phone: 'Phone number', email: 'Email', optional: 'optional', note: 'Special requests', noteHint: 'For example children and their ages, meals or arrival time', errEmail: 'Enter a valid email address.', send: 'Send Request', sendNote: 'This is a request, not a confirmed booking.',
   sent: 'Request received', sentText: 'Thank you. Your booking is not confirmed yet. To confirm your dates and price, call the camp:', done: 'Done',
 }
 const ar: typeof en = {
@@ -21,6 +23,8 @@ const ar: typeof en = {
   childAge: 'عمر الطفل', pickAge: 'اختر العمر', under1: 'أقل من سنة', agesTitle: 'أعمار الأطفال عند الوصول', search: 'ابحث عن إقامة', change: 'بحثك',
   errAdults: 'يلزم بالغ واحد على الأقل.', errAges: 'اختر عمر كل طفل.', errParty: 'لأكثر من 20 ضيفًا، اتصل بالكامب.',
   results: 'إقامات لـ', anyDates: 'أضف التواريخ لتطلب إقامة.', fits: 'إقامات تناسب مجموعتك', noFit: 'لا توجد إقامة تناسب هذا العدد من الغرف.', moreRooms: 'هذه تحتاج غرفًا أكثر لمجموعتك', needRooms: 'تحتاج على الأقل', useRooms: 'ابحث بعدد', perRoom: 'للغرفة',
+  pickIn: 'اختر تاريخ الوصول', pickOut: 'اختر تاريخ المغادرة', prevMonth: 'الشهر السابق', nextMonth: 'الشهر التالي',
+  roomLimit: 'حتى 4 أفراد في الغرفة. أضف غرفة لعدد أكبر.', forAdults: 'لفردين بالغين', extraAdult: 'بالغ إضافي', extraAdults: 'بالغون إضافيون', extraNote: 'لكل بالغ إضافي في الليلة',
   sleeps: 'تتسع حتى', askCap: 'اسأل الكامب عن عدد الأفراد', view: 'التفاصيل', beds: 'الأسرّة', guests: 'الضيوف', viewType: 'الإطلالة',
   perNight: 'للغرفة في الليلة', from: 'من', onRequest: 'السعر عند الطلب', onRequestNote: 'يؤكد الكامب السعر معك قبل الحجز.',
   availRequest: 'التوافر عند الطلب', availLeft: 'متاح في هذه التواريخ', soldOut: 'محجوزة بالكامل في هذه التواريخ', tooFew: 'الغرف المتبقية لا تكفي في هذه التواريخ',
@@ -30,7 +34,7 @@ const ar: typeof en = {
   propertyReviews: 'هذه الآراء عن الكامب كله، وليست عن هذه الغرفة.', allReviews: 'كل آراء الضيوف', reviewsTitle: 'آراء الضيوف', reviewsText: 'آراء حقيقية من جوجل وتريب أدفايزر، وكل رأي معه رابط مصدره.',
   panel: 'إقامتك', request: 'اطلب الحجز', summary: 'ملخص الحجز', nights: 'الليالي', n1: 'ليلة', nn: 'ليالٍ', stay: 'الإقامة', dates: 'التواريخ', party: 'الضيوف', meal: 'الوجبات', roomCost: 'الغرفة', mealCost: 'الوجبات', total: 'الإجمالي', nightly: 'سعر كل ليلة', noDates: 'اختر التواريخ لعرض تفاصيل إقامتك.',
   capErr: 'هذه الإقامة تتسع حتى', capNeed: 'تحتاج', capFix: 'غيّر إلى', close: 'إغلاق', edit: 'تعديل التفاصيل',
-  formTitle: 'اطلب حجزك', name: 'الاسم بالكامل', phone: 'رقم الهاتف', email: 'البريد الإلكتروني', optional: 'اختياري', note: 'طلبات خاصة', noteHint: 'مثل الوجبات أو موعد الوصول أو الأسرّة', errEmail: 'اكتب بريدًا إلكترونيًا صحيحًا.', send: 'أرسل الطلب', sendNote: 'هذا طلب وليس حجزًا مؤكدًا.',
+  formTitle: 'اطلب حجزك', name: 'الاسم بالكامل', phone: 'رقم الهاتف', email: 'البريد الإلكتروني', optional: 'اختياري', note: 'طلبات خاصة', noteHint: 'مثل الأطفال وأعمارهم أو الوجبات أو موعد الوصول', errEmail: 'اكتب بريدًا إلكترونيًا صحيحًا.', send: 'أرسل الطلب', sendNote: 'هذا طلب وليس حجزًا مؤكدًا.',
   sent: 'وصل طلبك', sentText: 'شكرًا لك. حجزك غير مؤكد بعد. لتأكيد التواريخ والسعر، اتصل بالكامب:', done: 'تم',
 }
 export const bookingText: Record<Lang, typeof en> = { en, ar }

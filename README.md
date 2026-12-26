@@ -27,7 +27,7 @@ Features marked `confirmed: false` never appear on the site. Set them to `true` 
 
 Home or Stay search → room page → Request Booking form → request received. One shared state (`src/lib/booking.tsx`) carries the search, meal choice and contact details through every step.
 
-- **Prices, meal plans, fees and policies:** `src/content/pricing.ts`. Everything is empty until the owner supplies it, and the site shows "Price on request". Rates can differ by weekday or date range. A total appears only when every part of it is known.
+- **Prices, meal plans, fees and policies:** `src/content/pricing.ts`. Nights up to 28 Feb 2027 are priced. Later nights, meal plans, fees and policies are empty until the owner supplies them, and show as "Price on request". Rates can differ by weekday or date range. A total appears only when every part of it is known.
 - **Child ages:** set `policy.askChildAges` to `true` once child prices depend on age.
 - **Capacity rules:** `capacity` in `src/content/rooms.ts`. Children count as guests.
 - **Requests:** saved in the Supabase table `booking_requests`. Visitors can add a request but cannot read any. Nobody is notified yet, so someone has to check the table.

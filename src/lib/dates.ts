@@ -10,6 +10,9 @@ export interface Search {
   childAges: number[]
   rooms: number
 }
+/** Most guests any one room takes. The adults list never goes above this times the number of rooms. */
+export const MAX_PER_ROOM = 4
+export const maxAdults = (rooms: number) => Math.min(MAX_ADULTS, rooms * MAX_PER_ROOM)
 export const MAX_ADULTS = 20, MAX_CHILDREN = 10, MAX_ROOMS = 10
 export const guestsOf = (s: Search) => s.adults + s.children
 

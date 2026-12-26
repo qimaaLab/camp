@@ -10,13 +10,14 @@ export function BookingWidget({ onSearch }: { onSearch?: () => void }) {
   const { lang, to } = useI18n()
   const nav = useNavigate()
   const fields = useRef<FieldsHandle>(null)
-  const submit = (e: React.FormEvent) => {
+  // Runs on click as well as submit: embedded pages can block form submission
+  const submit = (e: React.SyntheticEvent) => {
     e.preventDefault()
     if (fields.current!.check()) onSearch ? onSearch() : nav(to('/stay'))
   }
   return (
     <form role="search" onSubmit={submit} noValidate className="rounded-[22px] bg-paper p-3 text-ocean shadow-[0_14px_34px_-10px_rgb(11_41_46/.38)] md:p-4">
-      <SearchFields ref={fields} variant="bar" action={<button className="btn-sea col-span-2 mt-2 !min-h-14 md:col-span-5 xl:col-span-1 xl:mt-0 xl:px-7"><SearchIcon size={20} aria-hidden />{bookingText[lang].search}</button>} />
+      <SearchFields ref={fields} variant="bar" action={<button type="button" onClick={submit} className="btn-sea col-span-2 mt-2 !min-h-14 md:col-span-full xl:col-span-1 xl:mt-0 xl:px-7"><SearchIcon size={20} aria-hidden />{bookingText[lang].search}</button>} />
     </form>
   )
 }

@@ -4,6 +4,9 @@ import { addDays, nightsBetween, type Search } from './dates.ts'
 export interface Quote {
   nights: { date: string; rate: number }[]
   roomTotal: number
+  /** Adults above the number the rate covers, across all rooms. */
+  extraAdults: number
+  extraTotal: number
   mealTotal: number
   fees: { label: Fee['label']; amount: number }[]
   total: number
@@ -38,8 +41,11 @@ export function quote(r: RoomRates | undefined, s: Search, meal: MealCode | null
   }
   if (meal && (!r.meals?.[meal] || !mealPriced(r, meal, s.children))) return null
   const roomTotal = money(nights.reduce((a, x) => a + x.rate, 0) * s.rooms)
+  const extraAdults = r.includedAdults ? Math.max(0, s.adults - r.includedAdults * s.rooms) : 0
+  if (extraAdults && r.extraAdult == null) return null
+  const extraTotal = money(extraAdults * (r.extraAdult ?? 0) * n)
   const o = meal ? r.meals![meal]! : null
   const mealTotal = o && !o.included ? money(((o.adult ?? 0) * s.adults + (o.child ?? 0) * s.children) * n) : 0
-  const lines = fees.map((f) => ({ label: f.label, amount: money(f.type === 'percent' ? ((roomTotal + mealTotal) * f.value) / 100 : f.value * s.rooms * (f.type === 'perNight' ? n : 1)) }))
-  return { nights, roomTotal, mealTotal, fees: lines, total: money(roomTotal + mealTotal + lines.reduce((a, f) => a + f.amount, 0)) }
+  const lines = fees.map((f) => ({ label: f.label, amount: money(f.type === 'percent' ? ((roomTotal + extraTotal + mealTotal) * f.value) / 100 : f.value * s.rooms * (f.type === 'perNight' ? n : 1)) }))
+  return { nights, roomTotal, extraAdults, extraTotal, mealTotal, fees: lines, total: money(roomTotal + extraTotal + mealTotal + lines.reduce((a, f) => a + f.amount, 0)) }
 }

@@ -33,7 +33,7 @@ function Listing({ room, left }: { room: Room; left: Record<string, number | nul
           <p className="mt-4 flex items-start gap-2.5 text-[14px]"><Utensils size={17} className="mt-0.5 shrink-0 text-amber" aria-hidden />{stay.codes.length ? stay.codes.map((c) => mealNames[c].name[lang]).join(lang === 'ar' ? '، ' : ', ') : b.mealsShort}</p></div>
         <div className="flex flex-col justify-end gap-3 border-ocean/12 max-xl:border-t max-xl:pt-5 xl:border-s xl:ps-7">
           <p><strong className="block text-[21px] leading-tight">{q ? egp(q.total, lang) : low != null ? `${b.from} ${egp(low, lang)}` : b.onRequest}</strong>
-            <span className="text-[13px]">{q ? `${b.total}: ${d.nightsText}, ${d.rooms}` : low != null ? b.perNight : ''}</span>
+            <span className="text-[13px]">{q ? `${b.total}: ${d.nightsText}, ${d.rooms}` : low != null ? `${b.perNight} ${stay.rates.includedAdults === 2 ? b.forAdults : ''}` : ''}</span>
             {d.nights > 0 && stay.fits && <span className={`mt-1 block text-[14px] font-semibold ${stay.soldOut ? 'text-[#9a2f16]' : 'text-palm'}`}>{stay.availability}</span>}</p>
           {!stay.fits && <p className="text-[14px] font-semibold text-[#9a2f16]">{b.needRooms} {count(stay.need, b.r1, b.rn, lang)}.
             {stay.need <= 10 && <button type="button" onClick={() => update({ rooms: stay.need })} className="block min-h-11 text-start font-bold text-ocean underline decoration-amber decoration-2 underline-offset-4">{b.useRooms} {count(stay.need, b.r1, b.rn, lang)}</button>}</p>}

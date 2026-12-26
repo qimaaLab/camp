@@ -38,6 +38,7 @@ function Price({ stay, quiet }: { stay: Stay; quiet?: boolean }) {
         <ul className="mt-2 grid max-h-44 gap-1 overflow-y-auto">{q.nights.map((n) => <li key={n.date} className="flex justify-between gap-4 text-[14px]"><span>{fmtNight(n.date, lang)}</span><span>{egp(n.rate, lang)}</span></li>)}</ul></details>
       <dl className="grid gap-2">
         {row(`${b.roomCost} (${d.nightsText} × ${d.rooms})`, q.roomTotal)}
+        {q.extraAdults > 0 && row(`${q.extraAdults === 1 ? b.extraAdult : b.extraAdults} (${num(q.extraAdults, lang)} × ${d.nightsText})`, q.extraTotal)}
         {q.mealTotal > 0 && row(`${b.mealCost} (${mealNames[stay.meal!].name[lang]})`, q.mealTotal)}
         {q.fees.map((f) => <div key={f.label.en} className="contents">{row(f.label[lang], f.amount)}</div>)}
         {row(b.total, q.total, true)}
@@ -67,7 +68,7 @@ function Panel({ room, stay, onRequest, title }: { room: Room; stay: Stay; onReq
     <div className="grid gap-4">
       <div>{title && <h2 className="!font-sans text-[15px] !font-bold !tracking-normal">{b.panel}</h2>}
         <p className="mt-0.5 font-serif text-[30px] leading-tight font-bold rtl:font-sans rtl:text-[24px]">{low != null ? <>{b.from} {egp(low, lang)}</> : b.onRequest}</p>
-        {low != null && <p className="text-[14px]">{b.perNight}</p>}</div>
+        {low != null && <p className="text-[14px]">{b.perNight}{stay.rates.includedAdults === 2 && ` ${b.forAdults}`}{stay.rates.extraAdult != null && <span className="block">+ {egp(stay.rates.extraAdult, lang)} {b.extraNote}</span>}</p>}</div>
       <SearchFields ref={fields} variant="panel" />
       <CapacityNote room={room} stay={stay} />
       {stay.codes.length > 0 && (
@@ -93,13 +94,14 @@ function RequestForm({ room, stay, close }: { room: Room; stay: Stay; close: () 
   const [state, setState] = useState<'idle' | 'busy' | 'sent' | 'fail'>('idle')
   const [err, setErr] = useState<{ name?: boolean; phone?: boolean; email?: boolean }>({})
   const done = useRef<HTMLHeadingElement>(null)
+  const box = useRef<HTMLFormElement>(null)
   const d = describe(s, lang)
   useEffect(() => { if (state === 'sent') done.current?.focus() }, [state])
 
-  async function submit(e: React.FormEvent<HTMLFormElement>) {
+  async function submit(e: React.SyntheticEvent) {
     e.preventDefault()
     if (state === 'busy') return
-    const form = e.currentTarget
+    const form = box.current!
     const name = c.name.trim(), email = c.email.trim(), phone = c.phone.trim().replace(/[٠-٩]/g, (x) => String(x.charCodeAt(0) - 0x660))
     const v = { name: name.length < 2, phone: !/^[+0-9][0-9 ()-]{6,24}$/.test(phone), email: email ? !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) : policy.emailRequired }
     setErr(v)
@@ -133,10 +135,10 @@ function RequestForm({ room, stay, close }: { room: Room; stay: Stay; close: () 
 
   const field = (k: 'name' | 'phone' | 'email', label: string, msg: string, props: object, opt = false) => (
     <label className="block text-[15px] font-bold">{label}{opt && <span className="font-normal"> ({b.optional})</span>}
-      <input name={k} value={c[k]} onChange={(e) => { setContact({ [k]: e.target.value }); setErr({ ...err, [k]: false }) }} aria-invalid={!!err[k]} aria-describedby={`e-${k}`} className="field mt-1.5 font-normal aria-invalid:border-[#9a2f16]" {...props} />
+      <input name={k} value={c[k]} onKeyDown={(e) => { if (e.key === 'Enter') submit(e) }} onChange={(e) => { setContact({ [k]: e.target.value }); setErr({ ...err, [k]: false }) }} aria-invalid={!!err[k]} aria-describedby={`e-${k}`} className="field mt-1.5 font-normal aria-invalid:border-[#9a2f16]" {...props} />
       <span id={`e-${k}`} role="alert" className={err[k] ? `mt-1 block ${bad}` : 'sr-only'}>{err[k] && msg}</span></label>)
   return (
-    <form onSubmit={submit} noValidate className="grid gap-6 md:grid-cols-[1.1fr_1fr] md:gap-8">
+    <form ref={box} onSubmit={submit} noValidate className="grid gap-6 md:grid-cols-[1.1fr_1fr] md:gap-8">
       <div className="grid content-start gap-4"><h2 id="req-h" className="pe-12 text-[36px] leading-none">{b.formTitle}</h2>
         {field('name', b.name, t.errName, { autoComplete: 'name', maxLength: 120, required: true })}
         {field('phone', b.phone, t.errPhone, { type: 'tel', dir: 'ltr', autoComplete: 'tel', maxLength: 25, required: true })}
@@ -144,7 +146,7 @@ function RequestForm({ room, stay, close }: { room: Room; stay: Stay; close: () 
         <label className="block text-[15px] font-bold">{b.note}<span className="font-normal"> ({b.optional})</span><textarea rows={3} maxLength={1000} value={c.note} placeholder={b.noteHint} onChange={(e) => setContact({ note: e.target.value })} className="field mt-1.5 font-normal placeholder:text-ocean/65" /></label></div>
       <div className="grid content-start gap-4">{summary}
         {state === 'fail' && <p role="alert" className={bad}>{t.sendFail} <Call /></p>}
-        <button disabled={state === 'busy'} className="btn-sea !min-h-14 disabled:opacity-60">{state === 'busy' ? t.sending : b.send}</button>
+        <button type="button" onClick={submit} disabled={state === 'busy'} className="btn-sea !min-h-14 disabled:opacity-60">{state === 'busy' ? t.sending : b.send}</button>
         <p className="text-[13px] leading-relaxed">{b.sendNote} {t.privacyNote}</p></div>
     </form>
   )

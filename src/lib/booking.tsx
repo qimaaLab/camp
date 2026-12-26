@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
-import type { MealCode } from '../content/pricing'
-import { addDays, MAX_ADULTS, MAX_CHILDREN, MAX_ROOMS, type Search } from './dates'
+import { policy, type MealCode } from '../content/pricing'
+import { addDays, maxAdults, MAX_CHILDREN, MAX_ROOMS, type Search } from './dates'
 
 export interface Contact { name: string; phone: string; email: string; note: string }
 interface State { search: Search; meals: Record<string, MealCode>; contact: Contact }
@@ -27,9 +27,9 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     try {
       const p = JSON.parse(sessionStorage.getItem(KEY) ?? 'null')
       if (!p?.search) return
-      const s = p.search, kids = int(s.children, 0, MAX_CHILDREN, 0)
+      const s = p.search, kids = policy.showChildren ? int(s.children, 0, MAX_CHILDREN, 0) : 0, rooms = int(s.rooms, 1, MAX_ROOMS, 1)
       set({
-        search: { checkIn: iso(s.checkIn), checkOut: iso(s.checkOut), adults: int(s.adults, 1, MAX_ADULTS, 2), children: kids, childAges: Array.from({ length: kids }, (_, i) => int(s.childAges?.[i], 0, 17, -1)), rooms: int(s.rooms, 1, MAX_ROOMS, 1) },
+        search: { checkIn: iso(s.checkIn), checkOut: iso(s.checkOut), adults: int(s.adults, 1, maxAdults(rooms), 2), children: kids, childAges: Array.from({ length: kids }, (_, i) => int(s.childAges?.[i], 0, 17, -1)), rooms },
         meals: p.meals ?? {}, contact: { ...initial.contact, ...p.contact },
       })
     } catch { /* storage unavailable */ }
@@ -38,6 +38,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   const update = (p: Partial<Search>) => change((old) => {
     const n = { ...old.search, ...p }
     if (p.checkIn && n.checkOut && n.checkOut <= p.checkIn) n.checkOut = addDays(p.checkIn, 1)
+    n.adults = Math.min(n.adults, maxAdults(n.rooms))
     if (p.children != null) n.childAges = Array.from({ length: p.children }, (_, i) => old.search.childAges[i] ?? -1)
     return { ...old, search: n }
   })
