@@ -45,7 +45,7 @@ Home or Stay search → room page → Request Booking form → request received.
 
 ## Trips (Experiences page)
 
-Trip data lives in `src/content/trips.ts`; the page text in `src/content/tripText.ts`. All six trips are `proposed`, so the public build does not show them and `/experiences` stays as it was. Build with `VITE_SHOW_DRAFTS=1` to preview them. Never set that on the public site.
+Trip data lives in `src/content/trips.ts`; the page text in `src/content/tripText.ts`. The client confirmed all six trips on 26 Dec 2026; their prices, times, rules and photos are still missing. A new trip starts as `proposed`: the public build hides it, and `VITE_SHOW_DRAFTS=1` previews it. Never set that on the public site.
 
 To publish a trip after the owner confirms it:
 

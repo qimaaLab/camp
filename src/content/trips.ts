@@ -51,8 +51,9 @@ export interface Trip {
   reviews: Review[]
 }
 
+/** The client confirmed on 26 Dec 2026 that the camp offers all six trips. Their details are still to come. */
 const pending = {
-  status: 'proposed', photos: [], duration: null, schedule: null, departures: [], groupSize: null, difficulty: null, types: [], rates: {},
+  status: 'confirmed', photos: [], duration: null, schedule: null, departures: [], groupSize: null, difficulty: null, types: [], rates: {},
   itinerary: [], meetingPoint: null, transport: null, included: [], excluded: [], food: null, equipment: null, age: null, safety: [],
   cancellation: null, operator: null, reviews: [],
 } satisfies Partial<Trip>
