@@ -35,6 +35,15 @@ Home or Stay search → room page → Request Booking form → request received.
 - **Requests:** saved in the Supabase table `booking_requests`. Visitors can add a request but cannot read any. Nobody is notified yet, so someone has to check the table.
 - **Availability:** `useAvailability` in `src/lib/useStay.ts` is the only source, so a PMS can replace it there. It now reads `room_types.units`; while that is empty the site says "Availability on request". Set a request's `status` to `confirmed` to take its rooms off sale.
 
+## Deployment
+
+Every push to `main` goes live by itself:
+
+- **Site:** Cloudflare Pages project `seacamp` runs `npm run build` and publishes `dist/` at https://seacamp.qimmalab.com.
+- **Database:** Supabase applies new files in `supabase/migrations/` to production. Each file's timestamp must match the version recorded in Supabase. After applying a migration directly through a tool or the dashboard, name its file with that recorded version, or the next deploy fails.
+
+`VITE_SITE_URL` is not set while this is a preview address, so search engines do not index it.
+
 ## Before launch
 
 - [ ] Replace the interim photos with the camp's own (see `docs/ASSETS.md`)
