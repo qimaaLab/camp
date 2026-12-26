@@ -56,7 +56,17 @@ export const experiences: Feature[] = [
   { icon: 'campfire', label: { en: 'Beach Bonfire', ar: 'سهرة نار على الشاطئ' }, confirmed: false },
 ]
 
-export interface Review { quote: L; name: L; date: string; source: string; url: string; rating?: number; translated?: Lang }
+/** Facilities on the camp's Google listing. Pool is listed there too, but it needs the owner's confirmation. */
+export const facilities: { key: 'wifi' | 'parking' | 'restaurant' | 'beach' | 'laundry' | 'pool'; label: L; confirmed: boolean }[] = [
+  { key: 'wifi', label: { en: 'Wi-Fi', ar: 'واي فاي' }, confirmed: true },
+  { key: 'parking', label: { en: 'Free parking', ar: 'موقف سيارات مجاني' }, confirmed: true },
+  { key: 'restaurant', label: { en: 'Restaurant', ar: 'مطعم' }, confirmed: true },
+  { key: 'beach', label: { en: 'Beach access', ar: 'وصول للشاطئ' }, confirmed: true },
+  { key: 'laundry', label: { en: 'Laundry service', ar: 'خدمة غسيل' }, confirmed: true },
+  { key: 'pool', label: { en: 'Pool', ar: 'حمام سباحة' }, confirmed: false },
+]
+
+export interface Review { /** Set only when the review names a room type. */ room?: string;  quote: L; name: L; date: string; source: string; url: string; rating?: number; translated?: Lang }
 
 /** Real, attributable reviews only. `rating` stays empty unless that reviewer's own score is known. */
 export const reviewSummary = { rating: 4.8, count: 93, source: 'Google', url: site.mapsUrl }

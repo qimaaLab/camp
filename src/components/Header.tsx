@@ -42,7 +42,7 @@ export function Header() {
           ))}
         </nav>
         <LangLink className="ms-auto flex min-h-11 items-center gap-2 rounded-full bg-ocean/40 px-4 text-[15px] font-semibold hover:bg-ocean/70 xl:ms-0" />
-        <Link to={to('/book')} className="btn-sun !hidden md:!inline-flex"><Icon name="booking" className="size-5" />{t.bookNow}</Link>
+        <Link to={to('/stay')} className="btn-sun !hidden md:!inline-flex"><Icon name="booking" className="size-5" />{t.bookNow}</Link>
         <button type="button" onClick={() => menu.current?.showModal()} aria-label={t.menu} className="grid size-11 place-items-center xl:hidden"><Menu size={30} strokeWidth={1.75} /></button>
       </div>
       <dialog ref={menu} aria-label={t.menu} onClick={(e) => (e.target as HTMLElement).closest('a') && menu.current?.close()} className="on-dark h-dvh w-screen bg-sea text-white open:flex open:flex-col">
@@ -51,7 +51,7 @@ export function Header() {
         <nav className="wrap rise flex grow flex-col justify-center gap-1 overflow-y-auto">
           {items.map(([k, href]) => <Link key={k} to={to(href)} className="border-b border-white/12 py-3 font-serif text-[34px] font-semibold">{t[k]}</Link>)}
         </nav>
-        <div className="wrap flex gap-3 py-8"><Link to={to('/book')} className="btn-sun grow"><Icon name="booking" className="size-5" />{t.bookNow}</Link><LangLink className="btn border border-white/50" /></div>
+        <div className="wrap flex gap-3 py-8"><Link to={to('/stay')} className="btn-sun grow"><Icon name="booking" className="size-5" />{t.bookNow}</Link><LangLink className="btn border border-white/50" /></div>
       </dialog>
     </header>
   )

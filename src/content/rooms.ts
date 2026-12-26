@@ -3,9 +3,11 @@ import type { L } from './site'
 export interface Room {
   slug: string
   name: L
-  /** Extra words for the page title when two stays share a name. */
-  seo?: L
+  /** View type. */
   subtitle: L
+  beds: L
+  /** Longer description: only facts from the owner or visible in the room's own photos. */
+  details: L
   /** Guests per room. null = owner has not confirmed it. */
   capacity: number | null
   line1: { icon: string; text: L }
@@ -32,6 +34,11 @@ export const rooms: Room[] = [
   {
     slug: 'bungalow-room', capacity: 4, miniBar: false,
     name: { en: 'Bungalow Room', ar: 'غرفة بنجالو' }, subtitle: sea,
+    beds: { en: 'King bed and sofa bed', ar: 'سرير كينج وكنبة سرير' },
+    details: {
+      en: 'Inside, warm wood panels run from the walls to the sloped ceiling, with wall lamps on both sides of the bed, open hanging shelves and a tiled floor. Tall windows look out towards the beach huts and the sea, and wicker chairs wait on the terrace outside. The bathroom is private, with a walk-in shower.',
+      ar: 'من الداخل، يغطي الخشب الدافئ الجدران والسقف المائل، مع إضاءة على جانبي السرير وأرفف معلقة وأرضية مبلطة. الشبابيك الكبيرة تطل على خوش الشاطئ والبحر، وأمام الغرفة تراس به كراسي خيزران. الحمام خاص وبه دش.',
+    },
     line1: { icon: 'guests', text: { en: 'Up to 4 Guests', ar: 'حتى 4 أفراد' } },
     line2: { icon: 'stay', text: { en: 'King Bed + Sofa Bed', ar: 'سرير كينج + كنبة سرير' } },
     amenities: [bath, ac, heater],
@@ -44,6 +51,11 @@ export const rooms: Room[] = [
   {
     slug: 'building-sea-view', capacity: 3, miniBar: false,
     name: { en: 'Building Rooms', ar: 'غرف المبنى' }, subtitle: sea,
+    beds: { en: 'King bed and single bed', ar: 'سرير كينج وسرير مفرد' },
+    details: {
+      en: 'These are bright, white rooms in a two-storey building with wooden balconies. Each has a king bed beside a single bed, a tall mirror and a marble-pattern tiled floor. From the upper balcony you see the beach, the thatched huts and the mountains across the gulf. The bathroom is private.',
+      ar: 'غرف بيضاء مضيئة في مبنى من طابقين بشرفات خشبية. بكل غرفة سرير كينج بجانب سرير مفرد ومرآة طويلة وأرضية بشكل الرخام. من الشرفة العلوية ترى الشاطئ والخوش والجبال على الجانب الآخر من الخليج. الحمام خاص.',
+    },
     line1: { icon: 'guests', text: { en: 'Up to 3 Guests', ar: 'حتى 3 أفراد' } },
     line2: { icon: 'stay', text: { en: 'King Bed + Single Bed', ar: 'سرير كينج + سرير مفرد' } },
     amenities: [bath, ac, heater],
@@ -54,8 +66,13 @@ export const rooms: Room[] = [
     image: 'accommodation/building-sea-view/exterior', focus: 'object-[42%_50%]', more: ['accommodation/building-sea-view/king-bed', 'accommodation/building-sea-view/bathroom', 'accommodation/building-sea-view/beds', 'accommodation/building-sea-view/balcony', 'accommodation/building-sea-view/beach-view'],
   },
   {
-    slug: 'bungalow', capacity: 3, miniBar: false, seo: { en: 'with Terrace', ar: 'بتراس' },
-    name: { en: 'Bungalow', ar: 'بنجالو' }, subtitle: sea,
+    slug: 'bungalow', capacity: 3, miniBar: false,
+    name: { en: 'Terrace Bungalow', ar: 'بنجالو التراس' }, subtitle: sea,
+    beds: { en: 'Double or triple setup', ar: 'تجهيز مزدوج أو ثلاثي' },
+    details: {
+      en: 'The bungalow stands on a stone base among green trees, with a thatched roof and reed walls. A covered, tiled terrace with chairs opens straight from the front door. Inside there is a light or wood-panelled room, depending on the bungalow.',
+      ar: 'يقف البنجالو على قاعدة حجرية بين أشجار خضراء، بسقف من البوص وجدران من الغاب. أمام الباب مباشرة تراس مغطى ومبلط به كراسي. من الداخل، الغرفة فاتحة اللون أو بجدران خشبية حسب البنجالو.',
+    },
     line1: { icon: 'guests', text: { en: 'Double & Triple', ar: 'مزدوج وثلاثي' } },
     line2: { icon: 'stay', text: { en: 'Private Bathroom • AC', ar: 'حمام خاص • تكييف' } },
     amenities: [bath, ac],
@@ -67,7 +84,12 @@ export const rooms: Room[] = [
   },
   {
     slug: 'bungalow-double-triple', capacity: 3, miniBar: false,
-    name: { en: 'Bungalow', ar: 'بنجالو' }, subtitle: sea,
+    name: { en: 'Beach Bungalow', ar: 'بنجالو الشاطئ' }, subtitle: sea,
+    beds: { en: 'Double or triple setup', ar: 'تجهيز مزدوج أو ثلاثي' },
+    details: {
+      en: 'A row of raised wooden bungalows with red roofs stands on the sand beside the sea. Steps lead up to a covered porch with a carved railing, and some porches have floor cushions facing the water. Inside there is a wood-panelled or light room, depending on the bungalow, and a private bathroom with a shower.',
+      ar: 'صف من البنجالو الخشبي المرتفع بأسقف حمراء على الرمال بجانب البحر. سلم يؤدي إلى شرفة مغطاة بسور مشغول، وبعض الشرفات بها قعدة أرضية أمام المياه. من الداخل، الغرفة بجدران خشبية أو فاتحة اللون حسب البنجالو، مع حمام خاص به دش.',
+    },
     line1: { icon: 'guests', text: { en: 'Double & Triple', ar: 'مزدوج وثلاثي' } },
     line2: { icon: 'stay', text: { en: 'Private Bathroom • AC', ar: 'حمام خاص • تكييف' } },
     amenities: [bath, ac],

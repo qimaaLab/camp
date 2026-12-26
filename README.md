@@ -23,12 +23,15 @@ Host `dist/` on any static host that serves `folder/index.html` and `404.html`. 
 
 Features marked `confirmed: false` never appear on the site. Set them to `true` once the owner confirms them. Video buttons appear only after a file is set in `site.video`.
 
-## Bookings
+## Booking journey
 
-- Requests are saved in the Supabase table `booking_requests`. Visitors can add a request but cannot read any.
-- Enter the number of rooms of each type in `room_types.units` to turn on live availability. While it is empty, the site says "Availability on request".
-- Set a request's `status` to `confirmed` to take those rooms off sale for those nights.
-- Nobody is notified of a new request yet. Someone has to check the table.
+Home or Stay search → room page → Request Booking form → request received. One shared state (`src/lib/booking.tsx`) carries the search, meal choice and contact details through every step.
+
+- **Prices, meal plans, fees and policies:** `src/content/pricing.ts`. Everything is empty until the owner supplies it, and the site shows "Price on request". Rates can differ by weekday or date range. A total appears only when every part of it is known.
+- **Child ages:** set `policy.askChildAges` to `true` once child prices depend on age.
+- **Capacity rules:** `capacity` in `src/content/rooms.ts`. Children count as guests.
+- **Requests:** saved in the Supabase table `booking_requests`. Visitors can add a request but cannot read any. Nobody is notified yet, so someone has to check the table.
+- **Availability:** `useAvailability` in `src/lib/useStay.ts` is the only source, so a PMS can replace it there. It now reads `room_types.units`; while that is empty the site says "Availability on request". Set a request's `status` to `confirmed` to take its rooms off sale.
 
 ## Before launch
 

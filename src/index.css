@@ -33,6 +33,7 @@
   :focus-visible { outline: 3px solid var(--color-amber); outline-offset: 3px; }
   .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-sun); }
   source { display: none; }
+  @media (max-width: 1023px) { main:has(.room-bar) + footer { padding-bottom: 80px; } }
   button, select, summary { cursor: pointer; }
   dialog { max-width: none; max-height: none; margin: 0; border: 0; padding: 0; background: none; color: inherit; }
 }

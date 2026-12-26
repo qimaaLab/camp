@@ -1,27 +1,48 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
-import { addDays, type Search } from './dates'
+import type { MealCode } from '../content/pricing'
+import { addDays, MAX_ADULTS, MAX_CHILDREN, MAX_ROOMS, type Search } from './dates'
 
-const KEY = 'svc-search'
-const initial: Search = { checkIn: '', checkOut: '', guests: 2, rooms: 1 }
-const Ctx = createContext<{ search: Search; update: (p: Partial<Search>) => void }>({ search: initial, update: () => {} })
+export interface Contact { name: string; phone: string; email: string; note: string }
+interface State { search: Search; meals: Record<string, MealCode>; contact: Contact }
+
+const KEY = 'svc-booking'
+const initial: State = {
+  search: { checkIn: '', checkOut: '', adults: 2, children: 0, childAges: [], rooms: 1 },
+  meals: {}, contact: { name: '', phone: '', email: '', note: '' },
+}
+interface Booking extends State {
+  update: (p: Partial<Search>) => void
+  setMeal: (slug: string, m: MealCode) => void
+  setContact: (p: Partial<Contact>) => void
+}
+const Ctx = createContext<Booking>({ ...initial, update: () => {}, setMeal: () => {}, setContact: () => {} })
 const iso = (v: unknown) => (typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) ? v : '')
-const int = (v: unknown, max: number, d: number) => { const n = Number(v); return Number.isInteger(n) && n >= 1 && n <= max ? n : d }
+const int = (v: unknown, min: number, max: number, d: number) => { const n = Number(v); return v != null && Number.isInteger(n) && n >= min && n <= max ? n : d }
+const save = (s: State) => { try { sessionStorage.setItem(KEY, JSON.stringify(s)) } catch { /* storage unavailable */ } }
 
-/** Keeps the search while the visitor moves between pages. */
+/** One booking state for the whole visit. It survives navigation and reloads, and is cleared with the tab. */
 export function BookingProvider({ children }: { children: ReactNode }) {
-  const [search, set] = useState(initial)
+  const [state, set] = useState(initial)
   useEffect(() => {
     try {
-      const s = JSON.parse(sessionStorage.getItem(KEY) ?? 'null')
-      if (s) set({ checkIn: iso(s.checkIn), checkOut: iso(s.checkOut), guests: int(s.guests, 20, 2), rooms: int(s.rooms, 10, 1) })
+      const p = JSON.parse(sessionStorage.getItem(KEY) ?? 'null')
+      if (!p?.search) return
+      const s = p.search, kids = int(s.children, 0, MAX_CHILDREN, 0)
+      set({
+        search: { checkIn: iso(s.checkIn), checkOut: iso(s.checkOut), adults: int(s.adults, 1, MAX_ADULTS, 2), children: kids, childAges: Array.from({ length: kids }, (_, i) => int(s.childAges?.[i], 0, 17, -1)), rooms: int(s.rooms, 1, MAX_ROOMS, 1) },
+        meals: p.meals ?? {}, contact: { ...initial.contact, ...p.contact },
+      })
     } catch { /* storage unavailable */ }
   }, [])
-  const update = (p: Partial<Search>) => set((old) => {
-    const n = { ...old, ...p }
+  const change = (f: (s: State) => State) => set((old) => { const n = f(old); save(n); return n })
+  const update = (p: Partial<Search>) => change((old) => {
+    const n = { ...old.search, ...p }
     if (p.checkIn && n.checkOut && n.checkOut <= p.checkIn) n.checkOut = addDays(p.checkIn, 1)
-    try { sessionStorage.setItem(KEY, JSON.stringify(n)) } catch { /* storage unavailable */ }
-    return n
+    if (p.children != null) n.childAges = Array.from({ length: p.children }, (_, i) => old.search.childAges[i] ?? -1)
+    return { ...old, search: n }
   })
-  return <Ctx.Provider value={{ search, update }}>{children}</Ctx.Provider>
+  return <Ctx.Provider value={{ ...state, update,
+    setMeal: (slug, m) => change((o) => ({ ...o, meals: { ...o.meals, [slug]: m } })),
+    setContact: (p) => change((o) => ({ ...o, contact: { ...o.contact, ...p } })) }}>{children}</Ctx.Provider>
 }
 export const useBooking = () => useContext(Ctx)

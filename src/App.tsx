@@ -5,9 +5,10 @@ import { Footer } from './components/sections'
 import { BookingProvider } from './lib/booking'
 import { useI18n } from './lib/i18n'
 import { getMeta } from './lib/meta'
-import Book from './pages/Book'
 import Home from './pages/Home'
-import { AboutPage, ContactPage, ExperiencesPage, GalleryPage, Legal, NotFound, RoomPage, Stay } from './pages/inner'
+import { RoomPage } from './pages/RoomPage'
+import { Stay } from './pages/Stay'
+import { AboutPage, ContactPage, ExperiencesPage, GalleryPage, Legal, NotFound, ReviewsPage } from './pages/inner'
 
 function useNavigationEffects() {
   const { pathname, hash } = useLocation()
@@ -26,9 +27,9 @@ function useNavigationEffects() {
   }, [pathname, hash])
 }
 
-function GoHome() {
+function GoTo({ path }: { path: string }) {
   const { to } = useI18n()
-  return <Navigate to={to('/')} replace />
+  return <Navigate to={to(path)} replace />
 }
 
 const routes = (
@@ -36,12 +37,13 @@ const routes = (
     <Route index element={<Home />} />
     <Route path="stay" element={<Stay />} />
     <Route path="stay/:slug" element={<RoomPage />} />
-    <Route path="home" element={<GoHome />} />
+    <Route path="home" element={<GoTo path="/" />} />
     <Route path="experiences" element={<ExperiencesPage />} />
     <Route path="about" element={<AboutPage />} />
     <Route path="contact" element={<ContactPage />} />
     <Route path="gallery" element={<GalleryPage />} />
-    <Route path="book" element={<Book />} />
+    <Route path="reviews" element={<ReviewsPage />} />
+    <Route path="book" element={<GoTo path="/stay" />} />
     <Route path="privacy" element={<Legal kind="privacy" />} />
     <Route path="terms" element={<Legal kind="terms" />} />
     <Route path="*" element={<NotFound />} />

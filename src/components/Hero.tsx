@@ -39,7 +39,7 @@ export function Hero() {
           <h1 className="mt-3 max-w-[19ch] text-[clamp(36px,10.6vw,46px)] leading-[0.98] md:text-[70px] xl:text-[88px]">{t.heroTitle}</h1>
           <p className="mt-4 max-w-[34ch] text-[16px] leading-relaxed md:max-w-[46ch] md:text-[18px]">{t.heroText}</p>
           <div className="mt-7 flex flex-wrap gap-3 md:gap-5">
-            <Link to={to('/book')} className="btn-sun max-md:px-4 max-md:text-[14px] md:min-h-14 md:px-8"><Icon name="booking" className="size-5" />{t.bookStay}</Link>
+            <Link to={to('/stay')} className="btn-sun max-md:px-4 max-md:text-[14px] md:min-h-14 md:px-8"><Icon name="booking" className="size-5" />{t.bookStay}</Link>
             {site.video.hero
               ? <a href={asset(site.video.hero)} className="btn-line md:min-h-14 md:px-8"><Play size={18} fill="currentColor" aria-hidden />{t.watch}</a>
               : <Link to={to('/gallery')} className="btn-line max-md:px-4 max-md:text-[14px] md:min-h-14 md:px-8"><Images size={19} aria-hidden />{t.explore}</Link>}

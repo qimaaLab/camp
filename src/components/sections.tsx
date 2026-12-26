@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ExternalLink, MapPin, Phone, Play, Star } from 'lucide-react'
+import { bookingText } from '../content/bookingText'
 import { rooms } from '../content/rooms'
 import { aboutFeatures, beachFeatures, reviews, reviewSummary, site, type Feature } from '../content/site'
 import { asset, useI18n } from '../lib/i18n'
@@ -72,33 +73,40 @@ function Stars({ value }: { value: number }) {
     <span key={n} className="relative"><Star size={20} className="opacity-35" /><span className="absolute inset-y-0 start-0 overflow-hidden" style={{ width: `${Math.max(0, Math.min(1, value - n + 1)) * 100}%` }}><Star size={20} fill="currentColor" /></span></span>))}</span>
 }
 
-export function Reviews() {
-  const { t, lang } = useI18n()
-  if (!reviews.length) return null
+/** Reviews with their original source. Property-level ones are labelled as such on room pages. */
+export function ReviewList({ room, more }: { room?: string; more?: boolean }) {
+  const { t, lang, to } = useI18n()
+  const b = bookingText[lang]
+  const own = room ? reviews.filter((r) => r.room === room) : []
+  const shown = own.length ? own : reviews.filter((r) => !room || !r.room)
   const card = 'flex flex-col rounded-[18px] bg-paper p-6 shadow-[0_6px_22px_-10px_rgb(11_41_46/.25)]'
   const link = 'inline-flex min-h-11 items-center gap-1.5 text-[14px] font-bold underline decoration-amber decoration-2 underline-offset-4 hover:text-rust'
   return (
-    <section aria-labelledby="rev-h" className="wrap pb-16 md:pb-24">
-      <Reveal>
-        <Heading eye={t.revEye} title={t.revTitle} id="rev-h" />
-        <div className="mt-7 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          <div className={`${card} md:max-xl:col-span-2`}>
-            <Stars value={reviewSummary.rating} />
-            <p className="mt-3 font-serif text-[64px] leading-none font-bold">{reviewSummary.rating}</p>
-            <p className="mt-2 grow text-[16px]">{reviewSummary.count} {t.revOn} {reviewSummary.source}</p>
-            <a href={reviewSummary.url} target="_blank" rel="noopener" className={link}>{t.readOn} {reviewSummary.source}<ExternalLink size={14} aria-hidden /></a>
-          </div>
-          {reviews.map((r) => (
-            <figure key={r.url} className={card}>
-              {r.rating && <Stars value={r.rating} />}
-              <blockquote className="grow text-[17px] leading-relaxed">“{r.quote[lang]}”</blockquote>
-              <figcaption className="mt-5 text-[14px]"><span className="block text-[15px] font-bold">{r.name[lang]}</span>{r.date}{r.translated === lang && ` • ${t.translated}`}<br />
-                <a href={r.url} target="_blank" rel="noopener" className={link}>{t.readOn} {r.source}<ExternalLink size={14} aria-hidden /></a></figcaption>
-            </figure>))}
+    <>
+      {room && !own.length && <p className="mt-3 text-[16px]">{b.propertyReviews}</p>}
+      <div className="mt-7 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className={`${card} md:max-xl:col-span-2`}>
+          <Stars value={reviewSummary.rating} />
+          <p className="mt-3 font-serif text-[64px] leading-none font-bold">{reviewSummary.rating}</p>
+          <p className="mt-2 grow text-[16px]">{reviewSummary.count} {t.revOn} {reviewSummary.source}</p>
+          <a href={reviewSummary.url} target="_blank" rel="noopener" className={link}>{t.readOn} {reviewSummary.source}<ExternalLink size={14} aria-hidden /></a>
         </div>
-      </Reveal>
-    </section>
+        {shown.map((r) => (
+          <figure key={r.url} className={card}>
+            {r.rating && <Stars value={r.rating} />}
+            <blockquote className="grow text-[17px] leading-relaxed">“{r.quote[lang]}”</blockquote>
+            <figcaption className="mt-5 text-[14px]"><span className="block text-[15px] font-bold">{r.name[lang]}</span>{r.date}{r.translated === lang && ` • ${t.translated}`}<br />
+              <a href={r.url} target="_blank" rel="noopener" className={link}>{t.readOn} {r.source}<ExternalLink size={14} aria-hidden /></a></figcaption>
+          </figure>))}
+      </div>
+      {more && <Link to={to('/reviews')} className="mt-5 inline-flex min-h-11 items-center gap-2 text-[15px] font-bold hover:text-rust">{b.allReviews}<ArrowRight size={18} className="flip" aria-hidden /></Link>}
+    </>
   )
+}
+
+export function Reviews() {
+  const { t } = useI18n()
+  return <section aria-labelledby="rev-h" className="wrap pb-16 md:pb-24"><Reveal><Heading eye={t.revEye} title={t.revTitle} id="rev-h" /><ReviewList more /></Reveal></section>
 }
 
 export function LocationSection({ top }: { top?: boolean }) {
@@ -156,7 +164,7 @@ export function BookingCTA() {
       <Reveal className="wrap relative">
         <h2 id="cta-h" className="h2 xl:!text-[60px]">{t.ctaTitle}</h2>
         <p className="mx-auto mt-3 max-w-[62ch] text-balance text-[17px] leading-relaxed">{t.ctaText}</p>
-        <Link to={to('/book')} className="btn-sun mt-7 !min-h-14 px-8"><Icon name="booking" className="size-5" />{t.bookStay}</Link>
+        <Link to={to('/stay')} className="btn-sun mt-7 !min-h-14 px-8"><Icon name="booking" className="size-5" />{t.bookStay}</Link>
       </Reveal>
     </section>
   )
@@ -174,7 +182,7 @@ export function Footer() {
         <nav aria-label={t.quick} className={col}><h3 className="mb-1 !font-sans text-[16px] !font-bold !tracking-normal">{t.quick}</h3>
           {([['home', '/'], ['stay', '/stay'], ['experiences', '/experiences'], ['gallery', '/gallery']] as const).map(([k, h]) => <Link key={k} to={to(h)} className={a}>{t[k]}</Link>)}</nav>
         <nav aria-label={t.about} className={col}><h3 className="mb-1 !font-sans text-[16px] !font-bold !tracking-normal">{t.about}</h3>
-          <Link to={to('/about')} className={a}>{t.aboutUs}</Link><Link to={to('/contact')} className={a}>{t.location}</Link><Link to={to('/book')} className={a}>{t.bookStay}</Link></nav>
+          <Link to={to('/about')} className={a}>{t.aboutUs}</Link><Link to={to('/reviews')} className={a}>{t.revEye}</Link><Link to={to('/contact')} className={a}>{t.location}</Link><Link to={to('/stay')} className={a}>{t.bookStay}</Link></nav>
         <div className={`${col} max-md:col-span-2`}><h3 className="mb-1 !font-sans text-[16px] !font-bold !tracking-normal">{t.contactUs}</h3>
           <a href={`tel:${site.phone.tel}`} className={`${a} gap-3`}><Phone size={17} aria-hidden /><span dir="ltr">{site.phone.display}</span></a>
           {site.email && <a href={`mailto:${site.email}`} className={a}>{site.email}</a>}

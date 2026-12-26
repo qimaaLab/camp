@@ -8,7 +8,7 @@ const pages: Record<string, Record<Lang, [string, string]>> = {
     ar: ['سي ڤيو كامب نويبع | كامب على البحر في جنوب سيناء', 'كامب على شاطئ نويبع في جنوب سيناء: بنجالو وغرف بإطلالة على البحر. شاهد الغرف وأرسل طلب الحجز.'],
   },
   '/stay': {
-    en: ['Bungalows & Sea View Rooms in Nuweiba | Sea View Camp', 'Compare accommodation at Sea View Camp Nuweiba: Bungalow Room, Building Rooms and Double / Triple Bungalows.'],
+    en: ['Bungalows & Sea View Rooms in Nuweiba | Sea View Camp', 'Compare accommodation at Sea View Camp Nuweiba: Bungalow Room, Building Rooms, Terrace Bungalow and Beach Bungalow.'],
     ar: ['بنجالو وغرف بإطلالة بحرية في نويبع | سي ڤيو كامب', 'قارن أماكن الإقامة في سي ڤيو كامب نويبع: غرفة بنجالو، غرف المبنى، والبنجالو المزدوج والثلاثي.'],
   },
   '/experiences': {
@@ -27,9 +27,9 @@ const pages: Record<string, Record<Lang, [string, string]>> = {
     en: ['Photos of the Beach, Rooms and Views | Sea View Camp Nuweiba', 'Photos of the beach, bungalows, rooms and terrace views at Sea View Camp in Nuweiba.'],
     ar: ['صور الشاطئ والغرف | سي ڤيو كامب نويبع', 'صور الشاطئ والبنجالو والغرف وإطلالات الشرفة في سي ڤيو كامب نويبع.'],
   },
-  '/book': {
-    en: ['Book Your Stay | Sea View Camp Nuweiba', 'Choose your dates, guests and room, then send a booking request to Sea View Camp Nuweiba.'],
-    ar: ['احجز إقامتك | سي ڤيو كامب نويبع', 'اختر التواريخ وعدد الضيوف والغرفة وأرسل طلب الحجز إلى سي ڤيو كامب نويبع.'],
+  '/reviews': {
+    en: ['Guest Reviews | Sea View Camp Nuweiba', 'What guests say about Sea View Camp Nuweiba on Google and Tripadvisor, with links to the original reviews.'],
+    ar: ['آراء الضيوف | سي ڤيو كامب نويبع', 'ماذا يقول الضيوف عن سي ڤيو كامب نويبع على جوجل وتريب أدفايزر، مع روابط المراجعات الأصلية.'],
   },
   '/privacy': { en: ['Privacy Policy | Sea View Camp Nuweiba', 'What this website collects when you send a booking request, and why.'], ar: ['سياسة الخصوصية | سي ڤيو كامب نويبع', 'البيانات التي يجمعها الموقع عند إرسال طلب حجز وسبب جمعها.'] },
   '/terms': { en: ['Terms & Conditions | Sea View Camp Nuweiba', 'How booking requests to Sea View Camp Nuweiba work.'], ar: ['الشروط والأحكام | سي ڤيو كامب نويبع', 'كيف تعمل طلبات الحجز في سي ڤيو كامب نويبع.'] },
@@ -42,7 +42,7 @@ export function getMeta(pathname: string) {
   const room = rooms.find((r) => path === `/stay/${r.slug}`)
   const known = !!room || !!pages[path]
   const [title, description] = room
-    ? [`${room.name[lang]}${room.seo ? ' ' + room.seo[lang] : ''} – ${room.subtitle[lang]} | ${lang === 'ar' ? 'سي ڤيو كامب نويبع' : 'Sea View Camp Nuweiba'}`, room.intro[lang]]
+    ? [`${room.name[lang]} – ${room.subtitle[lang]} | ${lang === 'ar' ? 'سي ڤيو كامب نويبع' : 'Sea View Camp Nuweiba'}`, room.intro[lang]]
     : pages[path]?.[lang] ?? (lang === 'ar' ? ['الصفحة غير موجودة', ''] : ['Page not found | Sea View Camp Nuweiba', ''])
   const abs = (p: string) => site.url + p
   const graph: object[] = [{

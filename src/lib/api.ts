@@ -13,7 +13,9 @@ export async function checkAvailability(checkIn: string, checkOut: string, signa
 }
 
 export interface BookingRequest {
-  room_slug: string; check_in: string; check_out: string; guests: number; rooms: number
+  room_slug: string; check_in: string; check_out: string; rooms: number
+  guests: number; adults: number; children: number; child_ages: number[] | null
+  meal_plan: string | null; quoted_total: number | null; email: string | null
   guest_name: string; phone: string; note: string | null; language: string
 }
 export async function sendBookingRequest(b: BookingRequest) {

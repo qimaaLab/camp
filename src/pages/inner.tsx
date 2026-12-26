@@ -1,12 +1,11 @@
 import type { ReactNode } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
-import { AccommodationCard } from '../components/RoomCard'
 import { Gallery } from '../components/Gallery'
 import { ExperiencesSection } from '../components/ExperiencesSection'
-import { AboutSection, BeachExperience, BookingCTA, LocationSection, Reviews } from '../components/sections'
-import { Icon, Img } from '../components/ui'
+import { AboutSection, BeachExperience, BookingCTA, LocationSection, ReviewList, Reviews } from '../components/sections'
 import { galleryExtra, type ImageKey } from '../content/media'
+import { bookingText } from '../content/bookingText'
 import { rooms } from '../content/rooms'
 import { site } from '../content/site'
 import { useI18n } from '../lib/i18n'
@@ -25,36 +24,10 @@ export function Page({ title, text, children, crumbs = [] }: { title: string; te
   )
 }
 
-export function Stay() {
-  const { t } = useI18n()
-  return <><Page title={t.stayTitle} text={t.stayText}><ul className="grid gap-5 md:grid-cols-2">{rooms.map((r) => <li key={r.slug} className="md:min-h-[400px]"><AccommodationCard room={r} /></li>)}</ul></Page><BookingCTA /></>
-}
-
-export function RoomPage() {
-  const { t, lang, to } = useI18n()
-  const { slug } = useParams()
-  const room = rooms.find((r) => r.slug === slug)
-  if (!room) return <NotFound />
-  const facts = [room.line1, room.line2, ...room.amenities, ...(room.miniBar ? [{ icon: 'food', text: { en: 'Mini Bar', ar: 'ميني بار' } }] : [])]
-    .filter((f, i, a) => a.findIndex((g) => g.text.en === f.text.en) === i && !(i < 2 && f.text.en.includes('Bathroom')))
-  return (
-    <Page title={room.name[lang]} text={room.subtitle[lang]} crumbs={[['/stay', t.stay]]}>
-      {room.more.length > 2 ? <Gallery images={[room.image, ...room.more] as ImageKey[]} priority /> : (
-      <div className="grid gap-4 md:grid-cols-[2fr_1fr]">
-        <Img k={room.image as ImageKey} eager sizes="(max-width: 767px) 92vw, 800px" className="aspect-[3/2] size-full rounded-[22px] object-cover" />
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-1">{room.more.map((k) => <Img key={k} k={k as ImageKey} sizes="(max-width: 767px) 46vw, 400px" className="aspect-[3/2] size-full rounded-[22px] object-cover" />)}</div>
-      </div>
-      )}
-      <div className="mt-10 grid gap-10 md:grid-cols-[1.2fr_1fr] xl:gap-20">
-        <div><p className="max-w-[60ch] text-[19px] leading-relaxed">{room.intro[lang]}</p>
-          <Link to={`${to('/book').pathname}?room=${room.slug}`} className="btn-sea mt-7 !min-h-14 px-8"><Icon name="booking" className="size-5" />{t.requestRoom}</Link></div>
-        <div><h2 className="text-[34px] leading-none">{t.amenities}</h2>
-          <ul className="mt-4 divide-y divide-ocean/12">{facts.map((f) => <li key={f.text.en} className="flex items-center gap-4 py-3 text-[16px] font-semibold"><Icon name={f.icon} className="size-7 text-amber" />{f.text[lang]}</li>)}</ul></div>
-      </div>
-      <h2 className="mt-16 mb-6 text-[40px] leading-none">{t.otherRooms}</h2>
-      <ul className="grid gap-4 md:grid-cols-3">{rooms.filter((r) => r !== room).map((r) => <li key={r.slug}><AccommodationCard room={r} /></li>)}</ul>
-    </Page>
-  )
+export function ReviewsPage() {
+  const { lang } = useI18n()
+  const b = bookingText[lang]
+  return <><Page title={b.reviewsTitle} text={b.reviewsText}><ReviewList /></Page><BookingCTA /></>
 }
 
 export function GalleryPage() {
@@ -85,15 +58,15 @@ export const ContactPage = () => <><LocationSection top /><BookingCTA /></>
 
 const legal = {
   privacy: {
-    en: [['What we collect', 'When you send a booking request, we store your name, phone number, dates, number of guests and rooms, the stay you chose, and any note you add. We do not ask for payment details on this website.'],
+    en: [['What we collect', 'When you send a booking request, we store your name, phone number, email if you give it, dates, number of adults, children and rooms, the stay and meal plan you chose, and any special requests. We do not ask for payment details on this website.'],
       ['Why we collect it', 'We use these details to answer your request and arrange your stay. We do not sell them.'],
       ['Where it is stored', 'Requests are stored with Supabase, our database provider, in the European Union.'],
-      ['On your device', 'Your browser remembers your search until you close the tab. This website sets no advertising or analytics cookies. If you open the map, Google may set its own cookies.'],
+      ['On your device', 'Your browser remembers your search and the contact details you type until you close the tab. This website sets no advertising or analytics cookies. If you open the map, Google may set its own cookies.'],
       ['Your choices', 'To see, correct or delete your details, call the camp on 010 7060 6662.']],
-    ar: [['ما الذي نجمعه', 'عند إرسال طلب حجز نحفظ اسمك ورقم هاتفك والتواريخ وعدد الضيوف والغرف والإقامة التي اخترتها وأي ملاحظة تضيفها. لا نطلب بيانات دفع على هذا الموقع.'],
+    ar: [['ما الذي نجمعه', 'عند إرسال طلب حجز نحفظ اسمك ورقم هاتفك وبريدك الإلكتروني إن كتبته، والتواريخ وعدد البالغين والأطفال والغرف، والإقامة والوجبات التي اخترتها، وأي طلبات خاصة. لا نطلب بيانات دفع على هذا الموقع.'],
       ['لماذا نجمعه', 'نستخدم هذه البيانات للرد على طلبك وترتيب إقامتك، ولا نبيعها.'],
       ['أين تُحفظ', 'تُحفظ الطلبات لدى Supabase، مزود قاعدة البيانات، داخل الاتحاد الأوروبي.'],
-      ['على جهازك', 'يتذكر المتصفح بحثك حتى تغلق الصفحة. لا يستخدم الموقع ملفات تتبع إعلانية أو تحليلية. إذا فتحت الخريطة فقد تضع جوجل ملفاتها الخاصة.'],
+      ['على جهازك', 'يتذكر المتصفح بحثك وبيانات التواصل التي تكتبها حتى تغلق الصفحة. لا يستخدم الموقع ملفات تتبع إعلانية أو تحليلية. إذا فتحت الخريطة فقد تضع جوجل ملفاتها الخاصة.'],
       ['اختياراتك', 'للاطلاع على بياناتك أو تصحيحها أو حذفها، اتصل بالكامب على 010 7060 6662.']],
   },
   terms: {
