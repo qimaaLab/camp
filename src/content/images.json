@@ -419,45 +419,6 @@
    1448
   ]
  },
- "experiences/area/mountains": {
-  "w": 1240,
-  "h": 620,
-  "widths": [
-   480,
-   800,
-   1200,
-   1240
-  ]
- },
- "experiences/area/sea": {
-  "w": 1500,
-  "h": 750,
-  "widths": [
-   480,
-   800,
-   1200,
-   1500
-  ]
- },
- "experiences/area/waves": {
-  "w": 1100,
-  "h": 550,
-  "widths": [
-   480,
-   800,
-   1100
-  ]
- },
- "experiences/area/beach": {
-  "w": 1700,
-  "h": 850,
-  "widths": [
-   480,
-   800,
-   1200,
-   1700
-  ]
- },
  "experiences/area/ridge": {
   "w": 988,
   "h": 494,
@@ -467,13 +428,220 @@
    988
   ]
  },
- "experiences/area/peaks": {
-  "w": 1200,
-  "h": 600,
+ "experiences/trips/hiking-1": {
+  "w": 1176,
+  "h": 662,
   "widths": [
    480,
    800,
-   1200
+   1176
+  ]
+ },
+ "experiences/trips/hiking-2": {
+  "w": 1176,
+  "h": 662,
+  "widths": [
+   480,
+   800,
+   1176
+  ]
+ },
+ "experiences/trips/hiking-3": {
+  "w": 1044,
+  "h": 587,
+  "widths": [
+   480,
+   800,
+   1044
+  ]
+ },
+ "experiences/trips/hiking-4": {
+  "w": 966,
+  "h": 543,
+  "widths": [
+   480,
+   800,
+   966
+  ]
+ },
+ "experiences/trips/scuba-1": {
+  "w": 1176,
+  "h": 662,
+  "widths": [
+   480,
+   800,
+   1176
+  ]
+ },
+ "experiences/trips/scuba-2": {
+  "w": 1176,
+  "h": 662,
+  "widths": [
+   480,
+   800,
+   1176
+  ]
+ },
+ "experiences/trips/scuba-3": {
+  "w": 1176,
+  "h": 662,
+  "widths": [
+   480,
+   800,
+   1176
+  ]
+ },
+ "experiences/trips/scuba-4": {
+  "w": 1128,
+  "h": 634,
+  "widths": [
+   480,
+   800,
+   1128
+  ]
+ },
+ "experiences/trips/yacht-1": {
+  "w": 1176,
+  "h": 662,
+  "widths": [
+   480,
+   800,
+   1176
+  ]
+ },
+ "experiences/trips/yacht-2": {
+  "w": 1176,
+  "h": 662,
+  "widths": [
+   480,
+   800,
+   1176
+  ]
+ },
+ "experiences/trips/yacht-3": {
+  "w": 1254,
+  "h": 705,
+  "widths": [
+   480,
+   800,
+   1254
+  ]
+ },
+ "experiences/trips/yacht-4": {
+  "w": 1100,
+  "h": 618,
+  "widths": [
+   480,
+   800,
+   1100
+  ]
+ },
+ "experiences/trips/snorkeling-1": {
+  "w": 1176,
+  "h": 662,
+  "widths": [
+   480,
+   800,
+   1176
+  ]
+ },
+ "experiences/trips/snorkeling-2": {
+  "w": 1044,
+  "h": 587,
+  "widths": [
+   480,
+   800,
+   1044
+  ]
+ },
+ "experiences/trips/snorkeling-3": {
+  "w": 1390,
+  "h": 780,
+  "widths": [
+   480,
+   800,
+   1390
+  ]
+ },
+ "experiences/trips/snorkeling-4": {
+  "w": 1044,
+  "h": 587,
+  "widths": [
+   480,
+   800,
+   1044
+  ]
+ },
+ "experiences/trips/safari-1": {
+  "w": 1176,
+  "h": 662,
+  "widths": [
+   480,
+   800,
+   1176
+  ]
+ },
+ "experiences/trips/safari-2": {
+  "w": 1044,
+  "h": 587,
+  "widths": [
+   480,
+   800,
+   1044
+  ]
+ },
+ "experiences/trips/safari-3": {
+  "w": 1176,
+  "h": 662,
+  "widths": [
+   480,
+   800,
+   1176
+  ]
+ },
+ "experiences/trips/safari-4": {
+  "w": 1100,
+  "h": 619,
+  "widths": [
+   480,
+   800,
+   1100
+  ]
+ },
+ "experiences/trips/bedouin-1": {
+  "w": 1176,
+  "h": 662,
+  "widths": [
+   480,
+   800,
+   1176
+  ]
+ },
+ "experiences/trips/bedouin-2": {
+  "w": 1044,
+  "h": 587,
+  "widths": [
+   480,
+   800,
+   1044
+  ]
+ },
+ "experiences/trips/bedouin-3": {
+  "w": 1338,
+  "h": 753,
+  "widths": [
+   480,
+   800,
+   1338
+  ]
+ },
+ "experiences/trips/bedouin-4": {
+  "w": 1176,
+  "h": 662,
+  "widths": [
+   480,
+   800,
+   1176
   ]
  }
 }

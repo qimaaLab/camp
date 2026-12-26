@@ -26,8 +26,8 @@ export interface Trip {
   about: L
   /** Approved photos of this trip, cover first. */
   photos: ImageKey[]
-  /** Photos of the camp area, shown with a caption until `photos` is filled. */
-  area: ImageKey[]
+  /** Stock photos (Unsplash licence) that show the kind of trip, with a caption, until `photos` is filled. */
+  stock: ImageKey[]
   duration: L | null
   schedule: L | null
   /** 24-hour times, such as '09:00'. */
@@ -58,42 +58,41 @@ const pending = {
   cancellation: null, operator: null, reviews: [],
 } satisfies Partial<Trip>
 
-const a = (...n: string[]) => n.map((x) => `experiences/area/${x}`) as ImageKey[]
-const terrace: ImageKey = 'accommodation/bungalow-double-triple/terrace', view: ImageKey = 'accommodation/building-sea-view/beach-view'
+const stock = (n: string) => [1, 2, 3, 4].map((i) => `experiences/trips/${n}-${i}`) as ImageKey[]
 
 export const allTrips: Trip[] = [
   {
-    ...pending, slug: 'hiking-canyons', categories: ['mountain'], area: a('peaks', 'mountains', 'beach', 'sea'),
+    ...pending, slug: 'hiking-canyons', categories: ['mountain'], stock: stock('hiking'),
     name: { en: 'Hiking & Canyons', ar: 'المشي في الجبال والأودية' },
     summary: { en: 'Explore Sinai’s canyons and mountains on foot, through the desert landscapes around Nuweiba.', ar: 'استكشف أودية سيناء وجبالها سيرًا على الأقدام وسط الطبيعة الصحراوية حول نويبع.' },
     about: { en: 'Discover the raw beauty of Sinai on a hike through the canyons and mountains around Nuweiba.', ar: 'اكتشف جمال سيناء الطبيعي في رحلة مشي بين الأودية والجبال حول نويبع.' },
   },
   {
-    ...pending, slug: 'scuba-diving', categories: ['sea'], area: a('waves', 'beach', 'sea', 'mountains'),
+    ...pending, slug: 'scuba-diving', categories: ['sea'], stock: stock('scuba'),
     name: { en: 'Scuba Diving', ar: 'الغوص' },
     summary: { en: 'Discover the underwater world of the Gulf of Aqaba on a scuba dive.', ar: 'اكتشف العالم تحت الماء في خليج العقبة في رحلة غوص.' },
     about: { en: 'Go below the surface of the Gulf of Aqaba and see its coral reefs and marine life up close.', ar: 'انزل تحت سطح خليج العقبة وشاهد الشعاب المرجانية والكائنات البحرية عن قرب.' },
   },
   {
-    ...pending, slug: 'yacht-trips', categories: ['sea'], area: [...a('sea', 'waves'), view, ...a('beach')],
+    ...pending, slug: 'yacht-trips', categories: ['sea'], stock: stock('yacht'),
     name: { en: 'Yacht Trips', ar: 'رحلات اليخت' },
     summary: { en: 'Sail the Gulf of Aqaba and see the Sinai coast and its mountains from the water.', ar: 'أبحر في خليج العقبة وشاهد ساحل سيناء وجبالها من البحر.' },
     about: { en: 'Spend time on the water in the Gulf of Aqaba, with the Sinai mountains along the shore.', ar: 'اقضِ وقتك في البحر في خليج العقبة، وجبال سيناء ممتدة على طول الساحل.' },
   },
   {
-    ...pending, slug: 'snorkeling', categories: ['sea'], area: a('beach', 'waves', 'sea', 'mountains'),
+    ...pending, slug: 'snorkeling', categories: ['sea'], stock: stock('snorkeling'),
     name: { en: 'Snorkeling', ar: 'السنوركلينج' },
     summary: { en: 'See coral reefs and colorful fish in the clear waters of Nuweiba.', ar: 'شاهد الشعاب المرجانية والأسماك الملونة في مياه نويبع الصافية.' },
     about: { en: 'Float over the reefs of the Gulf of Aqaba and watch the fish and coral below you.', ar: 'اطفُ فوق شعاب خليج العقبة وشاهد الأسماك والمرجان من تحتك.' },
   },
   {
-    ...pending, slug: 'desert-safari', categories: ['desert'], area: a('mountains', 'peaks', 'beach', 'sea'),
+    ...pending, slug: 'desert-safari', categories: ['desert'], stock: stock('safari'),
     name: { en: 'Desert Safari', ar: 'سفاري الصحراء' },
     summary: { en: 'Set out across Sinai’s rugged plains, with mountains on every side.', ar: 'انطلق عبر سهول سيناء الوعرة والجبال تحيط بك من كل جانب.' },
     about: { en: 'Leave the coast behind and travel through the open desert and mountains of South Sinai.', ar: 'اترك الساحل خلفك وانطلق في الصحراء المفتوحة بين جبال جنوب سيناء.' },
   },
   {
-    ...pending, slug: 'bedouin-night', categories: ['desert', 'culture'], area: [terrace, ...a('sea', 'peaks', 'mountains')],
+    ...pending, slug: 'bedouin-night', categories: ['desert', 'culture'], stock: stock('bedouin'),
     name: { en: 'Bedouin Night', ar: 'ليلة بدوية' },
     summary: { en: 'Enjoy Bedouin hospitality and an evening under the stars in the Sinai desert.', ar: 'استمتع بالضيافة البدوية وأمسية تحت النجوم في صحراء سيناء.' },
     about: { en: 'Slow down for an evening of Bedouin hospitality in the quiet of the Sinai desert.', ar: 'أمسية هادئة من الضيافة البدوية في سكون صحراء سيناء.' },

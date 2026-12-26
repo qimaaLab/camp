@@ -44,9 +44,8 @@ export function TripCard({ trip, i = 0 }: { trip: Trip; i?: number }) {
     <li className="trip-in" style={{ '--i': i } as CSSProperties}>
       <article className="trip-card relative flex h-full flex-col overflow-hidden rounded-[14px] bg-paper shadow-[0_6px_20px_-12px_rgb(11_41_46/.35)] has-focus-visible:outline-3 has-focus-visible:outline-amber">
         <div className="relative aspect-[16/9] overflow-hidden bg-sand/40 md:aspect-[2/1]">
-          <Img k={trip.photos[0] ?? trip.area[0]} decorative sizes="(max-width: 767px) 92vw, (max-width: 1279px) 46vw, 410px" className="size-full object-cover" />
+          <Img k={trip.photos[0] ?? trip.stock[0]} decorative sizes="(max-width: 767px) 92vw, (max-width: 1279px) 46vw, 410px" className="size-full object-cover" />
           {trip.status === 'proposed' && <span className={`absolute start-3 top-3 ${tag}`}>{x.draft}</span>}
-          {!trip.photos.length && <span className="absolute end-3 bottom-3 rounded-full bg-ocean/75 px-3 py-1 text-[12px] font-semibold text-white">{x.areaPhoto}</span>}
         </div>
         <div className="flex grow flex-col p-5">
           <div className="flex items-start justify-between gap-3"><h2 className="text-[28px] leading-[1.05] rtl:text-[21px]"><Link to={to(`/experiences/${trip.slug}`)} className="outline-none after:absolute after:inset-0">{trip.name[lang]}</Link></h2>
@@ -76,6 +75,7 @@ export function TripsPage() {
           <button key={c ?? 'all'} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className="relative min-h-12 shrink-0 px-1 text-[16px] font-semibold after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-center after:scale-x-0 after:bg-amber after:transition-transform hover:after:scale-x-100 aria-pressed:font-bold aria-pressed:after:scale-x-100">{c ? x.cats[c] : x.all}</button>))}</div>
         {trips.some((t) => t.status === 'proposed') && <p className="mt-6 rounded-xl border border-amber/50 bg-sand/30 px-4 py-3 text-[14px] font-semibold">{x.draftAll}</p>}
         <ul key={cat ?? 'all'} className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{shown.map((t, i) => <TripCard key={t.slug} trip={t} i={i} />)}</ul>
+        {trips.some((t) => !t.photos.length) && <p className="mt-5 text-[13px]">{x.stockList}</p>}
       </div>
       <BeachExperience full />
       <BookingCTA />
@@ -121,8 +121,8 @@ function Detail({ trip }: { trip: Trip }) {
         <span aria-hidden className="mt-3 block h-1 w-20 bg-amber" />
         <div className="mt-6 grid gap-7 lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_390px]">
           <div className="grid min-w-0 content-start gap-10">
-            <div><Gallery trip images={trip.photos.length ? trip.photos : trip.area} priority />
-              {!trip.photos.length && <p className="mt-2.5 text-[14px]">{x.areaPhotos}</p>}
+            <div><Gallery trip images={trip.photos.length ? trip.photos : trip.stock} priority />
+              {!trip.photos.length && <p className="mt-2.5 text-[14px]">{x.stockPhotos}</p>}
               {missing.length > 0 && <details className="mt-5 rounded-xl border border-amber/50 bg-sand/30 px-4 py-3 text-[14px]"><summary className="font-semibold">{x.draftNote}</summary><p className="mt-2 leading-relaxed"><strong>{x.draftList}:</strong> {missing.map((k) => fieldName(k, x)).join(lang === 'ar' ? '، ' : ', ')}.</p></details>}
             </div>
             <section><h2 className={h}>{x.about}</h2><p className="mt-3 max-w-[70ch] text-[17px] leading-relaxed">{trip.about[lang]}</p>
