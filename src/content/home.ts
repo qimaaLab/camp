@@ -1,5 +1,6 @@
 import type { ImageKey } from './media'
 import { rooms } from './rooms'
+import { trips } from './trips'
 import { aboutFeatures, beachFeatures, experiences, reviews, type Feature } from './site'
 
 /**
@@ -11,6 +12,13 @@ const show = {
   about: ['Beachfront', 'Sea & Mountain Views', 'All Facilities'],
   beach: ['Beach Access', 'Food & Drinks', 'Camp Vibes', 'Sea Views'],
   experiences: ['Beach Days', 'Mountain Views', 'Sunrise Over the Sea', 'Camp Restaurant'],
+  /** `focus` is the part of the photo kept in view on the tall card. */
+  trips: [
+    { slug: 'hiking-canyons', focus: 'object-[50%_50%]' },
+    { slug: 'scuba-diving', focus: 'object-[72%_50%]' },
+    { slug: 'desert-safari', focus: 'object-[78%_50%]' },
+    { slug: 'bedouin-night', focus: 'object-[56%_50%]' },
+  ],
   reviews: ['AasemS1', 'Google Maps visitor'],
 }
 
@@ -24,6 +32,7 @@ export const home = {
   about: pick(aboutFeatures, show.about, label),
   beach: pick(beachFeatures, show.beach, label),
   experiences: pick(experiences, show.experiences, label),
+  trips: show.trips.flatMap(({ slug, focus }) => { const trip = trips.find((x) => x.slug === slug); return trip ? [{ trip, focus }] : [] }),
   reviews: pick(reviews, show.reviews, (r) => r.name.en),
 }
 

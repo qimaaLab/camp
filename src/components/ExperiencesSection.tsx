@@ -1,8 +1,11 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
-import { Pause, Play } from 'lucide-react'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowRight, Pause, Play } from 'lucide-react'
 import { home } from '../content/home'
 import { experiences, type Feature } from '../content/site'
 import type { ImageKey } from '../content/media'
+import type { Trip } from '../content/trips'
+import { tripText } from '../content/tripText'
 import { asset, useI18n } from '../lib/i18n'
 import { SeeMore } from './sections'
 import { Icon, Img } from './ui'
@@ -22,8 +25,8 @@ function Scene({ name, near, play }: { name: string; near: boolean; play: boolea
   )
 }
 
-function Card({ item, i, near, play }: { item: Feature; i: number; near: boolean; play: boolean }) {
-  const { lang } = useI18n()
+/** Glass frame that leans toward the mouse. */
+function Tilt({ i, children }: { i: number; children: ReactNode }) {
   const card = useRef<HTMLDivElement>(null)
   const move = (e: PointerEvent) => {
     if (e.pointerType !== 'mouse') return
@@ -35,17 +38,40 @@ function Card({ item, i, near, play }: { item: Feature; i: number; near: boolean
   const leave = () => ['--rx', '--ry'].forEach((p) => card.current?.style.removeProperty(p))
   return (
     <li className="exp-item" style={{ '--i': i } as CSSProperties} onPointerMove={move} onPointerLeave={leave}>
-      <div ref={card} className="exp-card">
+      <div ref={card} className="exp-card">{children}</div>
+    </li>
+  )
+}
+
+function TripTile({ trip, focus }: { trip: Trip; focus: string }) {
+  const { lang, to } = useI18n()
+  const x = tripText[lang]
+  return (
+    <Link to={to(`/experiences/${trip.slug}`)} className="flex h-full flex-col rounded-[16px]">
+      <span className="exp-art block aspect-square md:aspect-[8/5] xl:aspect-square"><Img k={trip.photos[0] ?? trip.stock[0]} decorative sizes="(max-width: 767px) 80vw, (max-width: 1279px) 46vw, 480px" className={`absolute inset-0 size-full object-cover ${focus}`} /></span>
+      <span className="flex grow flex-col px-1.5 pt-3.5 pb-1.5 md:px-2.5 md:pt-4 md:pb-2.5">
+        <h3 className="text-[23px] leading-[1.05] md:text-[29px] rtl:text-[17px] md:rtl:text-[21px]">{trip.name[lang]}</h3>
+        <span className="mt-2 hidden text-[14px] leading-relaxed text-white/90 md:block">{trip.summary[lang]}</span>
+        <span className="mt-auto flex items-center gap-2 pt-2.5 text-[13px] font-bold text-sun md:pt-3.5 md:text-[14px]">{x.explore}<ArrowRight size={16} aria-hidden className="flip" /></span>
+      </span>
+    </Link>
+  )
+}
+
+function Card({ item, i, near, play }: { item: Feature; i: number; near: boolean; play: boolean }) {
+  const { lang } = useI18n()
+  return (
+    <Tilt i={i}>
         {item.scene ? <Scene name={item.scene} near={near} play={play} /> : <div className="grid aspect-square place-items-center md:aspect-[6/5] xl:aspect-square"><Icon name={item.icon} className="size-14 text-sun" /></div>}
         <h3 className="grid min-h-[64px] place-items-center px-1 pt-3 pb-1.5 text-center !font-sans text-[15px] leading-snug !font-bold !tracking-normal md:min-h-[70px] md:text-[18px]">{item.label[lang]}</h3>
-      </div>
-    </li>
+    </Tilt>
   )
 }
 
 export function ExperiencesSection({ top }: { top?: boolean }) {
   const H = top ? 'h1' : 'h2'
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
+  const picks = top ? [] : home.trips
   const root = useRef<HTMLElement>(null)
   const [near, setNear] = useState(false)
   const [inView, setInView] = useState(false)
@@ -93,9 +119,9 @@ export function ExperiencesSection({ top }: { top?: boolean }) {
           <H id="exp-h" className="h2 mt-2 xl:!text-[60px]">{t.expTitle}</H>
         </div>
         <ul className="mt-14 grid grid-cols-2 gap-3.5 max-[339px]:grid-cols-1 md:mt-16 md:gap-6 xl:mt-20 xl:grid-cols-4 xl:gap-7">
-          {(top ? experiences : home.experiences).filter((e) => e.confirmed).map((e, i) => <Card key={e.label.en} item={e} i={i} near={near} play={live} />)}
+          {picks.length ? picks.map((p, i) => <Tilt key={p.trip.slug} i={i}><TripTile {...p} /></Tilt>) : (top ? experiences : home.experiences).filter((e) => e.confirmed).map((e, i) => <Card key={e.label.en} item={e} i={i} near={near} play={live} />)}
         </ul>
-        {!top && <div className="mt-9 text-center"><SeeMore to="/experiences" about={t.expTitle} dark className="" /></div>}
+        {!top && <div className="mt-9 text-center"><SeeMore to="/experiences" about={t.expTitle} dark className="" />{picks.some((p) => !p.trip.photos.length) && <p className="mt-4 text-[13px] text-white/85">{tripText[lang].stockList}</p>}</div>}
         <button type="button" onClick={() => { setNear(true); setMoving(!moving) }} aria-label={moving ? t.motionOff : t.motionOn} className={`absolute end-5 grid size-11 place-items-center rounded-full border border-white/60 bg-ocean/45 hover:bg-ocean/75 md:end-10 ${top ? 'top-[92px] md:top-[108px]' : 'top-5 md:top-8'}`}>
           {moving ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
         </button>
