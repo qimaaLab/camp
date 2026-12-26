@@ -9,7 +9,7 @@ export const site = {
   supabaseKey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_AgopRl1MjSPKVhGdbMiBvg_YZUGioEh',
   phone: { display: '010 7060 6662', tel: '+201070606662' }, // Google listing
   /** Requests open a WhatsApp chat with this number. null = requests are only saved for the admin panel. */
-  whatsapp: '+201070606662' as string | null,
+  whatsapp: '+201119533205' as string | null,
   email: '', // not verified yet: hidden while empty
   address: {
     en: 'Nuweibaa - Taba Rd, Nuweiba, South Sinai, Egypt',
