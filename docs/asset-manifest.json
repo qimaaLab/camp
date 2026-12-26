@@ -132,17 +132,6 @@
   "alt": "Orange sky over the sea from a wooden balcony with a hanging lamp"
  },
  {
-  "file": "experiences/sinai-mountains.webp",
-  "width": 2000,
-  "height": 542,
-  "source": "approved design reference, restored",
-  "origin": "Ref 1 Experiences, cards removed",
-  "section": "Experiences background",
-  "desktopCrop": "cover, focus 20% 50%",
-  "mobileCrop": "same",
-  "alt": "Mountains beside the sea at dusk"
- },
- {
   "file": "experiences/sinai-sunset.webp",
   "width": 2000,
   "height": 494,
@@ -438,5 +427,71 @@
   "desktopCrop": "cover, focus 82% top",
   "mobileCrop": "same",
   "alt": "Row of raised wooden bungalows with red roofs on the sand, with the sea beside them"
+ },
+ {
+  "file": "experiences/nuweiba-panorama.webp",
+  "width": 2880,
+  "height": 1280,
+  "source": "supplied by client",
+  "origin": "Supplied by client, 26 Dec 2026 (balcony photo, enlarged)",
+  "section": "Explore Nuweiba background",
+  "desktopCrop": "cover, focus 50% 35%",
+  "mobileCrop": "replaced by nuweiba-panorama-mobile",
+  "alt": "The Gulf of Aqaba, its mountains and the camp beach at dawn, seen from a wooden balcony"
+ },
+ {
+  "file": "experiences/nuweiba-panorama-mobile.webp",
+  "width": 940,
+  "height": 1280,
+  "source": "supplied by client",
+  "origin": "Crop of nuweiba-panorama",
+  "section": "Explore Nuweiba background, mobile",
+  "desktopCrop": "not used",
+  "mobileCrop": "cover",
+  "alt": "The Gulf of Aqaba, its mountains and the camp beach at dawn"
+ },
+ {
+  "file": "experiences/3d/beach-days.webp",
+  "width": 512,
+  "height": 512,
+  "source": "3D render",
+  "origin": "3D scene rendered for this project",
+  "section": "Explore Nuweiba card, with .mp4 loop",
+  "desktopCrop": "square",
+  "mobileCrop": "square",
+  "alt": "3D scene of two wooden loungers under a straw umbrella beside turquoise water"
+ },
+ {
+  "file": "experiences/3d/mountain-views.webp",
+  "width": 512,
+  "height": 512,
+  "source": "3D render",
+  "origin": "3D scene rendered for this project",
+  "section": "Explore Nuweiba card, with .mp4 loop",
+  "desktopCrop": "square",
+  "mobileCrop": "square",
+  "alt": "3D scene of rugged red-brown Sinai mountains with drifting clouds"
+ },
+ {
+  "file": "experiences/3d/sunrise-sea.webp",
+  "width": 512,
+  "height": 512,
+  "source": "3D render",
+  "origin": "3D scene rendered for this project",
+  "section": "Explore Nuweiba card, with .mp4 loop",
+  "desktopCrop": "square",
+  "mobileCrop": "square",
+  "alt": "3D scene of a golden sunrise reflected on a calm sea"
+ },
+ {
+  "file": "experiences/3d/camp-restaurant.webp",
+  "width": 512,
+  "height": 512,
+  "source": "3D render",
+  "origin": "3D scene rendered for this project",
+  "section": "Explore Nuweiba card, with .mp4 loop. Illustration, not a photo of the restaurant",
+  "desktopCrop": "square",
+  "mobileCrop": "square",
+  "alt": "3D scene of a thatched wooden beach restaurant lit by lanterns"
  }
 ]

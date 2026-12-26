@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ExternalLink, MapPin, Phone, Play, Star } from 'lucide-react'
 import { rooms } from '../content/rooms'
-import { aboutFeatures, beachFeatures, experiences, reviews, reviewSummary, site, type Feature } from '../content/site'
+import { aboutFeatures, beachFeatures, reviews, reviewSummary, site, type Feature } from '../content/site'
 import { galleryHome } from '../content/media'
 import { asset, useI18n } from '../lib/i18n'
 import { AccommodationCard } from './RoomCard'
@@ -63,24 +63,6 @@ export function BeachExperience() {
           <Features items={beachFeatures} className="mt-8 grid grid-cols-4 gap-2" />
         </div>
         <div className="overflow-hidden rounded-[22px]"><Img k="accommodation/bungalow-double-triple/terrace" sizes="(max-width: 767px) 92vw, 620px" className="aspect-[16/10] w-full object-cover object-[55%_50%]" /></div>
-      </Reveal>
-    </section>
-  )
-}
-
-export function ExperiencesSection() {
-  const { t, lang } = useI18n()
-  return (
-    <section id="experiences" aria-labelledby="exp-h" className="on-dark relative overflow-hidden bg-ocean py-20 text-white md:py-24">
-      <Img k="experiences/sinai-mountains" decorative sizes="(max-width: 767px) 260vw, 110vw" className="absolute inset-0 size-full object-cover object-[20%_50%]" />
-      <div aria-hidden className="absolute inset-0 bg-linear-to-b from-ocean/20 to-ocean/60" />
-      <Reveal className="wrap relative text-center">
-        <p className="eyebrow !text-sun">{t.expEye}</p>
-        <h2 id="exp-h" className="h2 mt-2">{t.expTitle}</h2>
-        <ul className="mx-auto mt-9 grid max-w-[1000px] grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-          {experiences.filter((e) => e.confirmed).map((e) => (
-            <li key={e.label.en} className="flex min-h-[150px] flex-col items-center justify-center gap-3 rounded-[18px] border border-white/70 bg-ocean/55 p-4 text-[16px] leading-snug font-bold"><Icon name={e.icon} className="size-12 text-sun" />{e.label[lang]}</li>))}
-        </ul>
       </Reveal>
     </section>
   )

@@ -124,17 +124,6 @@
    1920
   ]
  },
- "experiences/sinai-mountains": {
-  "w": 2000,
-  "h": 542,
-  "widths": [
-   480,
-   800,
-   1200,
-   1600,
-   2000
-  ]
- },
  "experiences/sinai-sunset": {
   "w": 2000,
   "h": 494,
@@ -401,6 +390,62 @@
    800,
    1200,
    1336
+  ]
+ },
+ "experiences/nuweiba-panorama": {
+  "w": 2880,
+  "h": 1280,
+  "widths": [
+   800,
+   1200,
+   1600,
+   2160,
+   2880
+  ]
+ },
+ "experiences/nuweiba-panorama-mobile": {
+  "w": 940,
+  "h": 1280,
+  "widths": [
+   480,
+   800,
+   940
+  ]
+ },
+ "experiences/3d/beach-days": {
+  "w": 512,
+  "h": 512,
+  "widths": [
+   320,
+   480,
+   512
+  ]
+ },
+ "experiences/3d/mountain-views": {
+  "w": 512,
+  "h": 512,
+  "widths": [
+   320,
+   480,
+   512
+  ]
+ },
+ "experiences/3d/sunrise-sea": {
+  "w": 512,
+  "h": 512,
+  "widths": [
+   320,
+   480,
+   512
+  ]
+ },
+ "experiences/3d/camp-restaurant": {
+  "w": 512,
+  "h": 512,
+  "widths": [
+   320,
+   480,
+   512
   ]
  }
 }

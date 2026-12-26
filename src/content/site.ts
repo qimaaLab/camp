@@ -25,8 +25,9 @@ export const site = {
   video: { hero: '', tour: '' },
 }
 
-/** `art` is an optional 3D picture in /public/assets/icons-3d that replaces the line icon. */
-export interface Feature { icon: string; art?: string; label: L; confirmed: boolean }
+/** `art` is an optional 3D picture in /public/assets/icons-3d that replaces the line icon.
+ * `scene` is an optional rendered 3D loop in /public/assets/experiences/3d. */
+export interface Feature { icon: string; art?: string; scene?: string; label: L; confirmed: boolean }
 
 export const aboutFeatures: Feature[] = [
   { icon: 'beachfront', art: 'beachfront', label: { en: 'Beachfront', ar: 'على الشاطئ' }, confirmed: true },
@@ -45,11 +46,11 @@ export const beachFeatures: Feature[] = [
 ]
 
 export const experiences: Feature[] = [
-  { icon: 'umbrella', label: { en: 'Beach Days', ar: 'أيام على الشاطئ' }, confirmed: true },
-  { icon: 'mountains', label: { en: 'Mountain Views', ar: 'مناظر الجبال' }, confirmed: true },
+  { icon: 'umbrella', scene: 'beach-days', label: { en: 'Beach Days', ar: 'أيام على الشاطئ' }, confirmed: true },
+  { icon: 'mountains', scene: 'mountain-views', label: { en: 'Mountain Views', ar: 'مناظر الجبال' }, confirmed: true },
   // The camp faces east over the Gulf of Aqaba, so the sun rises over the sea and sets behind the mountains.
-  { icon: 'sunrise', label: { en: 'Sunrise Over the Sea', ar: 'شروق على البحر' }, confirmed: true },
-  { icon: 'food', label: { en: 'Camp Restaurant', ar: 'مطعم الكامب' }, confirmed: true }, // Google listing
+  { icon: 'sunrise', scene: 'sunrise-sea', label: { en: 'Sunrise Over the Sea', ar: 'شروق على البحر' }, confirmed: true },
+  { icon: 'food', scene: 'camp-restaurant', label: { en: 'Camp Restaurant', ar: 'مطعم الكامب' }, confirmed: true }, // Google listing
   { icon: 'snorkeling', label: { en: 'Snorkeling & Diving', ar: 'سنوركلينج وغوص' }, confirmed: false },
   { icon: 'mountains', label: { en: 'Mountain Trips', ar: 'رحلات الجبال' }, confirmed: false },
   { icon: 'campfire', label: { en: 'Beach Bonfire', ar: 'سهرة نار على الشاطئ' }, confirmed: false },

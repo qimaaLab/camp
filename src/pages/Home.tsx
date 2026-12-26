@@ -1,6 +1,7 @@
 import { Hero } from '../components/Hero'
 import { BookingWidget } from '../components/BookingWidget'
-import { AboutSection, AccommodationSection, BeachExperience, BookingCTA, ExperiencesSection, GallerySection, LocationSection, Reviews } from '../components/sections'
+import { ExperiencesSection } from '../components/ExperiencesSection'
+import { AboutSection, AccommodationSection, BeachExperience, BookingCTA, GallerySection, LocationSection, Reviews } from '../components/sections'
 
 export default function Home() {
   return (

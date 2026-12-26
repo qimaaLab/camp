@@ -22,7 +22,6 @@ To replace a photo, export it at the same path and widths, then update its size 
 | `beach/beach-huts.webp` | 2160×832 | Ref 2 beach photo, button removed | Room pages, gallery | 16:9, focus 70% 50% | 4:3, focus 70% 50% | Three palm-thatched huts on the beach, a few steps from the sea |
 | `beach/beach-experience.webp` | 1400×771 | Ref 1 Beach Experience | Khosha page, gallery | 16:10 | 16:10 | Wooden loungers in the shade of a thatched roof, facing the sea |
 | `beach/beachfront-sunset.webp` | 1920×1345 | Ref 3 hero, right side | Gallery lead photo, room pages | 2x2 tile | 2x2 tile | Orange sky over the sea from a wooden balcony with a hanging lamp |
-| `experiences/sinai-mountains.webp` | 2000×542 | Ref 1 Experiences, cards removed | Experiences background | cover, focus 20% 50% | same | Mountains beside the sea at dusk |
 | `experiences/sinai-sunset.webp` | 2000×494 | Ref 1 CTA, text removed | Final booking CTA background | cover, focus 60% 30% | same | Layers of mountains under an orange sky |
 | `gallery/sunset-terrace.webp` | 1600×1231 | Ref 4 hero, right side | Gallery | grid tile, cover | grid tile, cover | Sun low on the horizon behind a wooden terrace post and palm leaves |
 | `gallery/terrace-dusk.webp` | 1400×636 | Ref 8 image assets | Gallery | grid tile, cover | grid tile, cover | Covered terrace with two wicker chairs at dusk |
@@ -50,6 +49,12 @@ To replace a photo, export it at the same path and widths, then update its size 
 | `accommodation/bungalow-double-triple/terrace-sun.webp` | 1640×930 | Supplied by client, 26 Dec 2026 | Bungalow page | grid tile, cover | same | Wicker chairs on the terrace and a low orange sun over the sea |
 | `accommodation/bungalow-double-triple/bathroom.webp` | 1672×941 | Supplied by client, 26 Dec 2026 | Bungalow page | grid tile, cover | same | Private bathroom with marble-pattern tiles, a shower, toilet and washbasin |
 | `accommodation/bungalow-double-triple/exterior-card.webp` | 1336×608 | Crop of exterior | Bungalow card, booking page | cover, focus 82% top | same | Row of raised wooden bungalows with red roofs on the sand, with the sea beside them |
+| `experiences/nuweiba-panorama.webp` | 2880×1280 | Supplied by client, 26 Dec 2026 (balcony photo, enlarged) | Explore Nuweiba background | cover, focus 50% 35% | replaced by nuweiba-panorama-mobile | The Gulf of Aqaba, its mountains and the camp beach at dawn, seen from a wooden balcony |
+| `experiences/nuweiba-panorama-mobile.webp` | 940×1280 | Crop of nuweiba-panorama | Explore Nuweiba background, mobile | not used | cover | The Gulf of Aqaba, its mountains and the camp beach at dawn |
+| `experiences/3d/beach-days.webp` | 512×512 | 3D scene rendered for this project | Explore Nuweiba card, with .mp4 loop | square | square | 3D scene of two wooden loungers under a straw umbrella beside turquoise water |
+| `experiences/3d/mountain-views.webp` | 512×512 | 3D scene rendered for this project | Explore Nuweiba card, with .mp4 loop | square | square | 3D scene of rugged red-brown Sinai mountains with drifting clouds |
+| `experiences/3d/sunrise-sea.webp` | 512×512 | 3D scene rendered for this project | Explore Nuweiba card, with .mp4 loop | square | square | 3D scene of a golden sunrise reflected on a calm sea |
+| `experiences/3d/camp-restaurant.webp` | 512×512 | 3D scene rendered for this project | Explore Nuweiba card, with .mp4 loop. Illustration, not a photo of the restaurant | square | square | 3D scene of a thatched wooden beach restaurant lit by lanterns |
 | `hero/hero-poster.webp` | 1600×901 | From hero-sunset | Poster for a future hero video | cover | cover | – |
 | `hero/og-image.jpg` | 1200×630 | From hero-sunset | Social sharing | full | full | – |
 
@@ -67,6 +72,10 @@ Traced from the supplied file to SVG. Shapes and proportions are unchanged. The 
 | `brand/sea-view-logo-mono-teal.svg` | One colour, on light |
 | `brand/sea-view-mark.svg`, `sea-view-mark-light.svg` | Symbol without the text |
 | `brand/favicon.svg`, `favicon.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Browser and device icons |
+
+## Motion layers
+
+`experiences/cloud-1.webp`, `cloud-2.webp`: seamless transparent cloud strips generated for this project. The scenes in `experiences/3d/` load a silent loop (`.mp4`) only when the section is near the screen.
 
 ## 3D icons (supplied by client, 26 Dec 2026)
 
